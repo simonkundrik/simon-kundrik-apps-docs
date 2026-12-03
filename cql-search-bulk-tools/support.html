@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — CQL Search &amp; Bulk Tools for Confluence</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <h1>Support — CQL Search &amp; Bulk Tools for Confluence</h1>
+      <p class="meta">Response Target: Within 2 business days (Monday–Friday, 09:00–17:30 UK / Europe/London)</p>
+
+      <h2>Contact Support</h2>
+      <p>Email <code>support@YOUR-DOMAIN.co.uk</code> with:</p>
+      <ul>
+        <li>Your browser name and version (e.g. Chrome 131, Firefox 133).</li>
+        <li>The CQL query used (with any sensitive titles or terms redacted).</li>
+        <li>The downloaded JSON <strong>Audit Log</strong> from the Bulk Actions panel (if reporting a bulk action issue).</li>
+        <li>Any HTTP status code shown in the status bar.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why did a bulk action return HTTP 403 on some pages?</h3>
+      <p>Every search and write request runs under your signed-in Confluence account via <code>@forge/bridge</code>. If you do not hold edit, archive, or delete permission in a target space or restricted page, Confluence rejects that item while allowing permitted items to succeed.</p>
+
+      <h3>How does Dry-Run mode work?</h3>
+      <p>Dry-run mode is enabled by default. When checked, the app previews every selected item and produces an audit log without sending any write API calls to Confluence. Uncheck Dry-run only once you have verified the target list.</p>
+
+      <h3>Can I back up or share my saved CQL queries?</h3>
+      <p>Yes. Saved queries live in browser <code>localStorage</code> and can be exported or imported as a standard JSON file using the Export / Import buttons in the search bar.</p>
+
+      <h3>Why is CSV output prefixed with an apostrophe on some titles?</h3>
+      <p>Titles starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped to prevent spreadsheet formula injection when opened in Microsoft Excel or Google Sheets.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Simon Kundrik</span>
+    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  </footer>
+</body>
+</html>

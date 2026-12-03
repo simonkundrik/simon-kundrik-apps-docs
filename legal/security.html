@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Trust Overview — Simon Kundrik Apps</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="eula.html">EULA</a>
+        <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
+        <a href="../jira-print-cards/privacy.html">Jira Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <h1>Security &amp; Trust Overview</h1>
+      <p class="meta">Architecture Summary for Atlassian Cloud Administrators &amp; Security Reviews</p>
+
+      <div class="callout">
+        Both Forge apps are designed for <strong>zero-egress, zero-server execution</strong> and are confirmed eligible for Atlassian's <strong>Runs on Atlassian</strong> program.
+      </div>
+
+      <h2>1. Architectural Guarantees</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Security Control</th>
+            <th>CQL Search &amp; Bulk Tools (Confluence)</th>
+            <th>Agile Print Cards (Jira)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hosting Platform</td>
+            <td>Atlassian Forge (Custom UI only)</td>
+            <td>Atlassian Forge (Custom UI only)</td>
+          </tr>
+          <tr>
+            <td>External Egress Permissions</td>
+            <td><strong>None</strong> (zero external domains in manifest)</td>
+            <td><strong>None</strong> (zero external domains in manifest)</td>
+          </tr>
+          <tr>
+            <td>Vendor Servers / Databases</td>
+            <td><strong>None</strong></td>
+            <td><strong>None</strong></td>
+          </tr>
+          <tr>
+            <td>Forge Backend Storage (KV/SQL)</td>
+            <td><strong>None</strong></td>
+            <td><strong>None</strong></td>
+          </tr>
+          <tr>
+            <td>Authentication Model</td>
+            <td>User-impersonated via <code>@forge/bridge</code> (strictly inherits signed-in user permissions)</td>
+            <td>User-impersonated via <code>@forge/bridge</code> (strictly inherits signed-in user permissions)</td>
+          </tr>
+          <tr>
+            <td>OAuth Scopes</td>
+            <td><code>search:confluence</code>, <code>read:confluence-content.all</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-space.summary</code>, <code>write:confluence-content</code></td>
+            <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Client-Side Hardening</h2>
+      <ul>
+        <li><strong>XSS Prevention:</strong> All issue/page titles, descriptions, labels, and user names are HTML-escaped or inserted via <code>textContent</code> before rendering.</li>
+        <li><strong>CSV Formula Injection Mitigation:</strong> Exported cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are safely neutralized.</li>
+        <li><strong>No External Asset Loads:</strong> Icons, stylesheets, JavaScript bundles, and QR code generation libraries are statically bundled inside the Forge deployment artifact.</li>
+        <li><strong>Safe Bulk Operations:</strong> Confluence bulk actions default to Dry-Run mode, enforce explicit <code>TRASH</code> confirmation before destructive deletes, respect <code>HTTP 429 Retry-After</code> rate limits, and produce downloadable JSON audit trails.</li>
+      </ul>
+
+      <h2>3. Vulnerability Disclosure</h2>
+      <p>To report a suspected security issue, email <code>support@YOUR-DOMAIN.co.uk</code> with the subject <code>[SECURITY]</code>. We acknowledge security reports within 24 hours and prioritize fixes ahead of feature work.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Simon Kundrik</span>
+    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  </footer>
+</body>
+</html>

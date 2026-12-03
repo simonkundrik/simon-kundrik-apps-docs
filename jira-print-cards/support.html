@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — Agile Print Cards for Jira</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <h1>Support — Agile Print Cards for Jira</h1>
+      <p class="meta">Response Target: Within 2 business days (Monday–Friday, 09:00–17:30 UK / Europe/London)</p>
+
+      <h2>Contact Support</h2>
+      <p>Email <code>support@YOUR-DOMAIN.co.uk</code> with:</p>
+      <ul>
+        <li>Your browser name and version.</li>
+        <li>The selected layout (e.g. 6 per page, Avery L7160) and paper size.</li>
+        <li>The JQL query used (with any sensitive terms redacted).</li>
+        <li>A screenshot of the preview or print dialog if reporting an alignment issue.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Avery L7160 / L7163 labels are slightly misaligned when printed</h3>
+      <p>In your browser's Print dialog, set <strong>Scale</strong> to <code>100%</code> (or <em>Actual size</em> — never <em>Fit to page</em>) and set <strong>Margins</strong> to <em>None</em> or <em>Default</em>. Both templates are calibrated for A4 portrait sheets and support a <em>Start at position</em> offset so you can reuse part-used label sheets.</p>
+
+      <h3>Clicking "Print" does not open the print dialog</h3>
+      <p>Some corporate browser policies restrict <code>window.print()</code> inside embedded app iframes. Click <strong>Download printable HTML</strong> instead and open the saved file in a normal browser tab—it triggers the print dialog automatically.</p>
+
+      <h3>Why are Story Points missing on some cards?</h3>
+      <p>The app inspects <code>/rest/api/3/field</code> automatically to detect both team-managed (<em>Story point estimate</em>) and company-managed (<em>Story Points</em>) custom fields. Confirm the field is populated on the issue and visible to your account.</p>
+
+      <h3>Why did Jira return an "Unbounded JQL" error?</h3>
+      <p>Jira Cloud's enhanced search endpoint (<code>/rest/api/3/search/jql</code>) requires at least one bounding filter, such as <code>project = ENG</code> or <code>updated &gt;= -14d</code>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Simon Kundrik</span>
+    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — CQL Search &amp; Bulk Tools for Confluence</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <h1>Privacy Policy — CQL Search &amp; Bulk Tools for Confluence</h1>
+      <p class="meta">Effective Date: December 2026 &middot; Vendor: Simon Kundrik (United Kingdom, Sole Trader)</p>
+
+      <div class="callout">
+        <strong>Short version:</strong> This app runs 100% inside Atlassian Forge and your browser. It makes <strong>zero external network requests</strong>, operates <strong>no third-party servers</strong>, and stores <strong>no Confluence content</strong> outside Atlassian.
+      </div>
+
+      <h2>1. Zero External Data Egress ("Runs on Atlassian")</h2>
+      <p>CQL Search &amp; Bulk Tools is built on Atlassian Forge Custom UI with zero declared external fetch/egress permissions in its app manifest. All Confluence REST API calls happen directly between your signed-in browser session and Atlassian Cloud via <code>@forge/bridge</code>.</p>
+
+      <h2>2. What Data the App Accesses</h2>
+      <p>When you run a CQL search or bulk operation, the app accesses Confluence Cloud pages, spaces, labels, version metadata, and watcher status strictly under the signed-in user's existing Confluence permissions using these OAuth scopes:</p>
+      <ul>
+        <li><code>search:confluence</code> — Execute user-initiated CQL searches.</li>
+        <li><code>read:confluence-content.all</code> &amp; <code>read:confluence-content.summary</code> — Display search results and metadata.</li>
+        <li><code>read:confluence-space.summary</code> — Resolve space keys and context.</li>
+        <li><code>write:confluence-content</code> — Apply explicit user-triggered bulk actions (add/remove labels, watchers, archive, or trash).</li>
+      </ul>
+
+      <h2>3. Storage &amp; Browser Preferences</h2>
+      <ul>
+        <li><strong>No Server-Side Storage:</strong> The app uses zero external databases and zero Forge backend KV/SQL storage.</li>
+        <li><strong>Local Browser Preferences:</strong> Optional saved CQL query presets are stored strictly in your own browser's <code>localStorage</code> and are never transmitted to the vendor or any third party.</li>
+        <li><strong>Local Downloads:</strong> CSV, JSON, Markdown, and Bulk Audit Log downloads are generated in memory in your browser and saved directly to your device.</li>
+      </ul>
+
+      <h2>4. Data Residency, Retention &amp; Deletion</h2>
+      <p>Because customer content never leaves your Atlassian Cloud instance, your Atlassian Cloud data residency configuration applies automatically. Uninstalling the app immediately revokes all app permissions. You can clear saved query presets at any time by clearing site data in your browser.</p>
+
+      <h2>5. Subprocessors &amp; Analytics</h2>
+      <p>We use <strong>no third-party subprocessors</strong>, telemetry SDKs, tracking pixels, or external analytics services inside the app. All runtime infrastructure is provided exclusively by Atlassian Forge.</p>
+
+      <h2>6. GDPR / UK GDPR &amp; Contact</h2>
+      <p>For privacy inquiries, data subject requests, or security questions, contact:</p>
+      <p><strong>Simon Kundrik</strong> (United Kingdom)<br />Email: <code>support@YOUR-DOMAIN.co.uk</code> <em>(placeholder — replace with custom domain email prior to Paid-via-Atlassian submission)</em></p>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Simon Kundrik</span>
+    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  </footer>
+</body>
+</html>
