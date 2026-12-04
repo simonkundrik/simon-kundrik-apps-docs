@@ -1,0 +1,128 @@
+{
+  "name": "Kundrik Apps: SEC EDGAR 8-K & Insider Form 4 Alerts (Slack/Discord)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/simon_kundrik~sec-edgar-filings-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    \"AAPL\",\n    \"NVDA\",\n    \"MSFT\",\n    \"TSLA\"\n  ],\n  \"forms\": [\n    \"8-K\",\n    \"10-K\",\n    \"10-Q\",\n    \"4\",\n    \"SC 13D\"\n  ],\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-sec-edgar-alerts\",\n  \"firstRunMode\": \"seed_only\",\n  \"includeExcerpt\": false\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "run-apify-actor",
+      "name": "Run Kundrik Apify Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        }
+      },
+      "id": "filter-non-empty",
+      "name": "Only If New Delta Found",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"text\": \"={{ '[SEC ' + $json.form + '] ' + $json.ticker + ' (' + $json.companyName + ') filed ' + $json.filingDate + ($json.decodedItems && $json.decodedItems.length ? ' | ' + $json.decodedItems.join('; ') : '') + ' -> ' + $json.filingUrl }}\",\n  \"content\": \"={{ '[SEC ' + $json.form + '] ' + $json.ticker + ' (' + $json.companyName + ') filed ' + $json.filingDate + ($json.decodedItems && $json.decodedItems.length ? ' | ' + $json.decodedItems.join('; ') : '') + ' -> ' + $json.filingUrl }}\"\n}"
+      },
+      "id": "send-webhook",
+      "name": "Send Slack / Discord Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Kundrik Apify Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Kundrik Apify Monitor": {
+      "main": [
+        [
+          {
+            "node": "Only If New Delta Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only If New Delta Found": {
+      "main": [
+        [
+          {
+            "node": "Send Slack / Discord Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://kundrikapps.co.uk/templates/"
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>n8n Workflow Templates for Apify Delta Monitors | Kundrik Apps</title>
+  <meta name="description" content="Download free, ready-to-import n8n JSON workflow templates connecting Kundrik Apps Apify delta monitors to Slack and Discord webhooks in under 60 seconds." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+  <!-- KUNDRIK_SEO_META_START -->
+  <link rel="canonical" href="https://kundrikapps.co.uk/templates/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kundrik Apps" />
+  <meta property="og:title" content="n8n Workflow Templates for Apify Delta Monitors | Kundrik Apps" />
+  <meta property="og:description" content="Download free, ready-to-import n8n JSON workflow templates connecting Kundrik Apps Apify delta monitors to Slack and Discord webhooks in under 60 seconds." />
+  <meta property="og:url" content="https://kundrikapps.co.uk/templates/" />
+  <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="n8n Workflow Templates for Apify Delta Monitors | Kundrik Apps" />
+  <meta name="twitter:description" content="Download free, ready-to-import n8n JSON workflow templates connecting Kundrik Apps Apify delta monitors to Slack and Discord webhooks in under 60 seconds." />
+  <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <!-- KUNDRIK_SEO_META_END -->
+</head>
+<body>
+  <header class="site-header" data-site-header data-root="../"></header>
+  <script src="../nav.js?v=13"></script>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>n8n Automation Templates</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Setup Requirements</p>
+        <ul class="rail-meta">
+          <li><span>Format</span><strong>n8n Workflow JSON</strong></li>
+          <li><span>Env Var 1</span><strong><code>APIFY_TOKEN</code></strong></li>
+          <li><span>Env Var 2</span><strong><code>ALERT_WEBHOOK_URL</code></strong></li>
+          <li><span>Default Seed</span><strong><code>seed_only</code> (Zero Noise)</strong></li>
+          <li><span>Apify Store</span><strong><a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=templates_rail" target="_blank" rel="noopener">All Actors &nearr;</a></strong></li>
+        </ul>
+        <p class="rail-label">Included Templates</p>
+        <ul class="rail-toc">
+          <li><a href="#shopify-n8n">1. Shopify Price &amp; Restock Alerts</a></li>
+          <li><a href="#sec-n8n">2. SEC EDGAR 8-K &amp; Form 4 Alerts</a></li>
+          <li><a href="#ats-n8n">3. Multi-ATS New Jobs Signals</a></li>
+          <li><a href="#howto">How to Import (60 Seconds)</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Ready-to-Import n8n Templates for Apify Delta Monitors</h1>
+        <p class="doc-subtitle">Import any JSON workflow below directly into n8n to turn Kundrik Apps proxy-free Apify monitors into scheduled Slack or Discord alerts with zero duplicate spam.</p>
+
+        <div class="summary-box">
+          <strong>Zero-Noise Architecture:</strong> Every template ships with <code>deltaMode: true</code> and <code>firstRunMode: "seed_only"</code> so Run 1 silently saves a baseline (0 item charges) and subsequent scheduled runs fire your webhook <em>only</em> when new changes arrive.
+        </div>
+
+        <h2 id="shopify-n8n">1. Shopify Price Drop &amp; Back-in-Stock Alerts</h2>
+        <p>Checks your Shopify store watchlist every 6 hours for price drops (&ge;10%), newly started sales, and back-in-stock variants via <code>simon_kundrik/shopify-price-restock-monitor</code>.</p>
+        <p>
+          <a class="btn btn-primary" href="shopify-price-drop-discord.json" download>Download Shopify n8n JSON &darr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/shopify-price-restock-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+        </p>
+
+        <h2 id="sec-n8n">2. SEC EDGAR 8-K &amp; Insider Form 4 Alerts</h2>
+        <p>Polls US public tickers hourly for new SEC 8-K material events (with pre-decoded item codes like <code>2.02 Earnings</code> and <code>1.05 Cybersecurity</code>), Form 4 insider trades, 10-K/10-Q, and SC 13D filings via <code>simon_kundrik/sec-edgar-filings-monitor</code>.</p>
+        <p>
+          <a class="btn btn-primary" href="sec-edgar-8k-form4-slack.json" download>Download SEC EDGAR n8n JSON &darr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+        </p>
+
+        <h2 id="ats-n8n">3. Multi-ATS Hiring-Signal Job Alerts</h2>
+        <p>Monitors Greenhouse, Lever, Ashby, SmartRecruiters, Workable, and Recruitee boards every 6 hours and posts matching newly opened roles (with normalized salary bands and remote status) straight to Slack or Discord via <code>simon_kundrik/multi-ats-jobs-delta-monitor</code>.</p>
+        <p>
+          <a class="btn btn-primary" href="multi-ats-jobs-slack.json" download>Download Multi-ATS n8n JSON &darr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+        </p>
+
+        <h2 id="howto">How to Import into n8n (Under 60 Seconds)</h2>
+        <ol>
+          <li>Open your n8n workspace, create a new workflow, click the top-right menu (<strong>&hellip;</strong>) &rarr; <strong>Import from File</strong>, and select the downloaded <code>.json</code> file.</li>
+          <li>Set two environment variables (or replace directly in the HTTP Request nodes): <code>APIFY_TOKEN</code> (from Apify Console &rarr; Settings &rarr; Integrations) and <code>ALERT_WEBHOOK_URL</code> (your Slack or Discord Incoming Webhook URL).</li>
+          <li>Edit the watchlist array (<code>stores</code>, <code>companies</code>, or <code>boards</code>) in the <strong>Run Kundrik Apify Monitor</strong> node, run once manually to seed state, then toggle the workflow <strong>Active</strong>.</li>
+        </ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 KUNDRIK APPS / SIMON KUNDRIK (UNITED KINGDOM)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=templates_footer" target="_blank" rel="noopener">Apify Store &nearr;</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>
