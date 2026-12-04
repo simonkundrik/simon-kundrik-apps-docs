@@ -17,7 +17,7 @@ Zero-dependency, zero-tracker static HTML/CSS site hosting the Privacy Policies,
 3. Enable GitHub Pages in **Settings → Pages → Build and deployment: Deploy from a branch (`main` / `/ (root)`)**.
 
 ## When Your `.co.uk` Domain Is Live (£10 Reinvestment Tier)
-1. Replace `support@YOUR-DOMAIN.co.uk` across all `.html` files in `docs-site/` with your Cloudflare Email Routing address (e.g. `support@kundrikapps.co.uk`).
+1. Replace `support@kundrikapps.co.uk` across all `.html` files in `docs-site/` with your Cloudflare Email Routing address (e.g. `support@kundrikapps.co.uk`).
 2. Add a `CNAME` file in `docs-site/` containing your custom domain (e.g. `kundrikapps.co.uk`) and point DNS in Cloudflare to GitHub Pages (`A` / `CNAME` records).
 3. Paste the live HTTPS URLs into Atlassian Marketplace's **Privacy & Security** and **Details** tabs:
    - Privacy Policy (Confluence): `https://<domain>/cql-search-bulk-tools/privacy.html`
