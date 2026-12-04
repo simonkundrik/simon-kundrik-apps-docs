@@ -6,6 +6,8 @@
   var pathname = window.location.pathname;
   var isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
+  var VENDOR_MARKETPLACE_URL = "https://marketplace.atlassian.com/vendors/326916410/kundrik-apps";
+
   function href(path) {
     return root + path;
   }
@@ -14,11 +16,39 @@
     return pathname.endsWith("/" + path);
   }
 
+  function withUtm(url, campaign) {
+    return url + "?utm_source=kundrikapps&utm_medium=website&utm_campaign=" + campaign;
+  }
+
+  /* Flip marketplaceLive to true once an individual listing is approved on Atlassian Marketplace */
   var apps = [
-    { name: "CQL Search & Bulk Tools", sub: "Confluence", dir: "cql-search-bulk-tools" },
-    { name: "Agile Print Cards", sub: "Jira", dir: "jira-print-cards" },
-    { name: "Worklog Exporter", sub: "Jira", dir: "jira-worklog-exporter" }
+    {
+      name: "CQL Search & Bulk Tools",
+      sub: "Confluence",
+      dir: "cql-search-bulk-tools",
+      marketplaceUrl: "https://marketplace.atlassian.com/apps/2610704402/cql-search-bulk-tools-for-confluence",
+      marketplaceLive: false
+    },
+    {
+      name: "Agile Print Cards",
+      sub: "Jira",
+      dir: "jira-print-cards",
+      marketplaceUrl: "https://marketplace.atlassian.com/apps/1756331613/agile-print-cards-for-jira",
+      marketplaceLive: false
+    },
+    {
+      name: "Worklog Exporter",
+      sub: "Jira",
+      dir: "jira-worklog-exporter",
+      marketplaceUrl: "https://marketplace.atlassian.com/apps/2089370189/worklog-report-timesheet-exporter-for-jira",
+      marketplaceLive: false
+    }
   ];
+
+  var appsByDir = {};
+  for (var aIdx = 0; aIdx < apps.length; aIdx++) {
+    appsByDir[apps[aIdx].dir] = apps[aIdx];
+  }
 
   var inAppPage = apps.some(function (a) {
     return isCurrent(a.dir + "/support.html") || isCurrent(a.dir + "/privacy.html");
@@ -38,10 +68,14 @@
     .map(function (a) {
       var sup = a.dir + "/support.html";
       var priv = a.dir + "/privacy.html";
+      var mpChip = a.marketplaceLive
+        ? '<a class="nav-dd-mp" href="' + withUtm(a.marketplaceUrl, "nav_dropdown") + '" target="_blank" rel="noopener">Marketplace &nearr;</a>'
+        : "";
       return (
         '<div class="nav-dd-app">' +
         '<div class="nav-dd-app-title">' + a.name + ' <span class="nav-dd-badge">' + a.sub + "</span></div>" +
         '<div class="nav-dd-app-links">' +
+        mpChip +
         '<a href="' + href(sup) + '"' + (isCurrent(sup) ? ' aria-current="page"' : "") + ">Docs &amp; Support</a>" +
         '<a href="' + href(priv) + '"' + (isCurrent(priv) ? ' aria-current="page"' : "") + ">Privacy</a>" +
         "</div>" +
@@ -92,6 +126,8 @@
     '        <a class="nav-menu-overview" href="' + href("index.html#forge-apps") + '">All Forge Apps &rarr;</a>' +
     '        <div class="nav-menu-sep"></div>' +
              appRows +
+    '        <div class="nav-menu-sep"></div>' +
+    '        <a href="' + withUtm(VENDOR_MARKETPLACE_URL, "nav_vendor") + '" target="_blank" rel="noopener">Atlassian Marketplace Profile &nearr;</a>' +
     "      </div>" +
     "    </div>" +
     '    <a href="' + href("index.html#apify-actors") + '">Apify Actors</a>' +
@@ -179,8 +215,37 @@
     if (!open) closeAll(null);
   });
 
-  /* Progressive mobile enhancements for doc rails & data tables */
-  function enhanceMobileContent() {
+  /* Hydrate Marketplace CTA slots + mobile enhancements */
+  function enhancePageContent() {
+    var cardSlots = document.querySelectorAll("[data-marketplace-app]");
+    for (var s = 0; s < cardSlots.length; s++) {
+      var slot = cardSlots[s];
+      var key = slot.getAttribute("data-marketplace-app");
+      var app = appsByDir[key];
+      if (!app) continue;
+      if (app.marketplaceLive && app.marketplaceUrl) {
+        slot.classList.add("is-live");
+        slot.innerHTML =
+          '<a class="btn btn-primary marketplace-live-cta" href="' +
+          withUtm(app.marketplaceUrl, "app_card") +
+          '" target="_blank" rel="noopener">Get on Atlassian Marketplace &nearr;</a>';
+      }
+    }
+
+    var railSlots = document.querySelectorAll("[data-marketplace-rail]");
+    for (var rs = 0; rs < railSlots.length; rs++) {
+      var rSlot = railSlots[rs];
+      var rKey = rSlot.getAttribute("data-marketplace-rail");
+      var rApp = appsByDir[rKey];
+      if (!rApp) continue;
+      if (rApp.marketplaceLive && rApp.marketplaceUrl) {
+        rSlot.innerHTML =
+          '<span>Marketplace</span><strong><a href="' +
+          withUtm(rApp.marketplaceUrl, "docs_rail") +
+          '" target="_blank" rel="noopener">Get on Atlassian Marketplace &nearr;</a></strong>';
+      }
+    }
+
     var rail = document.querySelector(".doc-rail");
     if (rail && !rail.querySelector(".doc-rail-toggle")) {
       var firstLabel = rail.querySelector(".rail-label");
@@ -240,8 +305,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enhanceMobileContent);
+    document.addEventListener("DOMContentLoaded", enhancePageContent);
   } else {
-    enhanceMobileContent();
+    enhancePageContent();
   }
 })();

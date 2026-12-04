@@ -454,14 +454,90 @@ code {
   font-weight: 700;
 }
 .product-links {
-  margin-top: auto;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 2px solid var(--ink);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   font-size: 13.5px;
   font-weight: 700;
+}
+
+/* ---------- Atlassian Marketplace Vendor & App CTA Slots ---------- */
+.marketplace-vendor-bar {
+  margin: 14px 0 0;
+}
+.marketplace-vendor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 7px 12px;
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.marketplace-vendor-link:hover {
+  background: var(--gold-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.product-marketplace-slot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.product-marketplace-slot + .product-links {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(20, 21, 24, 0.25);
+}
+.marketplace-pending-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 2px dashed var(--ink);
+  padding: 5px 10px;
+}
+.marketplace-pending-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--purple);
+  flex-shrink: 0;
+}
+.marketplace-vendor-fallback {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--purple);
+}
+.marketplace-live-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  font-size: 13.5px;
 }
 
 .product-preview {
@@ -1770,4 +1846,60 @@ code {
   [data-theme="dark"] .trust-mini { box-shadow: 4px 4px 0 var(--purple); }
   [data-theme="dark"] .trust-mini.is-mint { box-shadow: 4px 4px 0 var(--dm-line); }
   [data-theme="dark"] .doc-article { box-shadow: 5px 5px 0 var(--purple); }
+}
+
+/* Dark mode & mobile overrides for Marketplace CTA slots */
+[data-theme="dark"] .marketplace-vendor-link {
+  color: var(--ink);
+  border-color: var(--dm-line);
+  box-shadow: 3px 3px 0 var(--purple);
+}
+[data-theme="dark"] .marketplace-vendor-link:hover {
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--purple);
+}
+[data-theme="dark"] .product-marketplace-slot {
+  border-top-color: var(--dm-subtle);
+}
+[data-theme="dark"] .product-marketplace-slot + .product-links {
+  border-top-color: var(--dm-subtle);
+}
+[data-theme="dark"] .marketplace-pending-pill {
+  background: var(--dm-deep);
+  color: var(--dm-ink);
+  border-color: var(--purple-bright);
+}
+[data-theme="dark"] .marketplace-vendor-fallback {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+[data-theme="dark"] .marketplace-vendor-fallback:hover {
+  background: var(--teal);
+  color: var(--ink);
+}
+.site-nav .nav-dd-app-links a.nav-dd-mp {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+[data-theme="dark"] .site-nav .nav-dd-app-links a.nav-dd-mp {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--dm-line);
+}
+@media (max-width: 600px) {
+  .marketplace-vendor-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+  .product-marketplace-slot {
+    padding-top: 12px;
+  }
+  .marketplace-live-cta {
+    min-height: 46px;
+    font-size: 13px;
+  }
 }
