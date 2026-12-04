@@ -154,6 +154,7 @@
       closeAll(null);
       navEl.classList.remove("is-mobile-open");
       mobileBtn.setAttribute("aria-expanded", "false");
+      mobileBtn.textContent = "MENU";
     });
   }
 
@@ -166,6 +167,7 @@
       closeAll(null);
       navEl.classList.remove("is-mobile-open");
       mobileBtn.setAttribute("aria-expanded", "false");
+      mobileBtn.textContent = "MENU";
     }
   });
 
@@ -173,6 +175,73 @@
     var open = !navEl.classList.contains("is-mobile-open");
     navEl.classList.toggle("is-mobile-open", open);
     mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileBtn.textContent = open ? "CLOSE" : "MENU";
     if (!open) closeAll(null);
   });
+
+  /* Progressive mobile enhancements for doc rails & data tables */
+  function enhanceMobileContent() {
+    var rail = document.querySelector(".doc-rail");
+    if (rail && !rail.querySelector(".doc-rail-toggle")) {
+      var firstLabel = rail.querySelector(".rail-label");
+      var labelText = firstLabel ? firstLabel.textContent.trim() : "Quick Facts";
+      var body = document.createElement("div");
+      body.className = "doc-rail-body";
+      while (rail.firstChild) {
+        body.appendChild(rail.firstChild);
+      }
+
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "doc-rail-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.innerHTML =
+        '<span>' + labelText + ' &amp; On This Page</span>' + chevron;
+
+      rail.appendChild(toggle);
+      rail.appendChild(body);
+      rail.classList.add("is-collapsible");
+
+      toggle.addEventListener("click", function () {
+        var expanded = !rail.classList.contains("is-expanded");
+        rail.classList.toggle("is-expanded", expanded);
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+
+      var tocLinks = body.querySelectorAll(".rail-toc a");
+      for (var t = 0; t < tocLinks.length; t++) {
+        tocLinks[t].addEventListener("click", function () {
+          rail.classList.remove("is-expanded");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      }
+    }
+
+    /* Populate data-label on multi-column spec tables for mobile card rendering */
+    var tables = document.querySelectorAll("table.spec-table");
+    for (var k = 0; k < tables.length; k++) {
+      var thead = tables[k].querySelector("thead");
+      if (!thead) continue;
+      var headers = [];
+      var ths = thead.querySelectorAll("th");
+      for (var h = 0; h < ths.length; h++) {
+        headers.push(ths[h].textContent.trim());
+      }
+      if (headers.length < 3) continue;
+      tables[k].classList.add("is-matrix");
+      var rows = tables[k].querySelectorAll("tbody tr");
+      for (var r = 0; r < rows.length; r++) {
+        var cells = rows[r].querySelectorAll("td");
+        for (var c = 1; c < cells.length; c++) {
+          if (headers[c]) cells[c].setAttribute("data-label", headers[c]);
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enhanceMobileContent);
+  } else {
+    enhanceMobileContent();
+  }
 })();
