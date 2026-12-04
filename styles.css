@@ -1046,10 +1046,14 @@ code {
 [data-theme="dark"] .btn {
   border-color: var(--dm-line);
   box-shadow: 4px 4px 0 var(--dm-line);
+  color: var(--ink);
 }
 [data-theme="dark"] .btn:hover {
   box-shadow: 6px 6px 0 var(--dm-line);
+  color: var(--ink);
 }
+[data-theme="dark"] .btn-primary:hover { background: var(--gold-hover); }
+[data-theme="dark"] .btn-secondary:hover { background: var(--teal-hover); }
 [data-theme="dark"] .spec-panel {
   background: var(--dm-deep);
   border-color: var(--dm-line);
@@ -1057,6 +1061,8 @@ code {
 }
 [data-theme="dark"] .spec-panel-head { border-bottom-color: var(--dm-subtle); }
 [data-theme="dark"] .spec-list li { border-bottom-color: var(--dm-subtle); }
+[data-theme="dark"] .spec-val a { color: var(--teal); text-decoration-color: var(--teal); }
+[data-theme="dark"] .spec-val a:hover { background: var(--teal); color: var(--ink); }
 
 /* Sections */
 [data-theme="dark"] .section {
