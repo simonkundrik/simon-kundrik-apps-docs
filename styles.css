@@ -1,32 +1,26 @@
 /* ==========================================================================
-   Kundrik Apps — Urban Neo-Brutalist Editorial System (Rev 5)
-   Anti-AI-Slop Architecture:
-   - Zero purple/indigo dark glows, zero Tailwind blue, zero cream/beige,
-     zero soft blurry drop shadows, zero Inter/Geist, zero eyebrow pills,
-     zero symmetrical 3-card grids, zero em dashes.
+   Kundrik Apps — "Synthetic Concrete" Risograph Neo-Brutalist System (Rev 7)
+   Original Tokyo Risograph Triadic Color Theory (~120° equilateral triad):
+   - Foundation: Pure White (#FFFFFF), Industrial Concrete (#ECEFF3), Heavy Ink (#141518)
+   - Spot Ink 1 (46°):  Sunburst Marigold (#FFC300) — hero stamp, Confluence stage, LIVE tags
+   - Spot Ink 2 (336°): Fluorescent Rose (#FF4D94) — primary CTA, security spotlight, links
+   - Spot Ink 3 (184°): Glacial Ice Cyan (#67EFF7) — secondary CTA, Jira stage, dark-panel accents
 
-   Triadic Color Theory (Stark #FFFFFF + #0A0A0A Ink Foundation):
-   - Triadic Pop 1 (73°):  Acid Lime (#C8FF00) — hero stamp, Confluence stage, LIVE tags
-   - Triadic Pop 2 (9°):   Hot Vermilion (#FF4D2E) — primary CTA, security spotlight
-   - Triadic Pop 3 (166°): Electric Mint (#00E5B0) — Jira stage, verified checkmarks
-
-   Out-of-the-Box Font Theory (Expressive 3-Tier Contrast):
-   - Display: Syne (700/800) — wide avant-garde urban architectural grotesque
-   - Body/UI: Bricolage Grotesque (400-700) — quirky, high-character neo-grotesque
-   - Specs:   Space Mono (400/700) — industrial tabular telemetry & stamps
+   Zero acid lime, zero Tailwind blue, zero purple glow, zero cream.
+   Typography: Syne (Display) + Bricolage Grotesque (Body/UI) + Space Mono (Specs)
    ========================================================================== */
 
 :root {
-  --ink: #0A0A0A;
-  --ink-body: #222222;
-  --ink-muted: #525252;
+  --ink: #141518;
+  --ink-body: #25272C;
+  --ink-muted: #565A64;
   --white: #FFFFFF;
-  --canvas: #F7F7F5;
+  --canvas: #ECEFF3;
 
-  --lime: #C8FF00;
-  --vermilion: #FF4D2E;
-  --vermilion-hover: #E6391C;
-  --mint: #00E5B0;
+  --lime: #FFC300;
+  --vermilion: #FF4D94;
+  --vermilion-hover: #FF2E80;
+  --mint: #67EFF7;
 
   --border: 2.5px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
@@ -175,9 +169,9 @@ code {
 
 /* ---------- Bold Urban Poster Hero ---------- */
 .hero-band {
-  background: var(--white);
-  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background: var(--canvas);
+  background-image: radial-gradient(rgba(20, 21, 24, 0.45) 1px, transparent 1px);
+  background-size: 22px 22px;
   border-bottom: var(--border);
   padding: 38px 0 46px;
 }
@@ -256,12 +250,12 @@ code {
   background: var(--vermilion);
   color: var(--ink);
 }
-.btn-primary:hover { background: #FF6247; color: var(--ink); }
+.btn-primary:hover { background: #FF6BA6; color: var(--ink); }
 .btn-secondary {
   background: var(--mint);
   color: var(--ink);
 }
-.btn-secondary:hover { background: #26F2C2; color: var(--ink); }
+.btn-secondary:hover { background: #8EF5FB; color: var(--ink); }
 
 /* Bold Jet-Black Spec Sheet with Acid Lime Hard Offset Shadow */
 .spec-panel {
@@ -534,7 +528,7 @@ code {
   vertical-align: top;
 }
 .dir-table tr:last-child td { border-bottom: none; }
-.dir-table tbody tr:hover { background: #FAFFE5; }
+.dir-table tbody tr:hover { background: #FFF8D6; }
 .dir-id {
   font-family: var(--font-mono);
   font-size: 12px;
