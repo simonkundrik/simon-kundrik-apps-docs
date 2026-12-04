@@ -29,7 +29,8 @@
         <a href="security.html" aria-current="page">Security</a>
         <a href="eula.html">EULA</a>
         <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
-        <a href="../jira-print-cards/privacy.html">Jira Privacy</a>
+        <a href="../jira-print-cards/privacy.html">Print Cards Privacy</a>
+        <a href="../jira-worklog-exporter/privacy.html">Worklog Exporter Privacy</a>
               <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg><span class="theme-label">DARK</span></button>
       </nav>
     </div>
@@ -67,7 +68,7 @@
         <p class="doc-subtitle">Technical architecture summary for Atlassian Cloud administrators, InfoSec teams, and Marketplace security reviewers.</p>
 
         <div class="summary-box">
-          Both Kundrik Apps Forge products are engineered for <strong>zero-egress, zero-server execution</strong> and are verified eligible for Atlassian's <strong>Runs on Atlassian</strong> program. Customer data never leaves your Atlassian Cloud tenant.
+          All three Kundrik Apps Forge products are engineered for <strong>zero-egress, zero-server execution</strong> and are verified eligible for Atlassian's <strong>Runs on Atlassian</strong> program. Customer data never leaves your Atlassian Cloud tenant.
         </div>
 
         <h2 id="guarantees">1. Architectural Guarantees</h2>
@@ -77,6 +78,7 @@
               <th>Security Control</th>
               <th>CQL Search &amp; Bulk Tools (Confluence)</th>
               <th>Agile Print Cards (Jira)</th>
+              <th>Worklog Report Exporter (Jira)</th>
             </tr>
           </thead>
           <tbody>
@@ -84,14 +86,17 @@
               <td><strong>Hosting Platform</strong></td>
               <td>Atlassian Forge (Custom UI only)</td>
               <td>Atlassian Forge (Custom UI only)</td>
+              <td>Atlassian Forge (Custom UI only)</td>
             </tr>
             <tr>
               <td><strong>External Egress Permissions</strong></td>
-              <td><strong>None</strong> (zero external domains in manifest)</td>
-              <td><strong>None</strong> (zero external domains in manifest)</td>
+              <td><strong>None</strong> (zero external domains)</td>
+              <td><strong>None</strong> (zero external domains)</td>
+              <td><strong>None</strong> (zero external domains)</td>
             </tr>
             <tr>
               <td><strong>Vendor Servers / Databases</strong></td>
+              <td><strong>None</strong></td>
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
             </tr>
@@ -99,15 +104,18 @@
               <td><strong>Forge Backend Storage (KV/SQL)</strong></td>
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
+              <td><strong>None</strong></td>
             </tr>
             <tr>
               <td><strong>Authentication Model</strong></td>
-              <td>User-impersonated via <code>@forge/bridge</code> (inherits signed-in user permissions)</td>
-              <td>User-impersonated via <code>@forge/bridge</code> (inherits signed-in user permissions)</td>
+              <td>User-impersonated via <code>@forge/bridge</code></td>
+              <td>User-impersonated via <code>@forge/bridge</code></td>
+              <td>User-impersonated via <code>@forge/bridge</code></td>
             </tr>
             <tr>
               <td><strong>OAuth Scopes</strong></td>
               <td><code>search:confluence</code>, <code>read:confluence-content.all</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-space.summary</code>, <code>write:confluence-content</code></td>
+              <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
               <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
             </tr>
           </tbody>
@@ -134,7 +142,8 @@
         <a href="../index.html">&larr; Back to Kundrik Apps</a>
         <a href="eula.html">EULA</a>
         <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
-        <a href="../jira-print-cards/privacy.html">Jira Privacy</a>
+        <a href="../jira-print-cards/privacy.html">Print Cards Privacy</a>
+        <a href="../jira-worklog-exporter/privacy.html">Worklog Exporter Privacy</a>
       </div>
     </div>
   </footer>
