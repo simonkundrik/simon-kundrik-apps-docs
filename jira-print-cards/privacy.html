@@ -3,63 +3,114 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Agile Print Cards for Jira</title>
+  <title>Privacy Policy — Agile Print Cards for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
-      <nav class="nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#141413"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#F6F5F1"/>
+            <rect x="21" y="21" width="3" height="3" fill="#1D4ED8"/>
+          </svg>
+        </span>
+        <span>Kundrik Apps</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
-        <a href="support.html">Support</a>
+        <a href="support.html">Support &amp; Docs</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
         <a href="../legal/security.html">Security</a>
         <a href="../legal/eula.html">EULA</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <article class="doc">
-      <h1>Privacy Policy — Agile Print Cards for Jira</h1>
-      <p class="meta">Effective Date: December 2026 &middot; Vendor: Simon Kundrik (United Kingdom, Sole Trader)</p>
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Agile Print Cards for Jira</span>
+      <span>/</span>
+      <span>Privacy Policy</span>
+    </p>
 
-      <div class="callout">
-        <strong>Short version:</strong> Agile Print Cards for Jira is <strong>read-only</strong>, runs 100% inside Atlassian Forge and your browser, generates QR codes locally offline, makes <strong>zero external network requests</strong>, and stores <strong>no Jira issue content</strong> anywhere outside Atlassian.
-      </div>
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Document Metadata</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Agile Print Cards for Jira</strong></li>
+          <li><span>Platform</span><strong>Jira Cloud (Forge)</strong></li>
+          <li><span>Permissions</span><strong>Read-Only (2 Scopes)</strong></li>
+          <li><span>Effective Date</span><strong>December 2026</strong></li>
+          <li><span>Contact</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#egress">1. Zero External Egress</a></li>
+          <li><a href="#scopes">2. Read-Only Permissions</a></li>
+          <li><a href="#storage">3. Storage &amp; Preferences</a></li>
+          <li><a href="#residency">4. Residency &amp; Deletion</a></li>
+          <li><a href="#subprocessors">5. Subprocessors &amp; Analytics</a></li>
+          <li><a href="#contact">6. UK GDPR &amp; Contact</a></li>
+        </ul>
+      </aside>
 
-      <h2>1. Zero External Data Egress ("Runs on Atlassian")</h2>
-      <p>The app runs solely inside Atlassian Forge Custom UI and declares no external fetch/egress permissions. QR codes linking to your Jira issues are rendered locally in JavaScript inside your browser—issue URLs and issue fields are never sent to any external QR API or third-party server.</p>
+      <article class="doc-article">
+        <h1>Privacy Policy — Agile Print Cards for Jira</h1>
+        <p class="doc-subtitle">How Agile Print Cards for Jira accesses Jira Cloud issues, generates QR codes offline, and protects customer data.</p>
 
-      <h2>2. Read-Only Jira Permissions</h2>
-      <p>The app requests only two read-only OAuth scopes and cannot create, modify, or delete Jira issues:</p>
-      <ul>
-        <li><code>read:jira-work</code> — Run your JQL searches via <code>POST /rest/api/3/search/jql</code> and detect custom field IDs (story points, sprint, epic link) via <code>GET /rest/api/3/field</code>.</li>
-        <li><code>read:jira-user</code> — Display assignee names on printed cards when enabled.</li>
-      </ul>
-      <p>All requests execute strictly under the signed-in user's existing Jira project and issue-security permissions.</p>
+        <div class="summary-box">
+          <strong>Summary:</strong> Agile Print Cards for Jira is <strong>strictly read-only</strong>, runs 100% inside Atlassian Forge and your browser, generates QR codes locally offline, makes <strong>zero external network requests</strong>, and stores <strong>no Jira issue content</strong> anywhere outside Atlassian.
+        </div>
 
-      <h2>3. Storage &amp; Browser Preferences</h2>
-      <ul>
-        <li><strong>No Server-Side Storage:</strong> Zero external databases and zero Forge backend KV/SQL storage.</li>
-        <li><strong>Local Preferences Only:</strong> Layout choices (e.g. 6 per page, paper size, selected card fields) are stored only in your browser's <code>localStorage</code> and contain no Jira issue content.</li>
-        <li><strong>Optional Printable HTML Download:</strong> Generated directly in your browser's memory and saved locally to your device.</li>
-      </ul>
+        <h2 id="egress">1. Zero External Data Egress ("Runs on Atlassian")</h2>
+        <p>The app runs solely inside Atlassian Forge Custom UI and declares no external fetch or egress permissions. QR codes linking back to your Jira issues are rendered locally in JavaScript inside your browser — issue URLs and issue fields are never sent to any external QR API or third-party server.</p>
 
-      <h2>4. Data Residency, Retention &amp; Deletion</h2>
-      <p>No customer content leaves your Atlassian Cloud instance. Uninstalling the app immediately revokes all app access. Clearing browser site data removes saved layout preferences.</p>
+        <h2 id="scopes">2. Read-Only Jira Permissions</h2>
+        <p>The app requests only two read-only OAuth scopes and cannot create, modify, or delete Jira issues:</p>
+        <ul>
+          <li><code>read:jira-work</code> — Run your JQL searches via <code>POST /rest/api/3/search/jql</code> and auto-detect custom field IDs (Story Points, Sprint, Epic Link) via <code>GET /rest/api/3/field</code>.</li>
+          <li><code>read:jira-user</code> — Display assignee names on printed cards when enabled.</li>
+        </ul>
+        <p>All requests execute strictly under the signed-in user's existing Jira project and issue-security permissions.</p>
 
-      <h2>5. Subprocessors &amp; Analytics</h2>
-      <p>Zero third-party subprocessors, external APIs, or tracking/analytics scripts are used. Runtime hosting is provided solely by Atlassian Forge.</p>
+        <h2 id="storage">3. Storage &amp; Browser Preferences</h2>
+        <ul>
+          <li><strong>No Server-Side Storage:</strong> Zero external databases and zero Forge backend KV/SQL storage.</li>
+          <li><strong>Local Preferences Only:</strong> Layout choices (e.g. 6 per page, paper size, selected card fields) are stored strictly in your browser's <code>localStorage</code> and contain no Jira issue content.</li>
+          <li><strong>Optional Printable HTML Download:</strong> Generated directly in your browser's memory and saved locally to your device.</li>
+        </ul>
 
-      <h2>6. GDPR / UK GDPR &amp; Contact</h2>
-      <p><strong>Simon Kundrik</strong> (United Kingdom)<br />Email: <code>support@kundrikapps.co.uk</code> <em>(placeholder — replace with custom domain email prior to Paid-via-Atlassian submission)</em></p>
-    </article>
+        <h2 id="residency">4. Data Residency, Retention &amp; Deletion</h2>
+        <p>No customer content leaves your Atlassian Cloud instance. Uninstalling the app immediately revokes all app access. Clearing browser site data removes saved layout preferences.</p>
+
+        <h2 id="subprocessors">5. Subprocessors &amp; Analytics</h2>
+        <p>Zero third-party subprocessors, external APIs, or tracking/analytics scripts are used. Runtime hosting is provided solely by Atlassian Forge.</p>
+
+        <h2 id="contact">6. GDPR / UK GDPR &amp; Contact</h2>
+        <p><strong>Kundrik Apps</strong> — Simon Kundrik (United Kingdom)<br />Email: <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a></p>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Simon Kundrik</span>
-    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="support.html">Support &amp; Docs</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

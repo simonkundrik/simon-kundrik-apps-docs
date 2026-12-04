@@ -3,15 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Security &amp; Trust Overview — Simon Kundrik Apps</title>
+  <title>Security &amp; Trust Overview — Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
-      <nav class="nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#141413"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#F6F5F1"/>
+            <rect x="21" y="21" width="3" height="3" fill="#1D4ED8"/>
+          </svg>
+        </span>
+        <span>Kundrik Apps</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
+        <a href="security.html" aria-current="page">Security</a>
         <a href="eula.html">EULA</a>
         <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
         <a href="../jira-print-cards/privacy.html">Jira Privacy</a>
@@ -19,74 +33,108 @@
     </div>
   </header>
 
-  <main class="container">
-    <article class="doc">
-      <h1>Security &amp; Trust Overview</h1>
-      <p class="meta">Architecture Summary for Atlassian Cloud Administrators &amp; Security Reviews</p>
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Legal &amp; Trust</span>
+      <span>/</span>
+      <span>Security &amp; Architecture Overview</span>
+    </p>
 
-      <div class="callout">
-        Both Forge apps are designed for <strong>zero-egress, zero-server execution</strong> and are confirmed eligible for Atlassian's <strong>Runs on Atlassian</strong> program.
-      </div>
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Trust Summary</p>
+        <ul class="rail-meta">
+          <li><span>Program</span><strong>Runs on Atlassian Eligible</strong></li>
+          <li><span>External Egress</span><strong>None (Zero Domains)</strong></li>
+          <li><span>Subprocessors</span><strong>None (Atlassian Only)</strong></li>
+          <li><span>Disclosure SLA</span><strong>&le; 24 Hours Acknowledgement</strong></li>
+          <li><span>Security Contact</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#guarantees">1. Architectural Guarantees</a></li>
+          <li><a href="#hardening">2. Client-Side Hardening</a></li>
+          <li><a href="#disclosure">3. Vulnerability Disclosure</a></li>
+        </ul>
+      </aside>
 
-      <h2>1. Architectural Guarantees</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Security Control</th>
-            <th>CQL Search &amp; Bulk Tools (Confluence)</th>
-            <th>Agile Print Cards (Jira)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Hosting Platform</td>
-            <td>Atlassian Forge (Custom UI only)</td>
-            <td>Atlassian Forge (Custom UI only)</td>
-          </tr>
-          <tr>
-            <td>External Egress Permissions</td>
-            <td><strong>None</strong> (zero external domains in manifest)</td>
-            <td><strong>None</strong> (zero external domains in manifest)</td>
-          </tr>
-          <tr>
-            <td>Vendor Servers / Databases</td>
-            <td><strong>None</strong></td>
-            <td><strong>None</strong></td>
-          </tr>
-          <tr>
-            <td>Forge Backend Storage (KV/SQL)</td>
-            <td><strong>None</strong></td>
-            <td><strong>None</strong></td>
-          </tr>
-          <tr>
-            <td>Authentication Model</td>
-            <td>User-impersonated via <code>@forge/bridge</code> (strictly inherits signed-in user permissions)</td>
-            <td>User-impersonated via <code>@forge/bridge</code> (strictly inherits signed-in user permissions)</td>
-          </tr>
-          <tr>
-            <td>OAuth Scopes</td>
-            <td><code>search:confluence</code>, <code>read:confluence-content.all</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-space.summary</code>, <code>write:confluence-content</code></td>
-            <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
-          </tr>
-        </tbody>
-      </table>
+      <article class="doc-article">
+        <h1>Security &amp; Trust Overview</h1>
+        <p class="doc-subtitle">Technical architecture summary for Atlassian Cloud administrators, InfoSec teams, and Marketplace security reviewers.</p>
 
-      <h2>2. Client-Side Hardening</h2>
-      <ul>
-        <li><strong>XSS Prevention:</strong> All issue/page titles, descriptions, labels, and user names are HTML-escaped or inserted via <code>textContent</code> before rendering.</li>
-        <li><strong>CSV Formula Injection Mitigation:</strong> Exported cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are safely neutralized.</li>
-        <li><strong>No External Asset Loads:</strong> Icons, stylesheets, JavaScript bundles, and QR code generation libraries are statically bundled inside the Forge deployment artifact.</li>
-        <li><strong>Safe Bulk Operations:</strong> Confluence bulk actions default to Dry-Run mode, enforce explicit <code>TRASH</code> confirmation before destructive deletes, respect <code>HTTP 429 Retry-After</code> rate limits, and produce downloadable JSON audit trails.</li>
-      </ul>
+        <div class="summary-box">
+          Both Kundrik Apps Forge products are engineered for <strong>zero-egress, zero-server execution</strong> and are verified eligible for Atlassian's <strong>Runs on Atlassian</strong> program. Customer data never leaves your Atlassian Cloud tenant.
+        </div>
 
-      <h2>3. Vulnerability Disclosure</h2>
-      <p>To report a suspected security issue, email <code>support@kundrikapps.co.uk</code> with the subject <code>[SECURITY]</code>. We acknowledge security reports within 24 hours and prioritize fixes ahead of feature work.</p>
-    </article>
+        <h2 id="guarantees">1. Architectural Guarantees</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Security Control</th>
+              <th>CQL Search &amp; Bulk Tools (Confluence)</th>
+              <th>Agile Print Cards (Jira)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hosting Platform</strong></td>
+              <td>Atlassian Forge (Custom UI only)</td>
+              <td>Atlassian Forge (Custom UI only)</td>
+            </tr>
+            <tr>
+              <td><strong>External Egress Permissions</strong></td>
+              <td><strong>None</strong> (zero external domains in manifest)</td>
+              <td><strong>None</strong> (zero external domains in manifest)</td>
+            </tr>
+            <tr>
+              <td><strong>Vendor Servers / Databases</strong></td>
+              <td><strong>None</strong></td>
+              <td><strong>None</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Forge Backend Storage (KV/SQL)</strong></td>
+              <td><strong>None</strong></td>
+              <td><strong>None</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Authentication Model</strong></td>
+              <td>User-impersonated via <code>@forge/bridge</code> (inherits signed-in user permissions)</td>
+              <td>User-impersonated via <code>@forge/bridge</code> (inherits signed-in user permissions)</td>
+            </tr>
+            <tr>
+              <td><strong>OAuth Scopes</strong></td>
+              <td><code>search:confluence</code>, <code>read:confluence-content.all</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-space.summary</code>, <code>write:confluence-content</code></td>
+              <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="hardening">2. Client-Side Hardening</h2>
+        <ul>
+          <li><strong>XSS Prevention:</strong> All issue and page titles, descriptions, labels, and user names are HTML-escaped or inserted via <code>textContent</code> prior to rendering.</li>
+          <li><strong>CSV Formula Injection Mitigation:</strong> Exported cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are safely neutralized for Microsoft Excel and Google Sheets.</li>
+          <li><strong>No External Asset Loads:</strong> Icons, stylesheets, JavaScript bundles, and QR code generation libraries are statically bundled inside the Forge deployment artifact.</li>
+          <li><strong>Safe Bulk Operations:</strong> Confluence bulk actions default to Dry-Run mode, enforce explicit <code>TRASH</code> confirmation before destructive deletes, respect <code>HTTP 429 Retry-After</code> rate limits, and produce downloadable JSON audit trails.</li>
+        </ul>
+
+        <h2 id="disclosure">3. Vulnerability Disclosure</h2>
+        <p>To report a suspected security issue, email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> with the subject <code>[SECURITY]</code>. We acknowledge security reports within 24 hours and prioritize fixes ahead of feature work.</p>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Simon Kundrik</span>
-    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="eula.html">EULA</a>
+        <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
+        <a href="../jira-print-cards/privacy.html">Jira Privacy</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

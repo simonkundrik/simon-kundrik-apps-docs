@@ -3,15 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support — CQL Search &amp; Bulk Tools for Confluence</title>
+  <title>Documentation &amp; Support — CQL Search &amp; Bulk Tools for Confluence | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
-      <nav class="nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#141413"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#F6F5F1"/>
+            <rect x="21" y="21" width="3" height="3" fill="#1D4ED8"/>
+          </svg>
+        </span>
+        <span>Kundrik Apps</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
+        <a href="support.html" aria-current="page">Support &amp; Docs</a>
         <a href="privacy.html">Privacy</a>
         <a href="../legal/security.html">Security</a>
         <a href="../legal/eula.html">EULA</a>
@@ -19,39 +33,88 @@
     </div>
   </header>
 
-  <main class="container">
-    <article class="doc">
-      <h1>Support — CQL Search &amp; Bulk Tools for Confluence</h1>
-      <p class="meta">Response Target: Within 2 business days (Monday–Friday, 09:00–17:30 UK / Europe/London)</p>
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>CQL Search &amp; Bulk Tools for Confluence</span>
+      <span>/</span>
+      <span>Documentation &amp; Support</span>
+    </p>
 
-      <h2>Contact Support</h2>
-      <p>Email <code>support@kundrikapps.co.uk</code> with:</p>
-      <ul>
-        <li>Your browser name and version (e.g. Chrome 131, Firefox 133).</li>
-        <li>The CQL query used (with any sensitive titles or terms redacted).</li>
-        <li>The downloaded JSON <strong>Audit Log</strong> from the Bulk Actions panel (if reporting a bulk action issue).</li>
-        <li>Any HTTP status code shown in the status bar.</li>
-      </ul>
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Support Overview</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>CQL Search &amp; Bulk Tools</strong></li>
+          <li><span>Response SLA</span><strong>&le; 2 UK Business Days</strong></li>
+          <li><span>Hours</span><strong>Mon–Fri, 09:00–17:30 UK</strong></li>
+          <li><span>Email</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+          <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+      </aside>
 
-      <h2>Frequently Asked Questions</h2>
+      <article class="doc-article">
+        <h1>Documentation &amp; Support — CQL Search &amp; Bulk Tools for Confluence</h1>
+        <p class="doc-subtitle">Quick-start guide, safe bulk-action workflow, and direct engineer support for Confluence Cloud teams.</p>
 
-      <h3>Why did a bulk action return HTTP 403 on some pages?</h3>
-      <p>Every search and write request runs under your signed-in Confluence account via <code>@forge/bridge</code>. If you do not hold edit, archive, or delete permission in a target space or restricted page, Confluence rejects that item while allowing permitted items to succeed.</p>
+        <h2 id="quickstart">Quick Start Guide</h2>
+        <ol>
+          <li><strong>Open the App:</strong> From any Confluence Cloud site, open <strong>Apps &rarr; CQL Search &amp; Bulk Tools</strong> (or launch from any Space sidebar to scope queries automatically to that space).</li>
+          <li><strong>Query Content:</strong> Choose a built-in preset (such as stale pages or unlabelled drafts), compose filters visually, or type raw CQL directly and click <strong>Run CQL Search</strong>.</li>
+          <li><strong>Export Results:</strong> Download matching rows as formula-safe <strong>CSV</strong>, structured <strong>JSON</strong>, or copy a clean <strong>Markdown</strong> table to your clipboard.</li>
+          <li><strong>Run Safe Bulk Actions:</strong> Select target pages, leave <strong>Dry-run preview</strong> checked to verify affected items first, then uncheck Dry-run to apply label updates, watcher changes, archiving, or trashing with a downloadable JSON audit log.</li>
+        </ol>
 
-      <h3>How does Dry-Run mode work?</h3>
-      <p>Dry-run mode is enabled by default. When checked, the app previews every selected item and produces an audit log without sending any write API calls to Confluence. Uncheck Dry-run only once you have verified the target list.</p>
+        <h2 id="contact">Contact Support</h2>
+        <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) and include:</p>
+        <ul>
+          <li>Your browser name and version (e.g. Chrome 131, Firefox 133).</li>
+          <li>The CQL query used (with any sensitive titles or terms redacted).</li>
+          <li>The downloaded JSON <strong>Audit Log</strong> from the Bulk Actions panel (if reporting a bulk action issue).</li>
+          <li>Any HTTP status code displayed in the status bar.</li>
+        </ul>
 
-      <h3>Can I back up or share my saved CQL queries?</h3>
-      <p>Yes. Saved queries live in browser <code>localStorage</code> and can be exported or imported as a standard JSON file using the Export / Import buttons in the search bar.</p>
+        <h2 id="faq">Troubleshooting &amp; FAQ</h2>
 
-      <h3>Why is CSV output prefixed with an apostrophe on some titles?</h3>
-      <p>Titles starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped to prevent spreadsheet formula injection when opened in Microsoft Excel or Google Sheets.</p>
-    </article>
+        <details class="faq-item" open>
+          <summary>Why did a bulk action return HTTP 403 on some pages?</summary>
+          <p>Every search and write request runs under your signed-in Confluence account via <code>@forge/bridge</code>. If you do not hold edit, archive, or delete permission in a target space or restricted page, Confluence rejects that item while allowing permitted items to succeed.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does Dry-Run mode work?</summary>
+          <p>Dry-run mode is enabled by default. When checked, the app previews every selected item and produces an audit log without sending any write API calls to Confluence. Uncheck Dry-run only once you have verified the target list.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I back up or share my saved CQL queries?</summary>
+          <p>Yes. Saved queries live in browser <code>localStorage</code> and can be exported or imported as a standard JSON file using the Export / Import controls in the search bar.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is CSV output prefixed with an apostrophe on some titles?</summary>
+          <p>Titles starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped to prevent spreadsheet formula injection when opened in Microsoft Excel or Google Sheets.</p>
+        </details>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Simon Kundrik</span>
-    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

@@ -3,15 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support — Agile Print Cards for Jira</title>
+  <title>Documentation &amp; Support — Agile Print Cards for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../index.html">Simon Kundrik Apps</a>
-      <nav class="nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#141413"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#F6F5F1"/>
+            <rect x="21" y="21" width="3" height="3" fill="#1D4ED8"/>
+          </svg>
+        </span>
+        <span>Kundrik Apps</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
+        <a href="support.html" aria-current="page">Support &amp; Docs</a>
         <a href="privacy.html">Privacy</a>
         <a href="../legal/security.html">Security</a>
         <a href="../legal/eula.html">EULA</a>
@@ -19,39 +33,88 @@
     </div>
   </header>
 
-  <main class="container">
-    <article class="doc">
-      <h1>Support — Agile Print Cards for Jira</h1>
-      <p class="meta">Response Target: Within 2 business days (Monday–Friday, 09:00–17:30 UK / Europe/London)</p>
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Agile Print Cards for Jira</span>
+      <span>/</span>
+      <span>Documentation &amp; Support</span>
+    </p>
 
-      <h2>Contact Support</h2>
-      <p>Email <code>support@kundrikapps.co.uk</code> with:</p>
-      <ul>
-        <li>Your browser name and version.</li>
-        <li>The selected layout (e.g. 6 per page, Avery L7160) and paper size.</li>
-        <li>The JQL query used (with any sensitive terms redacted).</li>
-        <li>A screenshot of the preview or print dialog if reporting an alignment issue.</li>
-      </ul>
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Support Overview</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Agile Print Cards for Jira</strong></li>
+          <li><span>Response SLA</span><strong>&le; 2 UK Business Days</strong></li>
+          <li><span>Hours</span><strong>Mon–Fri, 09:00–17:30 UK</strong></li>
+          <li><span>Email</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+          <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+      </aside>
 
-      <h2>Frequently Asked Questions</h2>
+      <article class="doc-article">
+        <h1>Documentation &amp; Support — Agile Print Cards for Jira</h1>
+        <p class="doc-subtitle">Quick-start guide, Avery label print calibration tips, and direct engineer support for Jira Cloud teams.</p>
 
-      <h3>Avery L7160 / L7163 labels are slightly misaligned when printed</h3>
-      <p>In your browser's Print dialog, set <strong>Scale</strong> to <code>100%</code> (or <em>Actual size</em> — never <em>Fit to page</em>) and set <strong>Margins</strong> to <em>None</em> or <em>Default</em>. Both templates are calibrated for A4 portrait sheets and support a <em>Start at position</em> offset so you can reuse part-used label sheets.</p>
+        <h2 id="quickstart">Quick Start Guide</h2>
+        <ol>
+          <li><strong>Launch from Anywhere:</strong> Open <strong>Apps &rarr; Agile Print Cards</strong> for global printing, open <strong>Print Cards</strong> inside any Jira Project sidebar, or click <strong>&bull;&bull;&bull; &rarr; Print card</strong> on any individual Jira issue.</li>
+          <li><strong>Load Issues:</strong> Pick a preset (active sprint, recently updated, open backlog), build JQL visually, or enter custom JQL and click <strong>Load issues</strong>.</li>
+          <li><strong>Choose Layout &amp; Fields:</strong> Select 1–12 cards per page (A4 or US Letter, portrait or landscape) or exact <strong>Avery L7160 / L7163</strong> sheets with a start-position offset. Toggle Story Points, Sprint, Epic Link, Assignee, Priority, Description, and offline QR codes.</li>
+          <li><strong>Print at 100% Scale:</strong> Click <strong>Print</strong> (or <strong>Download printable HTML</strong> for guaranteed print-dialog compatibility across corporate browser policies).</li>
+        </ol>
 
-      <h3>Clicking "Print" does not open the print dialog</h3>
-      <p>Some corporate browser policies restrict <code>window.print()</code> inside embedded app iframes. Click <strong>Download printable HTML</strong> instead and open the saved file in a normal browser tab—it triggers the print dialog automatically.</p>
+        <h2 id="contact">Contact Support</h2>
+        <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) with:</p>
+        <ul>
+          <li>Your browser name and version.</li>
+          <li>The selected layout (e.g. 6 per page, Avery L7160) and paper size.</li>
+          <li>The JQL query used (with any sensitive terms redacted).</li>
+          <li>A screenshot of the preview or print dialog if reporting an alignment issue.</li>
+        </ul>
 
-      <h3>Why are Story Points missing on some cards?</h3>
-      <p>The app inspects <code>/rest/api/3/field</code> automatically to detect both team-managed (<em>Story point estimate</em>) and company-managed (<em>Story Points</em>) custom fields. Confirm the field is populated on the issue and visible to your account.</p>
+        <h2 id="faq">Troubleshooting &amp; FAQ</h2>
 
-      <h3>Why did Jira return an "Unbounded JQL" error?</h3>
-      <p>Jira Cloud's enhanced search endpoint (<code>/rest/api/3/search/jql</code>) requires at least one bounding filter, such as <code>project = ENG</code> or <code>updated &gt;= -14d</code>.</p>
-    </article>
+        <details class="faq-item" open>
+          <summary>Avery L7160 / L7163 labels are slightly misaligned when printed</summary>
+          <p>In your browser's Print dialog, set <strong>Scale</strong> to <code>100%</code> (or <em>Actual size</em> — never <em>Fit to page</em>) and set <strong>Margins</strong> to <em>None</em> or <em>Default</em>. Both templates are calibrated for A4 portrait sheets and support a <em>Start at position</em> offset so you can reuse part-used label sheets.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Clicking "Print" does not open the print dialog</summary>
+          <p>Some corporate browser policies restrict <code>window.print()</code> inside embedded app iframes. Click <strong>Download printable HTML</strong> instead and open the saved file in a normal browser tab — it triggers the print dialog automatically.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why are Story Points missing on some cards?</summary>
+          <p>The app inspects <code>/rest/api/3/field</code> automatically to detect both team-managed (<em>Story point estimate</em>) and company-managed (<em>Story Points</em>) custom fields. Confirm the field is populated on the issue and visible to your account.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why did Jira return an "Unbounded JQL" error?</summary>
+          <p>Jira Cloud's enhanced search endpoint (<code>/rest/api/3/search/jql</code>) requires at least one bounding filter, such as <code>project = ENG</code> or <code>updated &gt;= -14d</code>.</p>
+        </details>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <span>&copy; 2026 Simon Kundrik</span>
-    <a href="../index.html">&larr; Back to Simon Kundrik Apps</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
