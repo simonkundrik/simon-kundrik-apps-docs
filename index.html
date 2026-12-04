@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 </head>
 <body>
   <header class="site-header" data-site-header data-root=""></header>
-  <script src="nav.js?v=12"></script>
+  <script src="nav.js?v=13"></script>
 
   <div class="ticker-bar" aria-label="Studio facts">
     <div class="ticker-inner">
@@ -69,6 +69,10 @@
               <span class="spec-val">&le; 2 UK Business Days</span>
             </li>
             <li>
+              <span class="spec-key">Atlassian Partner</span>
+              <span class="spec-val"><a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=hero_spec" target="_blank" rel="noopener">Marketplace Profile &nearr;</a></span>
+            </li>
+            <li>
               <span class="spec-key">Direct Email</span>
               <span class="spec-val"><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></span>
             </li>
@@ -84,9 +88,14 @@
             <p class="section-num">01 / Atlassian Cloud</p>
             <h2 class="section-title">Forge-Native Apps</h2>
           </div>
-          <p class="section-desc">
-            Modern, lightweight replacements for legacy Connect apps ahead of Connect EOL. Zero off-Atlassian infrastructure, minimal OAuth scopes, and instant client-side execution.
-          </p>
+          <div>
+            <p class="section-desc">
+              Modern, lightweight replacements for legacy Connect apps ahead of Connect EOL. Zero off-Atlassian infrastructure, minimal OAuth scopes, and instant client-side execution.
+            </p>
+            <p class="marketplace-vendor-bar">
+              <a class="marketplace-vendor-link" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=forge_section" target="_blank" rel="noopener">View Kundrik Apps on Atlassian Marketplace &nearr;</a>
+            </p>
+          </div>
         </div>
 
         <div class="product-stack">
@@ -120,6 +129,10 @@
                   <dd>None (Zero Servers)</dd>
                 </div>
               </dl>
+              <div class="product-marketplace-slot" data-marketplace-app="cql-search-bulk-tools">
+                <span class="marketplace-pending-pill">In Marketplace Review</span>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=cql_card_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+              </div>
               <div class="product-links">
                 <a href="cql-search-bulk-tools/support.html">Docs &amp; Support</a>
                 <a href="cql-search-bulk-tools/privacy.html">Privacy Policy</a>
@@ -167,6 +180,10 @@
                   <dd>100% Offline in Browser</dd>
                 </div>
               </dl>
+              <div class="product-marketplace-slot" data-marketplace-app="jira-print-cards">
+                <span class="marketplace-pending-pill">In Marketplace Review</span>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=print_cards_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+              </div>
               <div class="product-links">
                 <a href="jira-print-cards/support.html">Docs &amp; Support</a>
                 <a href="jira-print-cards/privacy.html">Privacy Policy</a>
@@ -214,6 +231,10 @@
                   <dd>None (Zero Servers)</dd>
                 </div>
               </dl>
+              <div class="product-marketplace-slot" data-marketplace-app="jira-worklog-exporter">
+                <span class="marketplace-pending-pill">In Marketplace Review</span>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=worklog_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+              </div>
               <div class="product-links">
                 <a href="jira-worklog-exporter/support.html">Docs &amp; Support</a>
                 <a href="jira-worklog-exporter/privacy.html">Privacy Policy</a>
@@ -262,7 +283,7 @@
                 <td class="dir-id">ACT-01</td>
                 <td>
                   <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_stateful_delta.png" alt="Stateful Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);flex-shrink:0;margin-top:2px;" loading="lazy" />
+                    <img src="assets/apify/icon_stateful_delta.png" alt="Stateful Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
                     <div>
                       <span class="dir-title">Stateful RSS, Sitemap &amp; JSON Delta Monitor</span>
                       <span class="dir-sub">Conditional ETag/304 caching across RSS, Atom, XML sitemaps, and JSON dot-paths with regex filtering.</span>
@@ -277,7 +298,7 @@
                 <td class="dir-id">ACT-02</td>
                 <td>
                   <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_multi_ats_jobs.png" alt="Multi-ATS Jobs Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);flex-shrink:0;margin-top:2px;" loading="lazy" />
+                    <img src="assets/apify/icon_multi_ats_jobs.png" alt="Multi-ATS Jobs Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
                     <div>
                       <span class="dir-title">Multi-ATS Jobs API &amp; Delta Monitor</span>
                       <span class="dir-sub">Official public JSON board endpoints across Greenhouse, Lever, Ashby, SmartRecruiters, Workable, and Recruitee.</span>
@@ -292,7 +313,7 @@
                 <td class="dir-id">ACT-03</td>
                 <td>
                   <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_shopify_price.png" alt="Shopify Price &amp; Restock Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);flex-shrink:0;margin-top:2px;" loading="lazy" />
+                    <img src="assets/apify/icon_shopify_price.png" alt="Shopify Price &amp; Restock Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
                     <div>
                       <span class="dir-title">Shopify Store Price, Discount &amp; Restock Monitor</span>
                       <span class="dir-sub">Variant-level price drops, back-in-stock alerts, sale detection, and currency normalization via public <code>products.json</code>.</span>
@@ -307,7 +328,7 @@
                 <td class="dir-id">ACT-04</td>
                 <td>
                   <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_status_ssl.png" alt="Status Page &amp; SSL Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);flex-shrink:0;margin-top:2px;" loading="lazy" />
+                    <img src="assets/apify/icon_status_ssl.png" alt="Status Page &amp; SSL Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
                     <div>
                       <span class="dir-title">Status Page, SSL Expiry &amp; Endpoint Change Monitor</span>
                       <span class="dir-sub">Auto-detects Statuspage.io, Instatus, BetterStack, and RSS/Atom feeds plus live HTTPS uptime &amp; TLS certificate expiry.</span>
@@ -322,7 +343,7 @@
                 <td class="dir-id">ACT-05</td>
                 <td>
                   <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_sec_edgar.png" alt="SEC EDGAR Filings Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);flex-shrink:0;margin-top:2px;" loading="lazy" />
+                    <img src="assets/apify/icon_sec_edgar.png" alt="SEC EDGAR Filings Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
                     <div>
                       <span class="dir-title">SEC EDGAR Public Filings &amp; Insider Form 4 Delta Monitor</span>
                       <span class="dir-sub">Official SEC JSON API by ticker or CIK for 8-K (with item code decoder), 10-K, 10-Q, Form 4, 13F, and SC 13D/G.</span>
@@ -392,6 +413,7 @@
     <div class="footer-inner">
       <span>&copy; 2026 KUNDRIK APPS / SIMON KUNDRIK (UNITED KINGDOM)</span>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
         <a href="legal/security.html">Security</a>
         <a href="legal/eula.html">EULA</a>
         <a href="cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
