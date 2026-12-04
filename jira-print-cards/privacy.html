@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Agile Print Cards for Jira | Kundrik Apps</title>
+  <title>Privacy Policy: Agile Print Cards for Jira | Kundrik Apps</title>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -16,12 +16,12 @@
       <a class="brand-lockup" href="../index.html">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="4" fill="#111112"/>
-            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#FAFAFA"/>
-            <rect x="21" y="21" width="3" height="3" fill="#34D399"/>
+            <rect width="32" height="32" rx="4" fill="#C8FF00"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#0A0A0A"/>
+            <rect x="21" y="21" width="3" height="3" fill="#FF4D2E"/>
           </svg>
         </span>
-        <span>Kundrik Apps</span>
+        <span>KUNDRIK APPS</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="../index.html">Home</a>
@@ -64,7 +64,7 @@
       </aside>
 
       <article class="doc-article">
-        <h1>Privacy Policy — Agile Print Cards for Jira</h1>
+        <h1>Privacy Policy: Agile Print Cards for Jira</h1>
         <p class="doc-subtitle">How Agile Print Cards for Jira accesses Jira Cloud issues, generates QR codes offline, and protects customer data.</p>
 
         <div class="summary-box">
@@ -72,13 +72,13 @@
         </div>
 
         <h2 id="egress">1. Zero External Data Egress ("Runs on Atlassian")</h2>
-        <p>The app runs solely inside Atlassian Forge Custom UI and declares no external fetch or egress permissions. QR codes linking back to your Jira issues are rendered locally in JavaScript inside your browser — issue URLs and issue fields are never sent to any external QR API or third-party server.</p>
+        <p>The app runs solely inside Atlassian Forge Custom UI and declares no external fetch or egress permissions. QR codes linking back to your Jira issues are rendered locally in JavaScript inside your browser: issue URLs and issue fields are never sent to any external QR API or third-party server.</p>
 
         <h2 id="scopes">2. Read-Only Jira Permissions</h2>
         <p>The app requests only two read-only OAuth scopes and cannot create, modify, or delete Jira issues:</p>
         <ul>
-          <li><code>read:jira-work</code> — Run your JQL searches via <code>POST /rest/api/3/search/jql</code> and auto-detect custom field IDs (Story Points, Sprint, Epic Link) via <code>GET /rest/api/3/field</code>.</li>
-          <li><code>read:jira-user</code> — Display assignee names on printed cards when enabled.</li>
+          <li><code>read:jira-work</code>: Run your JQL searches via <code>POST /rest/api/3/search/jql</code> and auto-detect custom field IDs (Story Points, Sprint, Epic Link) via <code>GET /rest/api/3/field</code>.</li>
+          <li><code>read:jira-user</code>: Display assignee names on printed cards when enabled.</li>
         </ul>
         <p>All requests execute strictly under the signed-in user's existing Jira project and issue-security permissions.</p>
 
@@ -96,7 +96,7 @@
         <p>Zero third-party subprocessors, external APIs, or tracking/analytics scripts are used. Runtime hosting is provided solely by Atlassian Forge.</p>
 
         <h2 id="contact">6. GDPR / UK GDPR &amp; Contact</h2>
-        <p><strong>Kundrik Apps</strong> — Simon Kundrik (United Kingdom)<br />Email: <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a></p>
+        <p><strong>Kundrik Apps</strong>: Simon Kundrik (United Kingdom)<br />Email: <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a></p>
       </article>
     </div>
   </main>

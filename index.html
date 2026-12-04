@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kundrik Apps — Zero-Egress Atlassian Forge Apps &amp; Cloud Monitors</title>
+  <title>Kundrik Apps | Zero-Egress Atlassian Forge Apps &amp; Web Monitors</title>
   <meta name="description" content="Independent UK software studio building zero-egress Runs-on-Atlassian Forge apps for Jira and Confluence Cloud, plus proxy-free stateful monitoring Actors on Apify." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-lockup" href="index.html">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="4" fill="#111112"/>
-            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#FAFAFA"/>
-            <rect x="21" y="21" width="3" height="3" fill="#34D399"/>
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" fill="#C8FF00"/>
+            <path d="M9 8h3.6v7.1L19.4 8h4.4l-7.1 7.4L24 24h-4.5l-5.5-6.6-1.4 1.5V24H9V8z" fill="#0A0A0A"/>
+            <rect x="22" y="21" width="4" height="4" fill="#FF4D2E"/>
           </svg>
         </span>
-        <span>Kundrik Apps</span>
-        <span class="brand-tag">UNITED KINGDOM</span>
+        <span>KUNDRIK APPS</span>
+        <span class="brand-tag">UK STUDIO</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#forge-apps">Forge Apps</a>
@@ -35,52 +35,60 @@
     </div>
   </header>
 
+  <div class="ticker-bar" aria-label="Studio facts">
+    <div class="ticker-inner">
+      <span><span class="ticker-hl">01</span> ATLASSIAN MARKETPLACE PARTNER</span>
+      <span><span class="ticker-mint">02</span> ZERO EXTERNAL SERVERS</span>
+      <span><span class="ticker-hl">03</span> RUNS ON ATLASSIAN FORGE</span>
+      <span><span class="ticker-mint">04</span> 5 LIVE APIFY MONITORS</span>
+      <span><span class="ticker-hl">05</span> ENGLAND &amp; WALES</span>
+    </div>
+  </div>
+
   <main>
     <section class="hero-band">
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            Atlassian Marketplace Partner &middot; Runs on Atlassian Architecture
-          </p>
-          <h1 class="hero-title"><span class="hero-accent">Zero-egress</span> tools for Atlassian Cloud &amp; automated web monitoring.</h1>
+        <div class="hero-copy-box">
+          <h1 class="hero-title">
+            <span class="hero-stamp">ZERO-EGRESS</span> TOOLS FOR ATLASSIAN &amp; WEB INTEL.
+          </h1>
           <p class="hero-lead">
-            Kundrik Apps is an independent UK software studio focused on single-purpose, high-reliability engineering utilities: client-side Forge apps that never move customer data off your Atlassian tenant, and proxy-free delta monitors on the Apify Store.
+            Independent UK software studio building fast, single-purpose tools with no bloat. Client-side Forge apps that keep your Jira and Confluence data strictly inside your tenant, plus proxy-free Apify monitors built for scheduled alerts.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#forge-apps">View Forge Apps &rarr;</a>
-            <a class="btn btn-secondary" href="legal/security.html">Security &amp; Architecture</a>
+            <a class="btn btn-primary" href="#forge-apps">Explore Forge Apps &rarr;</a>
+            <a class="btn btn-secondary" href="legal/security.html">Security Specs</a>
           </div>
         </div>
 
         <aside class="spec-panel" aria-label="Vendor architecture specification">
           <div class="spec-panel-head">
-            <span>Architecture Manifesto</span>
+            <span>Architecture Spec</span>
             <span class="spec-rev">REV 2026.12</span>
           </div>
           <ul class="spec-list">
             <li>
               <span class="spec-key">Forge Data Egress</span>
-              <span class="spec-val verified">None (Zero Domains)</span>
+              <span class="spec-val verified">NONE (0 DOMAINS)</span>
             </li>
             <li>
               <span class="spec-key">External App Servers</span>
               <span class="spec-val verified">0</span>
             </li>
             <li>
-              <span class="spec-key">Execution Model</span>
-              <span class="spec-val">Client-side @forge/bridge</span>
+              <span class="spec-key">Execution Runtime</span>
+              <span class="spec-val">Client @forge/bridge</span>
             </li>
             <li>
               <span class="spec-key">EULA Standard</span>
-              <span class="spec-val">Bonterms v1.0</span>
+              <span class="spec-val mint">Bonterms v1.0</span>
             </li>
             <li>
               <span class="spec-key">Support SLA</span>
               <span class="spec-val">&le; 2 UK Business Days</span>
             </li>
             <li>
-              <span class="spec-key">Support Contact</span>
+              <span class="spec-key">Direct Email</span>
               <span class="spec-val"><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></span>
             </li>
           </ul>
@@ -93,10 +101,10 @@
         <div class="section-head">
           <div>
             <p class="section-num">01 / Atlassian Cloud</p>
-            <h2 class="section-title">Forge-Native Marketplace Apps</h2>
+            <h2 class="section-title">Forge-Native Apps</h2>
           </div>
           <p class="section-desc">
-            Purpose-built modern replacements for legacy Connect apps ahead of Connect EOL. Zero off-Atlassian infrastructure, minimal OAuth scopes, and instant client-side execution.
+            Modern, lightweight replacements for legacy Connect apps ahead of Connect EOL. Zero off-Atlassian infrastructure, minimal OAuth scopes, and instant client-side execution.
           </p>
         </div>
 
@@ -104,14 +112,14 @@
           <article class="product-row">
             <div class="product-info">
               <div class="product-header">
-                <img class="product-logo" src="assets/confluence_cql_logo_144.png" alt="CQL Search &amp; Bulk Tools icon" width="44" height="44" />
+                <img class="product-logo" src="assets/confluence_cql_logo_144.png" alt="CQL Search &amp; Bulk Tools icon" width="50" height="50" />
                 <div>
-                  <p class="product-kicker">Confluence Cloud &middot; Runs on Atlassian</p>
+                  <p class="product-kicker">Confluence Cloud / Runs on Atlassian</p>
                   <h3 class="product-name">CQL Search &amp; Bulk Tools for Confluence</h3>
                 </div>
               </div>
               <p class="product-copy">
-                Combine visual filters with raw CQL editing, save reusable team presets, export clean CSV/JSON/Markdown tables, and execute dry-run bulk label, watcher, archive, and trash operations with downloadable JSON audit trails.
+                Combine visual filters with raw CQL editing, save reusable team presets, export clean CSV, JSON, or Markdown tables, and run dry-run bulk label, watcher, archive, and trash actions with downloadable JSON audit trails.
               </p>
               <dl class="product-specs">
                 <div>
@@ -132,7 +140,7 @@
                 </div>
               </dl>
               <div class="product-links">
-                <a href="cql-search-bulk-tools/support.html">Documentation &amp; Support</a>
+                <a href="cql-search-bulk-tools/support.html">Docs &amp; Support</a>
                 <a href="cql-search-bulk-tools/privacy.html">Privacy Policy</a>
                 <a href="legal/eula.html">EULA</a>
               </div>
@@ -141,7 +149,7 @@
               <div class="browser-frame">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>Confluence Cloud &middot; CQL Search &amp; Bulk Tools</span>
+                  <span>CONFLUENCE CLOUD / CQL BULK TOOLS</span>
                 </div>
                 <img src="assets/confluence_cql_bulk_preview.png" alt="CQL Search &amp; Bulk Tools running inside Confluence Cloud showing CQL editor and dry-run bulk label actions" loading="lazy" />
               </div>
@@ -151,14 +159,14 @@
           <article class="product-row is-jira">
             <div class="product-info">
               <div class="product-header">
-                <img class="product-logo" src="assets/jira_print_cards_logo_144.png" alt="Agile Print Cards for Jira icon" width="44" height="44" />
+                <img class="product-logo" src="assets/jira_print_cards_logo_144.png" alt="Agile Print Cards for Jira icon" width="50" height="50" />
                 <div>
-                  <p class="product-kicker">Jira Cloud &middot; Read-Only Scopes</p>
+                  <p class="product-kicker">Jira Cloud / Read-Only Scopes</p>
                   <h3 class="product-name">Agile Print Cards for Jira</h3>
                 </div>
               </div>
               <p class="product-copy">
-                Print any sprint, backlog, or JQL query as colour-coded physical wall cards (1–12 per page on A4/US Letter) or exact Avery L7160 / L7163 label sheets with start-position offset, auto-detected Story Points &amp; Sprint, and offline SVG QR codes.
+                Print any sprint, backlog, or JQL query as colour-coded physical wall cards (1 to 12 per page on A4 or US Letter) or exact Avery L7160 / L7163 label sheets with start-position offset, auto-detected Story Points &amp; Sprint, and offline SVG QR codes.
               </p>
               <dl class="product-specs">
                 <div>
@@ -179,7 +187,7 @@
                 </div>
               </dl>
               <div class="product-links">
-                <a href="jira-print-cards/support.html">Documentation &amp; Support</a>
+                <a href="jira-print-cards/support.html">Docs &amp; Support</a>
                 <a href="jira-print-cards/privacy.html">Privacy Policy</a>
                 <a href="legal/eula.html">EULA</a>
               </div>
@@ -188,7 +196,7 @@
               <div class="browser-frame">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>Jira Cloud &middot; Agile Print Cards</span>
+                  <span>JIRA CLOUD / AGILE PRINT CARDS</span>
                 </div>
                 <img src="assets/jira_print_cards_preview.png" alt="Agile Print Cards running inside Jira Cloud displaying sprint cards with Story Points, colour bands, and offline QR codes" loading="lazy" />
               </div>
@@ -198,15 +206,15 @@
       </div>
     </section>
 
-    <section class="section" id="apify-actors">
+    <section class="section alt-bg" id="apify-actors">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-num">02 / Data Automation</p>
-            <h2 class="section-title">Apify Store Stateful Monitors</h2>
+            <p class="section-num">02 / Web Automation</p>
+            <h2 class="section-title">Apify Store Monitors</h2>
           </div>
           <p class="section-desc">
-            Proxy-free, 256 MB memory-footprint Actors running under <code>LIMITED_PERMISSIONS</code> with Key-Value delta state — built for scheduled n8n, Make, Slack, and MCP agent pipelines.
+            Proxy-free, 256 MB memory-footprint Actors running under <code>LIMITED_PERMISSIONS</code> with Key-Value delta state. Built for scheduled n8n, Make, Slack, and MCP agent pipelines.
           </p>
         </div>
 
@@ -292,32 +300,35 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-num">03 / Trust &amp; Governance</p>
-            <h2 class="section-title">Transparent Legal &amp; Security Documentation</h2>
+            <p class="section-num">03 / Trust &amp; Legal</p>
+            <h2 class="section-title">No Fine-Print Surprises</h2>
           </div>
           <p class="section-desc">
-            Written for Atlassian Cloud administrators, InfoSec reviewers, and procurement teams — plain technical facts with zero legal ambiguity.
+            Written for Atlassian Cloud admins, InfoSec reviewers, and procurement teams. Plain technical facts you can verify straight from our Forge manifests.
           </p>
         </div>
 
-        <div class="trust-grid">
-          <div class="trust-cell">
-            <span class="trust-num">DOC / SEC-01</span>
-            <h3>Security &amp; Trust Overview</h3>
-            <p>Full architectural breakdown of our zero-egress Forge manifests, OAuth permission tables, client-side XSS &amp; CSV hardening, and 24-hour vulnerability disclosure policy.</p>
-            <a class="link-more" href="legal/security.html">Read Security Overview &rarr;</a>
+        <div class="trust-split">
+          <div class="trust-feature">
+            <span class="trust-tag">DOC / SEC-01</span>
+            <h3>Zero-Egress Security Architecture</h3>
+            <p>Both Forge apps declare zero external fetch permissions, run zero off-Atlassian backend servers, and store zero customer records outside your Atlassian Cloud instance. Review our full OAuth scope matrix, XSS hardening, and 24-hour disclosure SLA.</p>
+            <a class="btn" href="legal/security.html">Read Security Overview &rarr;</a>
           </div>
-          <div class="trust-cell">
-            <span class="trust-num">DOC / LEG-02</span>
-            <h3>Bonterms Standard EULA</h3>
-            <p>All Atlassian Marketplace licensing uses the industry-standard Bonterms Standard End User Agreement (v1.0) with transparent England &amp; Wales cover terms.</p>
-            <a class="link-more" href="legal/eula.html">Read EULA Terms &rarr;</a>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">DOC / SUP-03</span>
-            <h3>Direct Engineer Support</h3>
-            <p>No outsourced ticket queues. Every support inquiry reaches the developer directly with a 2 UK business day response target (Monday–Friday, Europe/London).</p>
-            <a class="link-more" href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk &rarr;</a>
+
+          <div class="trust-stack">
+            <div class="trust-mini">
+              <span class="trust-num">DOC / LEG-02</span>
+              <h3>Bonterms Standard EULA v1.0</h3>
+              <p>Industry-standard Marketplace licensing paired with transparent England &amp; Wales cover terms.</p>
+              <a class="link-more" href="legal/eula.html">Read EULA Terms &rarr;</a>
+            </div>
+            <div class="trust-mini is-mint">
+              <span class="trust-num">DOC / SUP-03</span>
+              <h3>Direct Developer Support</h3>
+              <p>No outsourced ticket queues. Every message reaches the developer directly within 2 UK business days.</p>
+              <a class="link-more" href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -326,7 +337,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <span>&copy; 2026 KUNDRIK APPS / SIMON KUNDRIK (UNITED KINGDOM)</span>
       <div class="footer-links">
         <a href="legal/security.html">Security</a>
         <a href="legal/eula.html">EULA</a>
