@@ -55,15 +55,29 @@
         </ul>
         <p class="rail-label">On This Page</p>
         <ul class="rail-toc">
+          <li><a href="#where-to-print">3 Places to Print</a></li>
           <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#connect-eol">Connect EOL Migration</a></li>
           <li><a href="#contact">Contact Support</a></li>
           <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+        <p class="rail-label">Also for Confluence Cloud</p>
+        <ul class="rail-toc">
+          <li><a href="../cql-search-bulk-tools/support.html">CQL Search &amp; Bulk Tools &rarr;</a></li>
         </ul>
       </aside>
 
       <article class="doc-article">
         <h1>Documentation &amp; Support: Agile Print Cards for Jira</h1>
         <p class="doc-subtitle">Quick-start guide, Avery label print calibration tips, and direct engineer support for Jira Cloud teams.</p>
+
+        <h2 id="where-to-print">3 Places to Launch Print Cards</h2>
+        <p>You can print a single issue, a whole sprint, or a cross-project JQL query from three native Jira Cloud entry points:</p>
+        <ul>
+          <li><strong>Global Page (Cross-Project / Custom JQL):</strong> Open <strong>Apps &rarr; Agile Print Cards</strong> in the top Jira navigation bar to print across any project, board, sprint, or custom JQL query.</li>
+          <li><strong>Project Sidebar (Current Project / Active Sprint / Backlog):</strong> Open any Jira project and click <strong>Print Cards</strong> in the left sidebar—it automatically scopes to that project with one-click <em>Active Sprint</em> and <em>Open Backlog</em> presets.</li>
+          <li><strong>Single Issue Action:</strong> Open any Jira issue, click the <strong>&bull;&bull;&bull;</strong> (More actions) menu in the top-right corner, and choose <strong>Print card</strong> for an instant single-card or label print.</li>
+        </ul>
 
         <h2 id="quickstart">Quick Start Guide</h2>
         <ol>
@@ -72,6 +86,14 @@
           <li><strong>Choose Layout &amp; Fields:</strong> Select 1–12 cards per page (A4 or US Letter, portrait or landscape) or exact <strong>Avery L7160 / L7163</strong> sheets with a start-position offset. Toggle Story Points, Sprint, Epic Link, Assignee, Priority, Description, and offline QR codes.</li>
           <li><strong>Print at 100% Scale:</strong> Click <strong>Print</strong> (or <strong>Download printable HTML</strong> for guaranteed print-dialog compatibility across corporate browser policies).</li>
         </ol>
+
+        <h2 id="connect-eol">Migrating from Legacy Connect Card Printers (Jan 31, 2027 EOL)</h2>
+        <p>Replacing legacy Connect apps such as <strong>Agile Cards - Print Issues from Jira</strong> or <strong>Print Issues in Jira</strong> requires zero setup or migration:</p>
+        <ul>
+          <li><strong>Read-Only, Zero-Egress Forge Architecture:</strong> Uses only two read-only scopes (<code>read:jira-work</code> and <code>read:jira-user</code>) with zero external servers—every card layout and SVG QR code renders strictly inside your browser.</li>
+          <li><strong>Team-Managed &amp; Company-Managed Ready:</strong> Auto-detects both modern <em>Story point estimate</em> and classic <em>Story Points</em> fields, active Sprint, and Epic Link via <code>/rest/api/3/field</code>.</li>
+          <li><strong>Part-Used Label Support:</strong> Exact <strong>Avery L7160</strong> (21/sheet) and <strong>Avery L7163</strong> (14/sheet) templates include a start-position offset so half-used sheets never go to waste.</li>
+        </ul>
 
         <h2 id="contact">Contact Support</h2>
         <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) with:</p>

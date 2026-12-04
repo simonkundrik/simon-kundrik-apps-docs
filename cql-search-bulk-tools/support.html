@@ -56,8 +56,13 @@
         <p class="rail-label">On This Page</p>
         <ul class="rail-toc">
           <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#connect-eol">Connect EOL Migration</a></li>
           <li><a href="#contact">Contact Support</a></li>
           <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+        <p class="rail-label">Also for Jira Cloud</p>
+        <ul class="rail-toc">
+          <li><a href="../jira-print-cards/support.html">Agile Print Cards for Jira &rarr;</a></li>
         </ul>
       </aside>
 
@@ -72,6 +77,14 @@
           <li><strong>Export Results:</strong> Download matching rows as formula-safe <strong>CSV</strong>, structured <strong>JSON</strong>, or copy a clean <strong>Markdown</strong> table to your clipboard.</li>
           <li><strong>Run Safe Bulk Actions:</strong> Select target pages, leave <strong>Dry-run preview</strong> checked to verify affected items first, then uncheck Dry-run to apply label updates, watcher changes, archiving, or trashing with a downloadable JSON audit log.</li>
         </ol>
+
+        <h2 id="connect-eol">Migrating from Legacy Connect Apps (Jan 31, 2027 EOL)</h2>
+        <p>Moving off legacy Connect add-ons such as <strong>CQL Search</strong> or <strong>Bulk Action Tools</strong> requires zero data migration:</p>
+        <ul>
+          <li><strong>No External Servers:</strong> Runs 100% client-side on Atlassian Forge (<code>Runs on Atlassian</code> eligible) with zero external egress permissions.</li>
+          <li><strong>Handles Large Spaces Cleanly:</strong> Cursor pagination loads results across multiple spaces without hard 200-page job cutoffs, while bounded concurrency (3 workers) and automatic HTTP <code>429 Retry-After</code> backoff prevent silent throttling failures.</li>
+          <li><strong>Portable Saved Queries:</strong> Save your team's recurring CQL audits locally and share them via JSON Export / Import.</li>
+        </ul>
 
         <h2 id="contact">Contact Support</h2>
         <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) and include:</p>
@@ -97,6 +110,11 @@
         <details class="faq-item">
           <summary>Can I back up or share my saved CQL queries?</summary>
           <p>Yes. Saved queries live in browser <code>localStorage</code> and can be exported or imported as a standard JSON file using the Export / Import controls in the search bar.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can this handle more than 200 pages across multiple spaces?</summary>
+          <p>Yes. Search results paginate via Confluence's native cursor links (click <strong>Load more</strong> to pull additional batches across one or many spaces), and bulk operations run with bounded concurrency plus automatic HTTP <code>429 Retry-After</code> backoff and per-item JSON audit logging—so no single rate limit silently aborts your run.</p>
         </details>
 
         <details class="faq-item">
