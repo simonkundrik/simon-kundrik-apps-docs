@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy: Worklog Report &amp; Timesheet Exporter for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=10" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#7B2EFF"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#FFFFFF"/>
+            <rect x="21" y="21" width="3" height="3" fill="#FFC300"/>
+          </svg>
+        </span>
+        <span>KUNDRIK APPS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="support.html">Support &amp; Docs</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg><span class="theme-label">DARK</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Worklog Report &amp; Timesheet Exporter for Jira</span>
+      <span>/</span>
+      <span>Privacy Policy</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Document Metadata</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Worklog Report &amp; Timesheet Exporter</strong></li>
+          <li><span>Platform</span><strong>Jira Cloud (Forge)</strong></li>
+          <li><span>Permissions</span><strong>Read-Only (2 Scopes)</strong></li>
+          <li><span>Effective Date</span><strong>December 2026</strong></li>
+          <li><span>Contact</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#egress">1. Zero External Egress</a></li>
+          <li><a href="#scopes">2. Read-Only Permissions</a></li>
+          <li><a href="#storage">3. Storage &amp; Preferences</a></li>
+          <li><a href="#residency">4. Residency &amp; Deletion</a></li>
+          <li><a href="#subprocessors">5. Subprocessors &amp; Analytics</a></li>
+          <li><a href="#contact">6. UK GDPR &amp; Contact</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Privacy Policy: Worklog Report &amp; Timesheet Exporter for Jira</h1>
+        <p class="doc-subtitle">How Worklog Report &amp; Timesheet Exporter reads Jira Cloud worklogs, builds pivot timesheets in your browser, and keeps all data strictly inside Atlassian.</p>
+
+        <div class="summary-box">
+          <strong>Summary:</strong> Worklog Report &amp; Timesheet Exporter for Jira is <strong>strictly read-only</strong>, runs 100% inside Atlassian Forge and your browser, computes all pivot tables, rates, and CSV/JSON/HTML exports locally, makes <strong>zero external network requests</strong>, and stores <strong>no Jira worklog or issue data</strong> anywhere outside Atlassian.
+        </div>
+
+        <h2 id="egress">1. Zero External Data Egress ("Runs on Atlassian")</h2>
+        <p>The app runs solely inside Atlassian Forge Custom UI and declares zero external fetch or egress permissions. Worklog aggregation, hourly-rate math, and CSV/JSON/Markdown/PDF generation execute strictly in your browser memory.</p>
+
+        <h2 id="scopes">2. Read-Only Jira Permissions</h2>
+        <p>The app requests only two read-only OAuth scopes and cannot create, modify, or delete Jira issues or worklogs:</p>
+        <ul>
+          <li><code>read:jira-work</code>: Run your JQL queries via <code>GET /rest/api/3/search/jql</code> and fetch complete worklog history via <code>GET /rest/api/3/issue/{id}/worklog</code> for issues exceeding Jira's 20-entry inline worklog limit.</li>
+          <li><code>read:jira-user</code>: Display contributor names in timesheets and exports.</li>
+        </ul>
+        <p>All requests execute strictly under the signed-in user's existing Jira project, issue-security, and worklog visibility permissions.</p>
+
+        <h2 id="storage">3. Storage &amp; Browser Preferences</h2>
+        <ul>
+          <li><strong>No Server-Side Storage:</strong> Zero external databases and zero Forge backend KV/SQL storage.</li>
+          <li><strong>Local Preferences Only:</strong> UI preferences (pivot axes, duration format, optional hourly rate &amp; currency) are stored strictly in your browser's <code>localStorage</code> and contain no Jira worklog or issue content.</li>
+          <li><strong>Exports:</strong> CSV, JSON, Markdown, and printable HTML files are generated directly in your browser and saved locally to your device.</li>
+        </ul>
+
+        <h2 id="residency">4. Data Residency, Retention &amp; Deletion</h2>
+        <p>No customer content leaves your Atlassian Cloud instance. Uninstalling the app immediately revokes all app access. Clearing browser site data removes saved display preferences.</p>
+
+        <h2 id="subprocessors">5. Subprocessors &amp; Analytics</h2>
+        <p>Zero third-party subprocessors, external APIs, or tracking/analytics scripts are used. Runtime hosting is provided solely by Atlassian Forge.</p>
+
+        <h2 id="contact">6. GDPR / UK GDPR &amp; Contact</h2>
+        <p><strong>Kundrik Apps</strong>: Simon Kundrik (United Kingdom)<br />Email: <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="support.html">Support &amp; Docs</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>

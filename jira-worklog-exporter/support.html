@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation &amp; Support: Worklog Report &amp; Timesheet Exporter for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=10" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="4" fill="#7B2EFF"/>
+            <path d="M9 8h3.4v7.1L19.2 8h4.2l-6.9 7.3L23.8 24h-4.3l-5.5-6.6-1.6 1.7V24H9V8z" fill="#FFFFFF"/>
+            <rect x="21" y="21" width="3" height="3" fill="#FFC300"/>
+          </svg>
+        </span>
+        <span>KUNDRIK APPS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="support.html" aria-current="page">Support &amp; Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg><span class="theme-label">DARK</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Worklog Report &amp; Timesheet Exporter for Jira</span>
+      <span>/</span>
+      <span>Documentation &amp; Support</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Support Overview</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Worklog Report &amp; Timesheet Exporter</strong></li>
+          <li><span>Response SLA</span><strong>&le; 2 UK Business Days</strong></li>
+          <li><span>Hours</span><strong>Mon–Fri, 09:00–17:30 UK</strong></li>
+          <li><span>Email</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#connect-eol">Connect EOL Migration</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+          <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+        <p class="rail-label">More Kundrik Apps</p>
+        <ul class="rail-toc">
+          <li><a href="../jira-print-cards/support.html">Agile Print Cards for Jira &rarr;</a></li>
+          <li><a href="../cql-search-bulk-tools/support.html">CQL Search &amp; Bulk Tools &rarr;</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Documentation &amp; Support: Worklog Report &amp; Timesheet Exporter for Jira</h1>
+        <p class="doc-subtitle">Quick-start guide, Pivot/CSV export tips, and direct engineer support for Jira Cloud teams.</p>
+
+        <h2 id="quickstart">Quick Start Guide</h2>
+        <ol>
+          <li><strong>Open the App:</strong> Launch <strong>Apps &rarr; Worklog Reports</strong> for cross-project timesheets, or open <strong>Worklog Report</strong> inside any Jira Project sidebar to auto-scope to that project.</li>
+          <li><strong>Choose Date Range &amp; Filters:</strong> Pick a preset (This week, Last week, This month, Last month, Last 30 days, or My worklogs), optionally enter comma-separated Project Keys or extra JQL, and click <strong>Run Worklog Report</strong>.</li>
+          <li><strong>Slice &amp; Review:</strong> Switch between <strong>Pivot Timesheet</strong> (Contributor/Project/Epic/Issue &times; Day/Week/Month), <strong>Grouped Summary</strong> (with optional hourly rate billing totals), and <strong>Detailed Ledger</strong> (with worklog comments).</li>
+          <li><strong>Export Anywhere:</strong> Download formula-safe <strong>Pivot CSV</strong>, <strong>Ledger CSV</strong>, <strong>JSON</strong>, copy a <strong>Markdown</strong> table, or print/save a standalone <strong>PDF / HTML</strong> report.</li>
+        </ol>
+
+        <h2 id="connect-eol">Migrating from Legacy Connect Worklog Apps (Jan 31, 2027 EOL)</h2>
+        <p>Replacing legacy Connect worklog and timesheet exporters requires zero migration because all worklogs live natively in Jira Cloud:</p>
+        <ul>
+          <li><strong>Zero External Servers:</strong> Runs 100% client-side on Atlassian Forge with read-only OAuth scopes (<code>read:jira-work</code>, <code>read:jira-user</code>) and zero external egress.</li>
+          <li><strong>Complete Worklog History (&gt;20 Worklogs/Issue):</strong> Jira's search API truncates inline worklogs at 20 entries per issue; this app automatically hydrates full worklog pages via <code>/rest/api/3/issue/{key}/worklog</code> with automatic rate-limit retry.</li>
+        </ul>
+
+        <h2 id="contact">Contact Support</h2>
+        <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) with:</p>
+        <ul>
+          <li>Your browser name and version.</li>
+          <li>The selected date range and project filter (with sensitive titles redacted).</li>
+          <li>Any HTTP error status shown in the status bar.</li>
+        </ul>
+
+        <h2 id="faq">Troubleshooting &amp; FAQ</h2>
+
+        <details class="faq-item" open>
+          <summary>Why do totals differ from a raw JQL search export?</summary>
+          <p>Jira's JQL filter <code>worklogDate &gt;= "..."</code> returns every issue that has <em>at least one</em> worklog in the date range, including older worklogs on that same issue. This app strictly filters every individual worklog's <code>started</code> timestamp to your exact From/To window so monthly and weekly totals are accurate.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Are issues with more than 20 worklogs handled accurately?</summary>
+          <p>Yes. Whenever Jira returns a truncated inline worklog list (<code>total &gt; 20</code>), the app automatically fetches all remaining worklog pages with bounded concurrency and HTTP <code>429</code>/<code>503</code> backoff.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where is the optional Hourly Rate stored?</summary>
+          <p>Only in your browser's <code>localStorage</code>. It is never transmitted to any server.</p>
+        </details>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>
