@@ -923,3 +923,277 @@ code {
   .product-specs { grid-template-columns: 1fr; }
   .spec-table tbody th { width: auto; border-right: none; }
 }
+
+/* ---------- Tactile Theme Toggle Button ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--ink);
+  color: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--purple);
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+.theme-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--purple);
+}
+.theme-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--purple);
+}
+.theme-icon {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   DARK MODE ([data-theme="dark"])
+   True Charcoal Neo-Brutalist Dark — Zero purple glows, zero blue-slate.
+   Crisp chalk outlines + Electric Iris Purple / Solar Marigold hard shadows.
+   ========================================================================== */
+[data-theme="dark"] {
+  --dm-bg: #0E0F12;
+  --dm-card: #17181D;
+  --dm-deep: #090A0D;
+  --dm-ink: #F5F5F8;
+  --dm-body: #C9CBD4;
+  --dm-muted: #9396A4;
+  --dm-line: #E6E6EE;
+  --dm-subtle: #2A2C35;
+}
+
+[data-theme="dark"] body {
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+}
+[data-theme="dark"] a {
+  color: var(--dm-ink);
+  text-decoration-color: var(--purple-bright);
+}
+[data-theme="dark"] a:hover {
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+[data-theme="dark"] code {
+  background: #23252E;
+  color: var(--teal);
+  border-color: #3D404F;
+}
+
+/* Header & Ticker */
+[data-theme="dark"] .site-header {
+  background: var(--dm-bg);
+  border-bottom-color: var(--dm-line);
+}
+[data-theme="dark"] .brand-lockup { color: var(--dm-ink); }
+[data-theme="dark"] .brand-lockup:hover { color: var(--dm-ink); }
+[data-theme="dark"] .brand-mark {
+  border-color: var(--dm-line);
+  box-shadow: 2px 2px 0 var(--gold);
+}
+[data-theme="dark"] .brand-tag {
+  border-color: var(--dm-line);
+}
+[data-theme="dark"] .site-nav a { color: var(--dm-ink); }
+[data-theme="dark"] .site-nav a:hover,
+[data-theme="dark"] .site-nav a[aria-current="page"] {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--dm-line);
+  box-shadow: 2px 2px 0 var(--purple);
+}
+[data-theme="dark"] .theme-toggle {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--dm-line);
+  box-shadow: 2.5px 2.5px 0 var(--purple);
+}
+[data-theme="dark"] .ticker-bar {
+  background: var(--dm-deep);
+  border-bottom-color: var(--dm-line);
+}
+
+/* Hero */
+[data-theme="dark"] .hero-band {
+  background-color: var(--dm-bg);
+  background-image: radial-gradient(rgba(245, 245, 248, 0.22) 1px, transparent 1px);
+  border-bottom-color: var(--dm-line);
+}
+[data-theme="dark"] .hero-copy-box {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 7px 7px 0 var(--purple);
+}
+[data-theme="dark"] .hero-title { color: var(--dm-ink); }
+[data-theme="dark"] .hero-stamp {
+  background: var(--purple);
+  color: var(--white);
+  border-color: var(--dm-line);
+  box-shadow: 4px 4px 0 var(--gold);
+}
+[data-theme="dark"] .hero-lead { color: var(--dm-body); }
+[data-theme="dark"] .btn {
+  border-color: var(--dm-line);
+  box-shadow: 4px 4px 0 var(--dm-line);
+}
+[data-theme="dark"] .btn:hover {
+  box-shadow: 6px 6px 0 var(--dm-line);
+}
+[data-theme="dark"] .spec-panel {
+  background: var(--dm-deep);
+  border-color: var(--dm-line);
+  box-shadow: 8px 8px 0 var(--gold);
+}
+[data-theme="dark"] .spec-panel-head { border-bottom-color: var(--dm-subtle); }
+[data-theme="dark"] .spec-list li { border-bottom-color: var(--dm-subtle); }
+
+/* Sections */
+[data-theme="dark"] .section {
+  background: var(--dm-bg);
+  border-bottom-color: var(--dm-line);
+}
+[data-theme="dark"] .section.alt-bg { background: #131419; }
+[data-theme="dark"] .section-num {
+  border-color: var(--dm-line);
+  box-shadow: 2px 2px 0 var(--gold);
+}
+[data-theme="dark"] .section-title { color: var(--dm-ink); }
+[data-theme="dark"] .section-desc { color: var(--dm-body); }
+
+/* Forge Product Cards */
+[data-theme="dark"] .product-row {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 7px 7px 0 var(--purple);
+}
+[data-theme="dark"] .product-row.is-jira {
+  box-shadow: 7px 7px 0 var(--teal);
+}
+[data-theme="dark"] .product-info { border-right-color: var(--dm-line); }
+[data-theme="dark"] .product-logo {
+  border-color: var(--dm-line);
+  box-shadow: 3px 3px 0 var(--gold);
+}
+[data-theme="dark"] .product-kicker { border-color: var(--dm-line); }
+[data-theme="dark"] .product-name { color: var(--dm-ink); }
+[data-theme="dark"] .product-copy { color: var(--dm-body); }
+[data-theme="dark"] .product-specs { border-top-color: var(--dm-subtle); }
+[data-theme="dark"] .product-specs dt { color: var(--dm-muted); }
+[data-theme="dark"] .product-specs dd { color: var(--dm-ink); }
+[data-theme="dark"] .product-links { border-top-color: var(--dm-subtle); }
+[data-theme="dark"] .product-preview { background: #5B21B6; }
+[data-theme="dark"] .product-row.is-jira .product-preview { background: #0E7C6B; }
+[data-theme="dark"] .browser-frame {
+  border-color: var(--dm-line);
+  box-shadow: 6px 6px 0 var(--dm-deep);
+}
+
+/* Apify Directory Table */
+[data-theme="dark"] .directory {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 7px 7px 0 var(--gold);
+}
+[data-theme="dark"] .dir-table th {
+  background: var(--dm-deep);
+  border-bottom-color: var(--dm-line);
+}
+[data-theme="dark"] .dir-table td { border-bottom-color: var(--dm-subtle); }
+[data-theme="dark"] .dir-table tbody tr:hover { background: #20222A; }
+[data-theme="dark"] .dir-id { color: var(--purple-bright); }
+[data-theme="dark"] .dir-title { color: var(--dm-ink); }
+[data-theme="dark"] .dir-sub { color: var(--dm-body); }
+[data-theme="dark"] .dir-mono { color: var(--dm-ink); }
+[data-theme="dark"] .pill {
+  border-color: var(--dm-line);
+  box-shadow: 2px 2px 0 var(--dm-deep);
+}
+
+/* Trust Split */
+[data-theme="dark"] .trust-feature {
+  border-color: var(--dm-line);
+  box-shadow: 7px 7px 0 var(--gold);
+}
+[data-theme="dark"] .trust-mini {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 5px 5px 0 var(--purple);
+}
+[data-theme="dark"] .trust-mini .trust-num { color: var(--gold); }
+[data-theme="dark"] .trust-mini h3 { color: var(--dm-ink); }
+[data-theme="dark"] .trust-mini p { color: var(--dm-body); }
+[data-theme="dark"] .trust-mini.is-mint {
+  background: var(--teal);
+  box-shadow: 5px 5px 0 var(--dm-line);
+}
+[data-theme="dark"] .trust-mini.is-mint .trust-num,
+[data-theme="dark"] .trust-mini.is-mint h3,
+[data-theme="dark"] .trust-mini.is-mint p,
+[data-theme="dark"] .trust-mini.is-mint a { color: var(--ink); }
+
+/* Legal & Support Doc Pages */
+[data-theme="dark"] .breadcrumb { color: var(--dm-muted); }
+[data-theme="dark"] .breadcrumb a { color: var(--dm-ink); border-bottom-color: var(--purple-bright); }
+[data-theme="dark"] .doc-rail {
+  background: var(--dm-deep);
+  border-color: var(--dm-line);
+  box-shadow: 6px 6px 0 var(--gold);
+}
+[data-theme="dark"] .doc-article {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 7px 7px 0 var(--purple);
+}
+[data-theme="dark"] .doc-article h1,
+[data-theme="dark"] .doc-article h2,
+[data-theme="dark"] .doc-article h3,
+[data-theme="dark"] .doc-article strong { color: var(--dm-ink); }
+[data-theme="dark"] .doc-article h2 { border-top-color: var(--dm-subtle); }
+[data-theme="dark"] .doc-subtitle,
+[data-theme="dark"] .doc-article p,
+[data-theme="dark"] .doc-article ul,
+[data-theme="dark"] .doc-article ol { color: var(--dm-body); }
+[data-theme="dark"] .summary-box {
+  background: #24193D;
+  color: #F3ECFF;
+  border-color: var(--purple-bright);
+  box-shadow: 3px 3px 0 var(--purple);
+}
+[data-theme="dark"] .summary-box strong { color: var(--gold); }
+[data-theme="dark"] .spec-table { border-color: var(--dm-line); }
+[data-theme="dark"] .spec-table thead th { background: var(--dm-deep); border-bottom-color: var(--dm-line); }
+[data-theme="dark"] .spec-table tbody th {
+  background: #20222B;
+  color: var(--dm-ink);
+  border-right-color: var(--dm-subtle);
+  border-bottom-color: var(--dm-subtle);
+}
+[data-theme="dark"] .spec-table td {
+  color: var(--dm-body);
+  border-bottom-color: var(--dm-subtle);
+}
+[data-theme="dark"] .faq-item { border-top-color: var(--dm-subtle); }
+[data-theme="dark"] .faq-item:last-of-type { border-bottom-color: var(--dm-subtle); }
+[data-theme="dark"] .faq-item summary { color: var(--dm-ink); }
+[data-theme="dark"] .faq-item summary::after { color: var(--ink); border-color: var(--dm-line); }
+
+/* Footer */
+[data-theme="dark"] .site-footer {
+  background: var(--dm-deep);
+  border-top-color: var(--dm-line);
+}
+
+@media (max-width: 920px) {
+  [data-theme="dark"] .product-info { border-right: none; border-bottom-color: var(--dm-line); }
+}
