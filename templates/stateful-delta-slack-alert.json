@@ -1,0 +1,128 @@
+{
+  "name": "Kundrik Apps: RSS, Atom, Sitemap & JSON Delta Alerts (Slack/Discord)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/simon_kundrik~stateful-delta-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"sources\": [\n    {\n      \"url\": \"https://hnrss.org/newest?points=100\",\n      \"type\": \"auto\",\n      \"label\": \"Hacker News 100+\"\n    }\n  ],\n  \"stateStoreName\": \"n8n-delta-monitor-alerts\",\n  \"firstRunMode\": \"seed_only\",\n  \"detectUpdates\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "run-apify-actor",
+      "name": "Run Kundrik Delta Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.url || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        }
+      },
+      "id": "filter-non-empty",
+      "name": "Only If New Delta Item",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"text\": \"={{ '[' + $json.changeType + ' / ' + ($json.sourceLabel || $json.sourceType) + '] ' + $json.title + ' -> ' + $json.url }}\",\n  \"content\": \"={{ '[' + $json.changeType + ' / ' + ($json.sourceLabel || $json.sourceType) + '] ' + $json.title + ' -> ' + $json.url }}\"\n}"
+      },
+      "id": "send-webhook",
+      "name": "Send Slack / Discord Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Kundrik Delta Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Kundrik Delta Monitor": {
+      "main": [
+        [
+          {
+            "node": "Only If New Delta Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only If New Delta Item": {
+      "main": [
+        [
+          {
+            "node": "Send Slack / Discord Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://kundrikapps.co.uk/templates/"
+  }
+}

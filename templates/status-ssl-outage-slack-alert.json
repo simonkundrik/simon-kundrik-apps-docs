@@ -1,0 +1,128 @@
+{
+  "name": "Kundrik Apps: Status Page, Uptime & SSL Expiry Alerts (Slack/Discord)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/simon_kundrik~status-ssl-change-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"statusPages\": [\n    \"https://www.githubstatus.com\",\n    \"https://www.cloudflarestatus.com\"\n  ],\n  \"endpoints\": [\n    \"https://kundrikapps.co.uk\"\n  ],\n  \"sslWarnDays\": 30,\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-status-ssl-alerts\",\n  \"firstRunMode\": \"baseline_only\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "run-apify-actor",
+      "name": "Run Kundrik Status & SSL Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.eventType || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        }
+      },
+      "id": "filter-non-empty",
+      "name": "Only If Status or SSL Alert",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"text\": \"={{ '[' + ($json.severity || 'INFO').toUpperCase() + ' / ' + $json.eventType + '] ' + $json.name + ': ' + $json.summary + ' -> ' + ($json.url || $json.target) }}\",\n  \"content\": \"={{ '[' + ($json.severity || 'INFO').toUpperCase() + ' / ' + $json.eventType + '] ' + $json.name + ': ' + $json.summary + ' -> ' + ($json.url || $json.target) }}\"\n}"
+      },
+      "id": "send-webhook",
+      "name": "Send Slack / Discord Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Kundrik Status & SSL Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Kundrik Status & SSL Monitor": {
+      "main": [
+        [
+          {
+            "node": "Only If Status or SSL Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only If Status or SSL Alert": {
+      "main": [
+        [
+          {
+            "node": "Send Slack / Discord Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://kundrikapps.co.uk/templates/"
+  }
+}

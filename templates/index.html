@@ -55,6 +55,8 @@
           <li><a href="#sec-n8n">2. SEC EDGAR 8-K &amp; Form 4 Alerts</a></li>
           <li><a href="#ats-n8n">3. Multi-ATS New Jobs Signals</a></li>
           <li><a href="#release-cve-n8n">4. GitHub Releases &amp; CVE Advisories</a></li>
+          <li><a href="#delta-n8n">5. RSS, Sitemap &amp; JSON Delta Feeds</a></li>
+          <li><a href="#status-ssl-n8n">6. Status Page, Uptime &amp; SSL Expiry</a></li>
           <li><a href="#howto">How to Import (60 Seconds)</a></li>
         </ul>
       </aside>
@@ -93,6 +95,20 @@
         <p>
           <a class="btn btn-primary" href="release-cve-slack-alert.json" download>Download Release &amp; CVE n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+        </p>
+
+        <h2 id="delta-n8n">5. RSS, Atom, Sitemap &amp; JSON Delta Alerts</h2>
+        <p>Polls RSS feeds, XML sitemaps, and public JSON APIs hourly using conditional ETag/304 caching and posts only newly published or changed entries via <code>simon_kundrik/stateful-delta-monitor</code>.</p>
+        <p>
+          <a class="btn btn-primary" href="stateful-delta-slack-alert.json" download>Download Delta Feed n8n JSON &darr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+        </p>
+
+        <h2 id="status-ssl-n8n">6. Vendor Status Page, Uptime &amp; SSL Expiry Alerts</h2>
+        <p>Checks SaaS status pages (Statuspage.io, Instatus, BetterStack, RSS) plus live HTTPS uptime and TLS certificate expiry hourly, firing alerts only on outages or expiring certificates via <code>simon_kundrik/status-ssl-change-monitor</code>.</p>
+        <p>
+          <a class="btn btn-primary" href="status-ssl-outage-slack-alert.json" download>Download Status &amp; SSL n8n JSON &darr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
         </p>
 
         <h2 id="howto">How to Import into n8n (Under 60 Seconds)</h2>
