@@ -63,9 +63,10 @@
       <aside class="doc-rail">
         <p class="rail-label">Setup Requirements</p>
         <ul class="rail-meta">
-          <li><span>Format</span><strong>n8n Workflow JSON</strong></li>
+          <li><span>Format</span><strong>n8n Workflow JSON (11 Nodes)</strong></li>
           <li><span>Env Var 1</span><strong><code>APIFY_TOKEN</code></strong></li>
           <li><span>Env Var 2</span><strong><code>ALERT_WEBHOOK_URL</code></strong></li>
+          <li><span>Optional</span><strong><code>URGENT_WEBHOOK_URL</code></strong></li>
           <li><span>Default Seed</span><strong><code>seed_only</code> (Zero Noise)</strong></li>
           <li><span>Apify Store</span><strong><a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=templates_rail" target="_blank" rel="noopener">All Actors &nearr;</a></strong></li>
         </ul>
@@ -86,56 +87,62 @@
         <p class="doc-subtitle">Import any JSON workflow below directly into n8n to turn Kundrik Apps proxy-free Apify monitors into scheduled Slack or Discord alerts with zero duplicate spam.</p>
 
         <div class="summary-box">
-          <strong>Zero-Noise Architecture:</strong> Every template ships with <code>deltaMode: true</code> and <code>firstRunMode: "seed_only"</code> so Run 1 silently saves a baseline (0 item charges) and subsequent scheduled runs fire your webhook <em>only</em> when new changes arrive.
+          <strong>Zero-Noise Priority Routing:</strong> Every template ships with an editable <strong>Configure Watchlist &amp; Thresholds</strong> node, automatic <code>URGENT</code> vs <code>STANDARD</code> webhook routing, and silent Run-1 baseline seeding (0 item charges). Don't use n8n? Every Actor also supports a built-in <code>webhookUrl</code> directly inside Apify Console.
         </div>
 
         <h2 id="shopify-n8n">1. Shopify Price Drop &amp; Back-in-Stock Alerts</h2>
-        <p>Checks your Shopify store watchlist every 6 hours for price drops (&ge;10%), newly started sales, and back-in-stock variants via <code>simon_kundrik/shopify-price-restock-monitor</code>.</p>
+        <p>Checks your Shopify store watchlist every 6 hours for price drops (&ge;10%), newly started sales, and back-in-stock variants via <code>simon_kundrik/shopify-price-restock-monitor</code>, escalating &ge;25% drops or restocks to your urgent channel.</p>
         <p>
           <a class="btn btn-primary" href="shopify-price-drop-discord.json" download>Download Shopify n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/shopify-price-restock-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/shopify-price-restock-monitor/examples/shopify-competitor-price-drop-tracker" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/shopify-price-restock-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="sec-n8n">2. SEC EDGAR 8-K &amp; Insider Form 4 Alerts</h2>
-        <p>Polls US public tickers hourly for new SEC 8-K material events (with pre-decoded item codes like <code>2.02 Earnings</code> and <code>1.05 Cybersecurity</code>), Form 4 insider trades, 10-K/10-Q, and SC 13D filings via <code>simon_kundrik/sec-edgar-filings-monitor</code>.</p>
+        <p>Polls US public tickers every 30 minutes for new SEC 8-K material events (with pre-decoded item codes like <code>2.02 Earnings</code> and <code>1.05 Cybersecurity</code>), Form 4 insider trades, 10-K/10-Q, and SC 13D filings via <code>simon_kundrik/sec-edgar-filings-monitor</code>.</p>
         <p>
           <a class="btn btn-primary" href="sec-edgar-8k-form4-slack.json" download>Download SEC EDGAR n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor/examples/magnificent-7-sec-8k-form4-tracker" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="ats-n8n">3. Multi-ATS Hiring-Signal Job Alerts</h2>
         <p>Monitors Greenhouse, Lever, Ashby, SmartRecruiters, Workable, and Recruitee boards every 6 hours and posts matching newly opened roles (with normalized salary bands and remote status) straight to Slack or Discord via <code>simon_kundrik/multi-ats-jobs-delta-monitor</code>.</p>
         <p>
           <a class="btn btn-primary" href="multi-ats-jobs-slack.json" download>Download Multi-ATS n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor/examples/ai-startup-engineering-jobs-monitor" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="release-cve-n8n">4. GitHub Releases &amp; PyPI/npm CVE Security Alerts</h2>
-        <p>Monitors GitHub repositories, PyPI packages, and npm packages every 6 hours for new releases, yanked/deprecated versions, and HIGH/CRITICAL OSV.dev CVEs via <code>simon_kundrik/github-package-release-cve-monitor</code>.</p>
+        <p>Monitors GitHub repositories, PyPI packages, and npm packages every 4 hours for new releases, yanked/deprecated versions, and HIGH/CRITICAL OSV.dev CVEs via <code>simon_kundrik/github-package-release-cve-monitor</code>.</p>
         <p>
           <a class="btn btn-primary" href="release-cve-slack-alert.json" download>Download Release &amp; CVE n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor/examples/python-js-cve-and-github-release-watcher" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="delta-n8n">5. RSS, Atom, Sitemap &amp; JSON Delta Alerts</h2>
         <p>Polls RSS feeds, XML sitemaps, and public JSON APIs hourly using conditional ETag/304 caching and posts only newly published or changed entries via <code>simon_kundrik/stateful-delta-monitor</code>.</p>
         <p>
           <a class="btn btn-primary" href="stateful-delta-slack-alert.json" download>Download Delta Feed n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor/examples/hacker-news-and-tech-blogs-rss-delta" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="status-ssl-n8n">6. Vendor Status Page, Uptime &amp; SSL Expiry Alerts</h2>
-        <p>Checks SaaS status pages (Statuspage.io, Instatus, BetterStack, RSS) plus live HTTPS uptime and TLS certificate expiry hourly, firing alerts only on outages or expiring certificates via <code>simon_kundrik/status-ssl-change-monitor</code>.</p>
+        <p>Checks SaaS status pages (Statuspage.io, Instatus, BetterStack, RSS) plus live HTTPS uptime and TLS certificate expiry every 15 minutes, escalating outages or expiring certificates via <code>simon_kundrik/status-ssl-change-monitor</code>.</p>
         <p>
           <a class="btn btn-primary" href="status-ssl-outage-slack-alert.json" download>Download Status &amp; SSL n8n JSON &darr;</a>
-          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Open Actor on Apify &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor/examples/saas-cloud-outage-ssl-expiry-watcher" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
+          <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
         </p>
 
         <h2 id="howto">How to Import into n8n (Under 60 Seconds)</h2>
         <ol>
           <li>Open your n8n workspace, create a new workflow, click the top-right menu (<strong>&hellip;</strong>) &rarr; <strong>Import from File</strong>, and select the downloaded <code>.json</code> file.</li>
-          <li>Set two environment variables (or replace directly in the HTTP Request nodes): <code>APIFY_TOKEN</code> (from Apify Console &rarr; Settings &rarr; Integrations) and <code>ALERT_WEBHOOK_URL</code> (your Slack or Discord Incoming Webhook URL).</li>
-          <li>Edit the watchlist array (<code>stores</code>, <code>companies</code>, or <code>boards</code>) in the <strong>Run Kundrik Apify Monitor</strong> node, run once manually to seed state, then toggle the workflow <strong>Active</strong>.</li>
+          <li>Set <code>APIFY_TOKEN</code> (from Apify Console &rarr; Settings &rarr; Integrations) and <code>ALERT_WEBHOOK_URL</code> (your Slack or Discord Incoming Webhook URL). Optionally set <code>URGENT_WEBHOOK_URL</code> for high-priority escalations (falls back to <code>ALERT_WEBHOOK_URL</code>).</li>
+          <li>Open the <strong>Configure Watchlist &amp; Thresholds</strong> node to enter your stores, tickers, boards, or repos (no raw JSON editing required), run once manually to seed state, then toggle the workflow <strong>Active</strong>.</li>
         </ol>
       </article>
     </div>
