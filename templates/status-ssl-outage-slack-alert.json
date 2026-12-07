@@ -1,20 +1,53 @@
 {
-  "name": "Kundrik Apps: Status Page, Uptime & SSL Expiry Alerts (Slack/Discord)",
+  "name": "SaaS Status Page Outage, Uptime & SSL Expiry Alerts to Slack",
+  "active": false,
   "nodes": [
     {
       "parameters": {
-        "content": "## Status Page, Uptime & SSL Expiry Monitor (Kundrik Apps)\n\n### Prerequisites\n1. Set environment variable `APIFY_TOKEN` (Apify Console -> Settings -> Integrations).\n2. Set `ALERT_WEBHOOK_URL` to your Slack Incoming Webhook or Discord Webhook URL.\n\n### How it works\n- Runs `simon_kundrik/status-ssl-change-monitor` against Statuspage.io, Instatus, BetterStack, and HTTPS endpoints.\n- Alerts immediately on new vendor incidents, endpoint downtime, or SSL certificates expiring within `sslWarnDays`.\n- Edit `statusPages` and `endpoints` in **Run Kundrik Apify Monitor**.\n\nDocs & more templates: https://kundrikapps.co.uk/templates/",
+        "content": "## SaaS Status Page, Uptime & SSL Expiry Monitor\n\nWatches Statuspage.io, Instatus, BetterStack, and HTTPS endpoints for vendor outages, downtime, and expiring TLS certificates.\n\n### Prerequisites\n- `APIFY_TOKEN`: Your Apify API token.\n- `ALERT_WEBHOOK_URL`: Standard ops status Slack/Discord webhook.\n- `URGENT_WEBHOOK_URL` (optional): On-call escalation webhook for outages & SSL expirations (falls back to `ALERT_WEBHOOK_URL`).\n\nPowered by [Kundrik Apps](https://kundrikapps.co.uk/templates/) | [Apify Actor](https://apify.com/simon_kundrik/status-ssl-change-monitor)",
         "height": 340,
-        "width": 520,
+        "width": 440,
         "color": 5
       },
-      "id": "setup-sticky-note",
-      "name": "Setup Guide (Read Me)",
+      "id": "note-overview",
+      "name": "Overview & Prerequisites",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        220,
-        -100
+        80,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 1: Configure & Fetch Deltas\nEdit targets and thresholds inside **Configure Watchlist & Thresholds** (no raw JSON editing needed). The Apify Actor stores its baseline in a persistent KV store so quiet runs return 0 items.",
+        "height": 180,
+        "width": 560,
+        "color": 4
+      },
+      "id": "note-fetch",
+      "name": "Step 1 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 2: Filter, Enrich & Route Alerts\nEmpty runs stop cleanly at the Filter node. Valid events are tagged `URGENT` or `STANDARD` and routed to either your escalation webhook (`URGENT_WEBHOOK_URL`) or standard digest channel (`ALERT_WEBHOOK_URL`).",
+        "height": 180,
+        "width": 680,
+        "color": 3
+      },
+      "id": "note-route",
+      "name": "Step 2 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        -20
       ]
     },
     {
@@ -22,19 +55,60 @@
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 1
+              "field": "minutes",
+              "minutesInterval": 15
             }
           ]
         }
       },
-      "id": "schedule-trigger",
-      "name": "Schedule Trigger",
+      "id": "trigger-schedule",
+      "name": "Poll Status Pages & SSL Every 15 Minutes",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         220,
-        300
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "statusPagesCsv",
+              "value": "https://www.githubstatus.com,https://www.cloudflarestatus.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "endpointsCsv",
+              "value": "https://github.com,https://api.stripe.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-3",
+              "name": "sslWarnDays",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "cfg-4",
+              "name": "stateStoreName",
+              "value": "n8n-status-ssl-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config",
+      "name": "Configure Watchlist & Thresholds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        280
       ]
     },
     {
@@ -43,18 +117,18 @@
         "url": "https://api.apify.com/v2/acts/simon_kundrik~status-ssl-change-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"statusPages\": [\n    \"https://www.githubstatus.com\",\n    \"https://www.cloudflarestatus.com\"\n  ],\n  \"endpoints\": [\n    \"https://kundrikapps.co.uk\"\n  ],\n  \"sslWarnDays\": 30,\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-status-ssl-alerts\",\n  \"firstRunMode\": \"baseline_only\"\n}",
+        "jsonBody": "={\n  \"statusPages\": {{ JSON.stringify($json.statusPagesCsv.split(\",\").map(s => s.trim()).filter(Boolean)) }},\n  \"endpoints\": {{ JSON.stringify($json.endpointsCsv.split(\",\").map(s => s.trim()).filter(Boolean)) }},\n  \"sslWarnDays\": {{ $json.sslWarnDays }},\n  \"deltaMode\": true,\n  \"stateStoreName\": \"{{ $json.stateStoreName }}\",\n  \"firstRunMode\": \"baseline_only\"\n}",
         "options": {
           "timeout": 120000
         }
       },
-      "id": "run-apify-actor",
-      "name": "Run Kundrik Status & SSL Monitor",
+      "id": "http-apify",
+      "name": "Run Kundrik Status & SSL Monitor on Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        300
+        760,
+        280
       ]
     },
     {
@@ -62,7 +136,8 @@
         "conditions": {
           "conditions": [
             {
-              "leftValue": "={{ $json.eventType || '' }}",
+              "id": "cond-non-empty",
+              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || $json.target || '' }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -72,13 +147,68 @@
           ]
         }
       },
-      "id": "filter-non-empty",
-      "name": "Only If Status or SSL Alert",
+      "id": "filter-new-deltas",
+      "name": "Stop Quiet Runs (Only New Deltas)",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [
-        740,
-        300
+        1040,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const d = item.json;\n  const ev = String(d.eventType || '');\n  const priority = /down|outage|expired|incident_opened|degraded/i.test(ev) ? 'URGENT' : 'STANDARD';\n  const target = d.target || d.host || d.url || 'Target';\n  const msg = d.title || d.summary || d.status || ev;\n  const summary = `[${priority} | ${ev}] ${target}: ${msg} -> ${d.url || ''}`.trim();\n  return { json: { ...d, priority, formattedMessage: summary } };\n});"
+      },
+      "id": "code-format",
+      "name": "Classify Priority & Format Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-urgent",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "URGENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "if-urgent",
+      "name": "Route Urgent vs Standard Alerts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.URGENT_WEBHOOK_URL || $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
+      },
+      "id": "http-urgent-alert",
+      "name": "Send Urgent Alert (Slack / Discord)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1840,
+        180
       ]
     },
     {
@@ -87,46 +217,86 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"text\": \"={{ '[' + ($json.severity || 'INFO').toUpperCase() + ' / ' + $json.eventType + '] ' + $json.name + ': ' + $json.summary + ' -> ' + ($json.url || $json.target) }}\",\n  \"content\": \"={{ '[' + ($json.severity || 'INFO').toUpperCase() + ' / ' + $json.eventType + '] ' + $json.name + ': ' + $json.summary + ' -> ' + ($json.url || $json.target) }}\"\n}"
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
       },
-      "id": "send-webhook",
-      "name": "Send Slack / Discord Alert",
+      "id": "http-standard-alert",
+      "name": "Send Standard Digest (Slack / Discord)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1000,
-        300
+        1840,
+        380
       ]
     }
   ],
   "connections": {
-    "Schedule Trigger": {
+    "Poll Status Pages & SSL Every 15 Minutes": {
       "main": [
         [
           {
-            "node": "Run Kundrik Status & SSL Monitor",
+            "node": "Configure Watchlist & Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Kundrik Status & SSL Monitor": {
+    "Configure Watchlist & Thresholds": {
       "main": [
         [
           {
-            "node": "Only If Status or SSL Alert",
+            "node": "Run Kundrik Status & SSL Monitor on Apify",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Only If Status or SSL Alert": {
+    "Run Kundrik Status & SSL Monitor on Apify": {
       "main": [
         [
           {
-            "node": "Send Slack / Discord Alert",
+            "node": "Stop Quiet Runs (Only New Deltas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Quiet Runs (Only New Deltas)": {
+      "main": [
+        [
+          {
+            "node": "Classify Priority & Format Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Priority & Format Alert": {
+      "main": [
+        [
+          {
+            "node": "Route Urgent vs Standard Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Urgent vs Standard Alerts": {
+      "main": [
+        [
+          {
+            "node": "Send Urgent Alert (Slack / Discord)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Standard Digest (Slack / Discord)",
             "type": "main",
             "index": 0
           }
@@ -140,6 +310,5 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "https://kundrikapps.co.uk/templates/"
-  },
-  "active": false
+  }
 }

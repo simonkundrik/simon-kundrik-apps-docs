@@ -1,20 +1,53 @@
 {
-  "name": "Kundrik Apps: Shopify Price Drop & Restock Alerts (Slack/Discord)",
+  "name": "Shopify Price Drop & Restock Alerts to Slack or Discord via Apify",
+  "active": false,
   "nodes": [
     {
       "parameters": {
-        "content": "## Shopify Price Drop & Restock Monitor (Kundrik Apps)\n\n### Prerequisites\n1. Set environment variable `APIFY_TOKEN` (from Apify Console -> Settings -> Integrations).\n2. Set `ALERT_WEBHOOK_URL` to your Slack Incoming Webhook or Discord Webhook URL.\n\n### How it works\n- Runs `simon_kundrik/shopify-price-restock-monitor` proxy-free via Shopify `products.json`.\n- First run seeds baseline silently (`firstRunMode: seed_only`); subsequent runs emit ONLY price drops, restocks, or new launches.\n- Edit the JSON body in **Run Kundrik Apify Monitor** to add your target store URLs.\n\nDocs & more templates: https://kundrikapps.co.uk/templates/",
+        "content": "## Shopify Price Drop & Restock Monitor\n\nTracks any public Shopify storefront proxy-free via `products.json` and routes zero-noise alerts to Slack or Discord.\n\n### Prerequisites\n- `APIFY_TOKEN`: Your Apify API token.\n- `ALERT_WEBHOOK_URL`: Standard Slack or Discord webhook URL.\n- `URGENT_WEBHOOK_URL` (optional): Escalation channel for >=25% drops or restocks (falls back to `ALERT_WEBHOOK_URL`).\n\nPowered by [Kundrik Apps](https://kundrikapps.co.uk/templates/) | [Apify Actor](https://apify.com/simon_kundrik/shopify-price-restock-monitor)",
         "height": 340,
-        "width": 520,
+        "width": 440,
         "color": 5
       },
-      "id": "setup-sticky-note",
-      "name": "Setup Guide (Read Me)",
+      "id": "note-overview",
+      "name": "Overview & Prerequisites",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        220,
-        -100
+        80,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 1: Configure & Fetch Deltas\nEdit targets and thresholds inside **Configure Watchlist & Thresholds** (no raw JSON editing needed). The Apify Actor stores its baseline in a persistent KV store so quiet runs return 0 items.",
+        "height": 180,
+        "width": 560,
+        "color": 4
+      },
+      "id": "note-fetch",
+      "name": "Step 1 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 2: Filter, Enrich & Route Alerts\nEmpty runs stop cleanly at the Filter node. Valid events are tagged `URGENT` or `STANDARD` and routed to either your escalation webhook (`URGENT_WEBHOOK_URL`) or standard digest channel (`ALERT_WEBHOOK_URL`).",
+        "height": 180,
+        "width": 680,
+        "color": 3
+      },
+      "id": "note-route",
+      "name": "Step 2 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        -20
       ]
     },
     {
@@ -28,13 +61,54 @@
           ]
         }
       },
-      "id": "schedule-trigger",
-      "name": "Schedule Trigger",
+      "id": "trigger-schedule",
+      "name": "Poll Shopify Stores Every 6 Hours",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         220,
-        300
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "storeUrl",
+              "value": "https://allbirds.co.uk",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "minPriceDropPercent",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "cfg-3",
+              "name": "urgentDropPercent",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "cfg-4",
+              "name": "stateStoreName",
+              "value": "n8n-shopify-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config",
+      "name": "Configure Watchlist & Thresholds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        280
       ]
     },
     {
@@ -43,18 +117,18 @@
         "url": "https://api.apify.com/v2/acts/simon_kundrik~shopify-price-restock-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"stores\": [\n    \"https://allbirds.co.uk\"\n  ],\n  \"watchEvents\": [\n    \"price_drop\",\n    \"back_in_stock\",\n    \"sale_started\"\n  ],\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-shopify-alerts\",\n  \"firstRunMode\": \"seed_only\",\n  \"minPriceChangePercent\": 10,\n  \"onlyAvailable\": true\n}",
+        "jsonBody": "={\n  \"stores\": [\"{{ $json.storeUrl }}\"],\n  \"watchEvents\": [\"price_drop\", \"back_in_stock\", \"sale_started\"],\n  \"deltaMode\": true,\n  \"stateStoreName\": \"{{ $json.stateStoreName }}\",\n  \"firstRunMode\": \"seed_only\",\n  \"minPriceChangePercent\": {{ $json.minPriceDropPercent }},\n  \"onlyAvailable\": true\n}",
         "options": {
           "timeout": 120000
         }
       },
-      "id": "run-apify-actor",
-      "name": "Run Kundrik Apify Monitor",
+      "id": "http-apify",
+      "name": "Run Kundrik Shopify Monitor on Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        300
+        760,
+        280
       ]
     },
     {
@@ -62,7 +136,8 @@
         "conditions": {
           "conditions": [
             {
-              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || '' }}",
+              "id": "cond-non-empty",
+              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || $json.target || '' }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -72,13 +147,68 @@
           ]
         }
       },
-      "id": "filter-non-empty",
-      "name": "Only If New Delta Found",
+      "id": "filter-new-deltas",
+      "name": "Stop Quiet Runs (Only New Deltas)",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [
-        740,
-        300
+        1040,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const d = item.json;\n  const dropPct = Math.abs(Number(d.priceChangePercent || 0));\n  const priority = (dropPct >= 25 || d.changeType === 'back_in_stock') ? 'URGENT' : 'STANDARD';\n  const variant = d.variantTitle && d.variantTitle !== 'Default Title' ? ` (${d.variantTitle})` : '';\n  const summary = `[${priority} | ${d.changeType}] ${d.title}${variant} -> ${d.currency || ''} ${d.price} (${d.priceChangePercent || 0}%) ${d.url}`;\n  return { json: { ...d, priority, formattedMessage: summary } };\n});"
+      },
+      "id": "code-format",
+      "name": "Classify Priority & Format Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-urgent",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "URGENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "if-urgent",
+      "name": "Route Urgent vs Standard Alerts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.URGENT_WEBHOOK_URL || $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
+      },
+      "id": "http-urgent-alert",
+      "name": "Send Urgent Alert (Slack / Discord)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1840,
+        180
       ]
     },
     {
@@ -87,46 +217,86 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"text\": \"={{ '[' + $json.changeType + '] ' + $json.title + ' (' + ($json.variantTitle || 'Default') + ') -> ' + $json.currency + ' ' + $json.price + ' (' + ($json.priceChangePercent || 0) + '%) ' + $json.url }}\",\n  \"content\": \"={{ '[' + $json.changeType + '] ' + $json.title + ' (' + ($json.variantTitle || 'Default') + ') -> ' + $json.currency + ' ' + $json.price + ' (' + ($json.priceChangePercent || 0) + '%) ' + $json.url }}\"\n}"
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
       },
-      "id": "send-webhook",
-      "name": "Send Slack / Discord Alert",
+      "id": "http-standard-alert",
+      "name": "Send Standard Digest (Slack / Discord)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1000,
-        300
+        1840,
+        380
       ]
     }
   ],
   "connections": {
-    "Schedule Trigger": {
+    "Poll Shopify Stores Every 6 Hours": {
       "main": [
         [
           {
-            "node": "Run Kundrik Apify Monitor",
+            "node": "Configure Watchlist & Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Kundrik Apify Monitor": {
+    "Configure Watchlist & Thresholds": {
       "main": [
         [
           {
-            "node": "Only If New Delta Found",
+            "node": "Run Kundrik Shopify Monitor on Apify",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Only If New Delta Found": {
+    "Run Kundrik Shopify Monitor on Apify": {
       "main": [
         [
           {
-            "node": "Send Slack / Discord Alert",
+            "node": "Stop Quiet Runs (Only New Deltas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Quiet Runs (Only New Deltas)": {
+      "main": [
+        [
+          {
+            "node": "Classify Priority & Format Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Priority & Format Alert": {
+      "main": [
+        [
+          {
+            "node": "Route Urgent vs Standard Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Urgent vs Standard Alerts": {
+      "main": [
+        [
+          {
+            "node": "Send Urgent Alert (Slack / Discord)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Standard Digest (Slack / Discord)",
             "type": "main",
             "index": 0
           }
@@ -140,6 +310,5 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "https://kundrikapps.co.uk/templates/"
-  },
-  "active": false
+  }
 }

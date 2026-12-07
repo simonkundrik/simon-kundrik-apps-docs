@@ -1,20 +1,53 @@
 {
-  "name": "Kundrik Apps: SEC EDGAR 8-K & Insider Form 4 Alerts (Slack/Discord)",
+  "name": "SEC EDGAR 8-K & Insider Form 4 Filing Alerts to Slack via Apify",
+  "active": false,
   "nodes": [
     {
       "parameters": {
-        "content": "## SEC EDGAR 8-K & Insider Form 4 Monitor (Kundrik Apps)\n\n### Prerequisites\n1. Set environment variable `APIFY_TOKEN` (Apify Console -> Settings -> Integrations).\n2. Set `ALERT_WEBHOOK_URL` to your Slack Incoming Webhook or Discord Webhook URL.\n\n### How it works\n- Runs `simon_kundrik/sec-edgar-filings-monitor` against official SEC EDGAR JSON submissions.\n- Decodes 8-K item numbers (e.g. 2.02 Results, 5.02 Officer Changes) and tracks Form 4 insider filings.\n- Edit `companies` and `forms` in **Run Kundrik Apify Monitor** for your watchlist.\n\nDocs & more templates: https://kundrikapps.co.uk/templates/",
+        "content": "## SEC EDGAR 8-K & Form 4 Filing Monitor\n\nWatches official SEC EDGAR submissions for new 8-K material events, Form 4 insider trades, and 10-K/10-Q filings.\n\n### Prerequisites\n- `APIFY_TOKEN`: Your Apify API token.\n- `ALERT_WEBHOOK_URL`: Standard Slack or Discord webhook URL.\n- `URGENT_WEBHOOK_URL` (optional): Fast-lane webhook for Form 8-K and SC 13D events (falls back to `ALERT_WEBHOOK_URL`).\n\nPowered by [Kundrik Apps](https://kundrikapps.co.uk/templates/) | [Apify Actor](https://apify.com/simon_kundrik/sec-edgar-filings-monitor)",
         "height": 340,
-        "width": 520,
+        "width": 440,
         "color": 5
       },
-      "id": "setup-sticky-note",
-      "name": "Setup Guide (Read Me)",
+      "id": "note-overview",
+      "name": "Overview & Prerequisites",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        220,
-        -100
+        80,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 1: Configure & Fetch Deltas\nEdit targets and thresholds inside **Configure Watchlist & Thresholds** (no raw JSON editing needed). The Apify Actor stores its baseline in a persistent KV store so quiet runs return 0 items.",
+        "height": 180,
+        "width": 560,
+        "color": 4
+      },
+      "id": "note-fetch",
+      "name": "Step 1 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 2: Filter, Enrich & Route Alerts\nEmpty runs stop cleanly at the Filter node. Valid events are tagged `URGENT` or `STANDARD` and routed to either your escalation webhook (`URGENT_WEBHOOK_URL`) or standard digest channel (`ALERT_WEBHOOK_URL`).",
+        "height": 180,
+        "width": 680,
+        "color": 3
+      },
+      "id": "note-route",
+      "name": "Step 2 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        -20
       ]
     },
     {
@@ -22,19 +55,54 @@
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 1
+              "field": "minutes",
+              "minutesInterval": 30
             }
           ]
         }
       },
-      "id": "schedule-trigger",
-      "name": "Schedule Trigger",
+      "id": "trigger-schedule",
+      "name": "Poll SEC EDGAR Every 30 Minutes",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         220,
-        300
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "tickersCsv",
+              "value": "AAPL,NVDA,MSFT,TSLA",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "formsCsv",
+              "value": "8-K,4,10-K,10-Q",
+              "type": "string"
+            },
+            {
+              "id": "cfg-3",
+              "name": "stateStoreName",
+              "value": "n8n-sec-edgar-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config",
+      "name": "Configure Watchlist & Thresholds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        280
       ]
     },
     {
@@ -43,18 +111,18 @@
         "url": "https://api.apify.com/v2/acts/simon_kundrik~sec-edgar-filings-monitor/run-sync-get-dataset-items?token={{ $env.APIFY_TOKEN }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"companies\": [\n    \"AAPL\",\n    \"NVDA\",\n    \"MSFT\",\n    \"TSLA\"\n  ],\n  \"forms\": [\n    \"8-K\",\n    \"10-K\",\n    \"10-Q\",\n    \"4\",\n    \"SC 13D\"\n  ],\n  \"deltaMode\": true,\n  \"stateStoreName\": \"n8n-sec-edgar-alerts\",\n  \"firstRunMode\": \"seed_only\",\n  \"includeExcerpt\": false\n}",
+        "jsonBody": "={\n  \"companies\": {{ JSON.stringify($json.tickersCsv.split(\",\").map(s => s.trim()).filter(Boolean)) }},\n  \"forms\": {{ JSON.stringify($json.formsCsv.split(\",\").map(s => s.trim()).filter(Boolean)) }},\n  \"deltaMode\": true,\n  \"stateStoreName\": \"{{ $json.stateStoreName }}\",\n  \"firstRunMode\": \"baseline_only\"\n}",
         "options": {
           "timeout": 120000
         }
       },
-      "id": "run-apify-actor",
-      "name": "Run Kundrik Apify Monitor",
+      "id": "http-apify",
+      "name": "Run Kundrik SEC EDGAR Monitor on Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        300
+        760,
+        280
       ]
     },
     {
@@ -62,7 +130,8 @@
         "conditions": {
           "conditions": [
             {
-              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || '' }}",
+              "id": "cond-non-empty",
+              "leftValue": "={{ $json.url || $json.filingUrl || $json.applyUrl || $json.target || '' }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -72,13 +141,68 @@
           ]
         }
       },
-      "id": "filter-non-empty",
-      "name": "Only If New Delta Found",
+      "id": "filter-new-deltas",
+      "name": "Stop Quiet Runs (Only New Deltas)",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [
-        740,
-        300
+        1040,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const d = item.json;\n  const form = String(d.form || '').toUpperCase();\n  const priority = (form === '8-K' || form === 'SC 13D') ? 'URGENT' : 'STANDARD';\n  const decoded = Array.isArray(d.decodedItems) && d.decodedItems.length ? ` | ${d.decodedItems.slice(0,2).join(', ')}` : '';\n  const summary = `[${priority} | Form ${form}] ${d.ticker} (${d.companyName}) filed ${d.filingDate}${decoded} -> ${d.filingUrl}`;\n  return { json: { ...d, priority, formattedMessage: summary } };\n});"
+      },
+      "id": "code-format",
+      "name": "Classify Priority & Format Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "cond-urgent",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "URGENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "if-urgent",
+      "name": "Route Urgent vs Standard Alerts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.URGENT_WEBHOOK_URL || $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
+      },
+      "id": "http-urgent-alert",
+      "name": "Send Urgent Alert (Slack / Discord)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1840,
+        180
       ]
     },
     {
@@ -87,46 +211,86 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"text\": \"={{ '[SEC ' + $json.form + '] ' + $json.ticker + ' (' + $json.companyName + ') filed ' + $json.filingDate + ($json.decodedItems && $json.decodedItems.length ? ' | ' + $json.decodedItems.join('; ') : '') + ' -> ' + $json.filingUrl }}\",\n  \"content\": \"={{ '[SEC ' + $json.form + '] ' + $json.ticker + ' (' + $json.companyName + ') filed ' + $json.filingDate + ($json.decodedItems && $json.decodedItems.length ? ' | ' + $json.decodedItems.join('; ') : '') + ' -> ' + $json.filingUrl }}\"\n}"
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.formattedMessage) }},\n  \"content\": {{ JSON.stringify($json.formattedMessage) }}\n}"
       },
-      "id": "send-webhook",
-      "name": "Send Slack / Discord Alert",
+      "id": "http-standard-alert",
+      "name": "Send Standard Digest (Slack / Discord)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1000,
-        300
+        1840,
+        380
       ]
     }
   ],
   "connections": {
-    "Schedule Trigger": {
+    "Poll SEC EDGAR Every 30 Minutes": {
       "main": [
         [
           {
-            "node": "Run Kundrik Apify Monitor",
+            "node": "Configure Watchlist & Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Kundrik Apify Monitor": {
+    "Configure Watchlist & Thresholds": {
       "main": [
         [
           {
-            "node": "Only If New Delta Found",
+            "node": "Run Kundrik SEC EDGAR Monitor on Apify",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Only If New Delta Found": {
+    "Run Kundrik SEC EDGAR Monitor on Apify": {
       "main": [
         [
           {
-            "node": "Send Slack / Discord Alert",
+            "node": "Stop Quiet Runs (Only New Deltas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Quiet Runs (Only New Deltas)": {
+      "main": [
+        [
+          {
+            "node": "Classify Priority & Format Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Priority & Format Alert": {
+      "main": [
+        [
+          {
+            "node": "Route Urgent vs Standard Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Urgent vs Standard Alerts": {
+      "main": [
+        [
+          {
+            "node": "Send Urgent Alert (Slack / Discord)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Standard Digest (Slack / Discord)",
             "type": "main",
             "index": 0
           }
@@ -140,6 +304,5 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "https://kundrikapps.co.uk/templates/"
-  },
-  "active": false
+  }
 }
