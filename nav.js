@@ -47,7 +47,7 @@
       name: "Release Notes Generator",
       sub: "Jira",
       dir: "jira-release-notes-generator",
-      marketplaceUrl: "https://marketplace.atlassian.com/vendors/326916410/kundrik-apps",
+      marketplaceUrl: "https://marketplace.atlassian.com/apps/1827811288/release-notes-changelog-generator-for-jira",
       marketplaceLive: false
     }
   ];
