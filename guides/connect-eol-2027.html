@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlassian Connect EOL (Jan 31, 2027) Migration Guide for Jira &amp; Confluence | Kundrik Apps</title>
+  <meta name="description" content="Practical January 31, 2027 Atlassian Connect End of Support migration checklist for Jira and Confluence Cloud admins seeking zero-egress Runs-on-Atlassian Forge apps." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+  <!-- KUNDRIK_SEO_META_START -->
+  <link rel="canonical" href="https://kundrikapps.co.uk/guides/connect-eol-2027.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kundrik Apps" />
+  <meta property="og:title" content="Atlassian Connect EOL (Jan 31, 2027) Migration Guide for Jira &amp; Confluence | Kundrik Apps" />
+  <meta property="og:description" content="Practical January 31, 2027 Atlassian Connect End of Support migration checklist for Jira and Confluence Cloud admins seeking zero-egress Runs-on-Atlassian Forge apps." />
+  <meta property="og:url" content="https://kundrikapps.co.uk/guides/connect-eol-2027.html" />
+  <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atlassian Connect EOL (Jan 31, 2027) Migration Guide for Jira &amp; Confluence | Kundrik Apps" />
+  <meta name="twitter:description" content="Practical January 31, 2027 Atlassian Connect End of Support migration checklist for Jira and Confluence Cloud admins seeking zero-egress Runs-on-Atlassian Forge apps." />
+  <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Atlassian Connect EOL (Jan 31, 2027) Migration Guide for Jira and Confluence Cloud",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "author": {"@type": "Organization", "name": "Kundrik Apps", "url": "https://kundrikapps.co.uk/"},
+        "publisher": {"@type": "Organization", "name": "Kundrik Apps", "url": "https://kundrikapps.co.uk/"},
+        "mainEntityOfPage": "https://kundrikapps.co.uk/guides/connect-eol-2027.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is the Atlassian Connect End of Support deadline?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Atlassian Connect reaches End of Support on January 31, 2027. Legacy Connect apps that have not migrated to Forge risk breakage, deprecation, and prolonged third-party vendor security reviews."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why choose Runs on Atlassian zero-egress Forge replacements?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Unlike legacy Connect add-ons that run on vendor-hosted external servers, client-side Runs-on-Atlassian Forge apps declare zero external egress domains and zero off-tenant storage, so customer data stays strictly inside Atlassian Cloud."}
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a data migration to switch to Kundrik Apps Forge tools?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No server-side migration is required. Each Kundrik Apps tool queries your existing Jira or Confluence permissions live via @forge/bridge, and saved queries or formatting presets can be exported and imported via plain JSON."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- KUNDRIK_SEO_META_END -->
+</head>
+<body>
+  <header class="site-header" data-site-header data-root="../"></header>
+  <script src="../nav.js?v=13"></script>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Guides</span>
+      <span>/</span>
+      <span>Connect EOL 2027 Migration Checklist</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Migration Snapshot</p>
+        <ul class="rail-meta">
+          <li><span>Connect EOL</span><strong>January 31, 2027</strong></li>
+          <li><span>Architecture</span><strong>Atlassian Forge Custom UI</strong></li>
+          <li><span>External Egress</span><strong>Zero Domains (0)</strong></li>
+          <li><span>Trust Center</span><strong><a href="../legal/security.html">Security Overview &rarr;</a></strong></li>
+          <li><span>Marketplace</span><strong><a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=connect_eol_rail" target="_blank" rel="noopener">Kundrik Apps &nearr;</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#why-eol-matters">1. Why Connect EOL Matters</a></li>
+          <li><a href="#zero-egress-advantage">2. Runs on Atlassian Advantage</a></li>
+          <li><a href="#replacement-matrix">3. Replacement Matrix (4 Apps)</a></li>
+          <li><a href="#admin-checklist">4. 15-Minute Admin Checklist</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Atlassian Connect EOL (Jan 31, 2027): Migration Guide for Jira &amp; Confluence Admins</h1>
+        <p class="doc-subtitle">A practical audit and cutover checklist for teams replacing legacy external-server Connect add-ons with zero-egress Forge apps.</p>
+
+        <div class="summary-box">
+          <strong>Key Deadline:</strong> Atlassian Connect reaches End of Support on <strong>January 31, 2027</strong>. Auditing your installed Marketplace apps now lets InfoSec teams consolidate onto strictly read-only or zero-egress <strong>Runs on Atlassian</strong> Forge replacements with zero third-party data subprocessors.
+        </div>
+
+        <h2 id="why-eol-matters">1. Why Legacy Connect Apps Create Operational &amp; InfoSec Risk</h2>
+        <ul>
+          <li><strong>External Vendor Infrastructure:</strong> Connect apps run outside Atlassian Cloud on vendor-managed servers, requiring outbound webhooks, proxy relays, and recurring third-party SOC2/ISO questionnaires.</li>
+          <li><strong>Unmaintained Codebases:</strong> Many utility add-ons for Confluence CQL/bulk edits, Jira issue card printing, worklog exports, and release notes were last updated in 2016–2024 and have not announced Forge migrations.</li>
+          <li><strong>Permission Creep:</strong> Legacy Connect descriptors frequently request broad write or admin scopes even when teams only export read-only reports or print sprint cards.</li>
+        </ul>
+
+        <h2 id="zero-egress-advantage">2. Why Runs-on-Atlassian Zero-Egress Forge Wins InfoSec Sign-Off</h2>
+        <p>Every Kundrik Apps product runs 100% client-side inside Atlassian Forge Custom UI with zero external fetch domains and zero external databases:</p>
+        <ul>
+          <li><strong>Zero Off-Tenant Storage:</strong> Jira issues, worklogs, and Confluence pages stay inside your Atlassian Cloud boundary and browser memory.</li>
+          <li><strong>Strict Least-Privilege Scopes:</strong> All three Jira apps declare strictly read-only scopes (<code>read:jira-work</code>, <code>read:jira-user</code>); Confluence bulk actions enforce Dry-Run mode by default with downloadable JSON audit logs.</li>
+          <li><strong>Pre-Hardened Client Exports:</strong> CSV outputs automatically neutralize spreadsheet formula prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>), and all HTML previews escape untrusted issue/page text.</li>
+        </ul>
+
+        <h2 id="replacement-matrix">3. Legacy Connect to Zero-Egress Forge Replacement Matrix</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Legacy Connect Category</th>
+              <th>Kundrik Apps Forge Replacement</th>
+              <th>Product &amp; Scopes</th>
+              <th>Docs &amp; Privacy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CQL Search &amp; Confluence Bulk Action Tools</td>
+              <td><strong>CQL Search &amp; Bulk Tools for Confluence</strong></td>
+              <td>Confluence Cloud (Zero Egress, Dry-Run Default)</td>
+              <td><a href="../cql-search-bulk-tools/support.html">Docs</a> &middot; <a href="../cql-search-bulk-tools/privacy.html">Privacy</a></td>
+            </tr>
+            <tr>
+              <td>Agile Cards &amp; Jira Issue Card Printers</td>
+              <td><strong>Agile Print Cards for Jira</strong></td>
+              <td>Jira Cloud (Read-Only, 2 Scopes, Offline QR)</td>
+              <td><a href="../jira-print-cards/support.html">Docs</a> &middot; <a href="../jira-print-cards/privacy.html">Privacy</a></td>
+            </tr>
+            <tr>
+              <td>Worklogs Report &amp; Classic Timesheet Exporters</td>
+              <td><strong>Worklog Report &amp; Timesheet Exporter for Jira</strong></td>
+              <td>Jira Cloud (Read-Only, 2 Scopes, Pivot CSV/PDF)</td>
+              <td><a href="../jira-worklog-exporter/support.html">Docs</a> &middot; <a href="../jira-worklog-exporter/privacy.html">Privacy</a></td>
+            </tr>
+            <tr>
+              <td>Automated Release Notes &amp; External AI Changelogs</td>
+              <td><strong>Release Notes &amp; Changelog Generator for Jira</strong></td>
+              <td>Jira Cloud (Read-Only, Zero External AI)</td>
+              <td><a href="../jira-release-notes-generator/support.html">Docs</a> &middot; <a href="../jira-release-notes-generator/privacy.html">Privacy</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="admin-checklist">4. 15-Minute Admin Cutover Checklist</h2>
+        <ol>
+          <li><strong>Audit Connect Dependencies:</strong> Export your active apps list in Atlassian Administration and flag single-purpose Connect utilities that touch external servers.</li>
+          <li><strong>Verify Zero-Egress Posture:</strong> Review our public <a href="../legal/security.html">Security &amp; Trust Overview</a>, <a href="../legal/eula.html">Bonterms EULA</a>, and <a href="../.well-known/security.txt">RFC 9116 security.txt</a> with your security team.</li>
+          <li><strong>Run Parallel Trials Without Data Migration:</strong> Install any Kundrik Apps Forge tool alongside the legacy Connect app; because all queries execute live under user permissions via <code>@forge/bridge</code>, zero migration scripts are needed.</li>
+          <li><strong>Export &amp; Retire:</strong> Save recurring CQL queries or release-note formatting configurations as portable JSON presets, verify outputs match team workflows, and uninstall the legacy Connect add-on ahead of January 31, 2027.</li>
+        </ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="../legal/security.html">Security Overview</a>
+        <a href="../legal/eula.html">EULA</a>
+        <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
+        <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>

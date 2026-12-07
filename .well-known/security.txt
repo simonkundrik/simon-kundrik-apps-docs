@@ -1,0 +1,5 @@
+Contact: mailto:support@kundrikapps.co.uk
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://kundrikapps.co.uk/.well-known/security.txt
+Policy: https://kundrikapps.co.uk/legal/security.html
