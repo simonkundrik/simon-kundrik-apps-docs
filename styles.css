@@ -1165,7 +1165,7 @@ code {
   border-bottom-color: var(--dm-line);
 }
 [data-theme="dark"] .brand-lockup { color: var(--dm-ink); }
-[data-theme="dark"] .brand-lockup:hover { color: var(--dm-ink); }
+[data-theme="dark"] .brand-lockup:hover { background: transparent; color: var(--dm-ink); }
 [data-theme="dark"] .brand-mark {
   border-color: var(--dm-line);
   box-shadow: 2px 2px 0 var(--gold);
