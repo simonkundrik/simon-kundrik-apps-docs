@@ -64,7 +64,7 @@
         <p class="doc-subtitle">Technical architecture summary for Atlassian Cloud administrators, InfoSec teams, and Marketplace security reviewers.</p>
 
         <div class="summary-box">
-          All three Kundrik Apps Forge products are engineered for <strong>zero-egress, zero-server execution</strong> and are verified eligible for Atlassian's <strong>Runs on Atlassian</strong> program. Customer data never leaves your Atlassian Cloud tenant.
+          All four Kundrik Apps Forge products are engineered for <strong>zero-egress, zero-server execution</strong> and are verified eligible for Atlassian's <strong>Runs on Atlassian</strong> program. Customer data never leaves your Atlassian Cloud tenant.
         </div>
 
         <h2 id="guarantees">1. Architectural Guarantees</h2>
@@ -75,11 +75,13 @@
               <th>CQL Search &amp; Bulk Tools (Confluence)</th>
               <th>Agile Print Cards (Jira)</th>
               <th>Worklog Report Exporter (Jira)</th>
+              <th>Release Notes Generator (Jira)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Hosting Platform</strong></td>
+              <td>Atlassian Forge (Custom UI only)</td>
               <td>Atlassian Forge (Custom UI only)</td>
               <td>Atlassian Forge (Custom UI only)</td>
               <td>Atlassian Forge (Custom UI only)</td>
@@ -89,9 +91,11 @@
               <td><strong>None</strong> (zero external domains)</td>
               <td><strong>None</strong> (zero external domains)</td>
               <td><strong>None</strong> (zero external domains)</td>
+              <td><strong>None</strong> (zero external domains or AI APIs)</td>
             </tr>
             <tr>
               <td><strong>Vendor Servers / Databases</strong></td>
+              <td><strong>None</strong></td>
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
@@ -101,9 +105,11 @@
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
               <td><strong>None</strong></td>
+              <td><strong>None</strong></td>
             </tr>
             <tr>
               <td><strong>Authentication Model</strong></td>
+              <td>User-impersonated via <code>@forge/bridge</code></td>
               <td>User-impersonated via <code>@forge/bridge</code></td>
               <td>User-impersonated via <code>@forge/bridge</code></td>
               <td>User-impersonated via <code>@forge/bridge</code></td>
@@ -111,6 +117,7 @@
             <tr>
               <td><strong>OAuth Scopes</strong></td>
               <td><code>search:confluence</code>, <code>read:confluence-content.all</code>, <code>read:confluence-content.summary</code>, <code>read:confluence-space.summary</code>, <code>write:confluence-content</code></td>
+              <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
               <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
               <td><code>read:jira-work</code>, <code>read:jira-user</code> (100% read-only)</td>
             </tr>
@@ -141,6 +148,7 @@
         <a href="../cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
         <a href="../jira-print-cards/privacy.html">Print Cards Privacy</a>
         <a href="../jira-worklog-exporter/privacy.html">Worklog Exporter Privacy</a>
+        <a href="../jira-release-notes-generator/privacy.html">Release Notes Privacy</a>
       </div>
     </div>
   </footer>
