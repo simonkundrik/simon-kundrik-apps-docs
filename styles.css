@@ -1903,3 +1903,57 @@ code {
     font-size: 13px;
   }
 }
+
+/* Embedded 45s Demo Walkthrough Video Card */
+.demo-video-section {
+  margin: 24px 0 32px;
+}
+.demo-video-card {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--purple);
+  overflow: hidden;
+}
+[data-theme="dark"] .demo-video-card {
+  background: var(--dm-card);
+  border-color: var(--dm-line);
+  box-shadow: 6px 6px 0 var(--gold);
+}
+.demo-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 3px solid var(--ink);
+}
+[data-theme="dark"] .demo-video-bar {
+  background: var(--dm-deep);
+  border-bottom-color: var(--dm-line);
+}
+.demo-video-pill {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.demo-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #141518;
+}
+.demo-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
