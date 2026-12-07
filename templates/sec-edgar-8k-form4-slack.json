@@ -3,6 +3,22 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## SEC EDGAR 8-K & Insider Form 4 Monitor (Kundrik Apps)\n\n### Prerequisites\n1. Set environment variable `APIFY_TOKEN` (Apify Console -> Settings -> Integrations).\n2. Set `ALERT_WEBHOOK_URL` to your Slack Incoming Webhook or Discord Webhook URL.\n\n### How it works\n- Runs `simon_kundrik/sec-edgar-filings-monitor` against official SEC EDGAR JSON submissions.\n- Decodes 8-K item numbers (e.g. 2.02 Results, 5.02 Officer Changes) and tracks Form 4 insider filings.\n- Edit `companies` and `forms` in **Run Kundrik Apify Monitor** for your watchlist.\n\nDocs & more templates: https://kundrikapps.co.uk/templates/",
+        "height": 340,
+        "width": 520,
+        "color": 5
+      },
+      "id": "setup-sticky-note",
+      "name": "Setup Guide (Read Me)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        -100
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -124,5 +140,6 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "https://kundrikapps.co.uk/templates/"
-  }
+  },
+  "active": false
 }

@@ -3,6 +3,22 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## Multi-ATS New Jobs Delta Monitor (Kundrik Apps)\n\n### Prerequisites\n1. Set environment variable `APIFY_TOKEN` (Apify Console -> Settings -> Integrations).\n2. Set `ALERT_WEBHOOK_URL` to your Slack Incoming Webhook or Discord Webhook URL.\n\n### How it works\n- Runs `simon_kundrik/multi-ats-jobs-delta-monitor` across Greenhouse, Lever, Ashby, Workable, SmartRecruiters, and Recruitee.\n- Emits ONLY newly opened matching roles after baseline seed.\n- Customize `boards` and `titleKeywords` in **Run Kundrik Apify Monitor**.\n\nDocs & more templates: https://kundrikapps.co.uk/templates/",
+        "height": 340,
+        "width": 520,
+        "color": 5
+      },
+      "id": "setup-sticky-note",
+      "name": "Setup Guide (Read Me)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        -100
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -124,5 +140,6 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "https://kundrikapps.co.uk/templates/"
-  }
+  },
+  "active": false
 }
