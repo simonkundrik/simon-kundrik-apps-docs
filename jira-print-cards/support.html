@@ -26,6 +26,41 @@
   <meta name="twitter:title" content="Documentation &amp; Support: Agile Print Cards for Jira | Kundrik Apps" />
   <meta name="twitter:description" content="Quick-start guide, Avery L7160/L7163 label presets, offline QR code tips, and direct developer support for Agile Print Cards for Jira Cloud." />
   <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Agile Print Cards for Jira",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web (Atlassian Jira Cloud)",
+        "url": "https://kundrikapps.co.uk/jira-print-cards/support.html",
+        "publisher": {"@type": "Organization", "name": "Kundrik Apps", "url": "https://kundrikapps.co.uk/"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Avery L7160 / L7163 labels are slightly misaligned when printed",
+            "acceptedAnswer": {"@type": "Answer", "text": "In your browser Print dialog, set Scale to 100% (Actual size, never Fit to page) and Margins to None or Default. Both templates are calibrated for A4 portrait sheets with a Start-at-position offset."}
+          },
+          {
+            "@type": "Question",
+            "name": "Clicking Print does not open the print dialog",
+            "acceptedAnswer": {"@type": "Answer", "text": "Some corporate browser policies restrict window.print() inside embedded iframes. Click Download printable HTML instead and open the saved file in a normal browser tab."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why are Story Points missing on some cards?",
+            "acceptedAnswer": {"@type": "Answer", "text": "The app inspects /rest/api/3/field automatically to detect both team-managed Story point estimate and company-managed Story Points custom fields."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <!-- KUNDRIK_SEO_META_END -->
 </head>
 <body>
@@ -73,7 +108,7 @@
         <p>You can print a single issue, a whole sprint, or a cross-project JQL query from three native Jira Cloud entry points:</p>
         <ul>
           <li><strong>Global Page (Cross-Project / Custom JQL):</strong> Open <strong>Apps &rarr; Agile Print Cards</strong> in the top Jira navigation bar to print across any project, board, sprint, or custom JQL query.</li>
-          <li><strong>Project Sidebar (Current Project / Active Sprint / Backlog):</strong> Open any Jira project and click <strong>Print Cards</strong> in the left sidebar—it automatically scopes to that project with one-click <em>Active Sprint</em> and <em>Open Backlog</em> presets.</li>
+          <li><strong>Project Sidebar (Current Project / Active Sprint / Backlog):</strong> Open any Jira project and click <strong>Print Cards</strong> in the left sidebar: it automatically scopes to that project with one-click <em>Active Sprint</em> and <em>Open Backlog</em> presets.</li>
           <li><strong>Single Issue Action:</strong> Open any Jira issue, click the <strong>&bull;&bull;&bull;</strong> (More actions) menu in the top-right corner, and choose <strong>Print card</strong> for an instant single-card or label print.</li>
         </ul>
 
@@ -88,7 +123,7 @@
         <h2 id="connect-eol">Migrating from Legacy Connect Card Printers (Jan 31, 2027 EOL)</h2>
         <p>Replacing legacy Connect apps such as <strong>Agile Cards - Print Issues from Jira</strong> or <strong>Print Issues in Jira</strong> requires zero setup or migration:</p>
         <ul>
-          <li><strong>Read-Only, Zero-Egress Forge Architecture:</strong> Uses only two read-only scopes (<code>read:jira-work</code> and <code>read:jira-user</code>) with zero external servers—every card layout and SVG QR code renders strictly inside your browser.</li>
+          <li><strong>Read-Only, Zero-Egress Forge Architecture:</strong> Uses only two read-only scopes (<code>read:jira-work</code> and <code>read:jira-user</code>) with zero external servers; every card layout and SVG QR code renders strictly inside your browser.</li>
           <li><strong>Team-Managed &amp; Company-Managed Ready:</strong> Auto-detects both modern <em>Story point estimate</em> and classic <em>Story Points</em> fields, active Sprint, and Epic Link via <code>/rest/api/3/field</code>.</li>
           <li><strong>Part-Used Label Support:</strong> Exact <strong>Avery L7160</strong> (21/sheet) and <strong>Avery L7163</strong> (14/sheet) templates include a start-position offset so half-used sheets never go to waste.</li>
         </ul>

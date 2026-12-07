@@ -26,6 +26,41 @@
   <meta name="twitter:title" content="Documentation &amp; Support: CQL Search &amp; Bulk Tools for Confluence | Kundrik Apps" />
   <meta name="twitter:description" content="Quick-start guide, CQL examples, dry-run bulk operation tips, and direct UK developer support for CQL Search &amp; Bulk Tools for Confluence Cloud." />
   <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CQL Search & Bulk Tools for Confluence",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web (Atlassian Confluence Cloud)",
+        "url": "https://kundrikapps.co.uk/cql-search-bulk-tools/support.html",
+        "publisher": {"@type": "Organization", "name": "Kundrik Apps", "url": "https://kundrikapps.co.uk/"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did a bulk action return HTTP 403 on some pages?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Every search and write request runs under your signed-in Confluence account via @forge/bridge. If you do not hold edit, archive, or delete permission in a target space or restricted page, Confluence rejects that item while allowing permitted items to succeed."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does Dry-Run mode work?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Dry-run mode is enabled by default. When checked, the app previews every selected item and produces an audit log without sending any write API calls to Confluence."}
+          },
+          {
+            "@type": "Question",
+            "name": "Can this handle more than 200 pages across multiple spaces?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. Search results paginate via Confluence cursor links across one or many spaces, and bulk operations run with bounded concurrency plus automatic HTTP 429 Retry-After backoff and per-item JSON audit logging."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <!-- KUNDRIK_SEO_META_END -->
 </head>
 <body>
@@ -112,7 +147,7 @@
 
         <details class="faq-item">
           <summary>Can this handle more than 200 pages across multiple spaces?</summary>
-          <p>Yes. Search results paginate via Confluence's native cursor links (click <strong>Load more</strong> to pull additional batches across one or many spaces), and bulk operations run with bounded concurrency plus automatic HTTP <code>429 Retry-After</code> backoff and per-item JSON audit logging—so no single rate limit silently aborts your run.</p>
+          <p>Yes. Search results paginate via Confluence's native cursor links (click <strong>Load more</strong> to pull additional batches across one or many spaces), and bulk operations run with bounded concurrency plus automatic HTTP <code>429 Retry-After</code> backoff and per-item JSON audit logging, so no single rate limit silently aborts your run.</p>
         </details>
 
         <details class="faq-item">
