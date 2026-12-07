@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=15" />
+  <link rel="stylesheet" href="../styles.css?v=16" />
   <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
   <!-- KUNDRIK_SEO_META_START -->
@@ -92,7 +92,8 @@
           <li><a href="#why-eol-matters">1. Why Connect EOL Matters</a></li>
           <li><a href="#zero-egress-advantage">2. Runs on Atlassian Advantage</a></li>
           <li><a href="#replacement-matrix">3. Replacement Matrix (4 Apps)</a></li>
-          <li><a href="#admin-checklist">4. 15-Minute Admin Checklist</a></li>
+          <li><a href="#walkthrough-demos">4. 45-Second Walkthrough Demos</a></li>
+          <li><a href="#admin-checklist">5. 15-Minute Admin Checklist</a></li>
         </ul>
       </aside>
 
@@ -107,7 +108,7 @@
         <h2 id="why-eol-matters">1. Why Legacy Connect Apps Create Operational &amp; InfoSec Risk</h2>
         <ul>
           <li><strong>External Vendor Infrastructure:</strong> Connect apps run outside Atlassian Cloud on vendor-managed servers, requiring outbound webhooks, proxy relays, and recurring third-party SOC2/ISO questionnaires.</li>
-          <li><strong>Unmaintained Codebases:</strong> Many utility add-ons for Confluence CQL/bulk edits, Jira issue card printing, worklog exports, and release notes were last updated in 2016–2024 and have not announced Forge migrations.</li>
+          <li><strong>Unmaintained Codebases:</strong> Many utility add-ons for Confluence CQL/bulk edits, Jira issue card printing, worklog exports, and release notes were last updated in 2016 to 2024 and have not announced Forge migrations.</li>
           <li><strong>Permission Creep:</strong> Legacy Connect descriptors frequently request broad write or admin scopes even when teams only export read-only reports or print sprint cards.</li>
         </ul>
 
@@ -157,7 +158,71 @@
           </tbody>
         </table>
 
-        <h2 id="admin-checklist">4. 15-Minute Admin Cutover Checklist</h2>
+        <h2 id="walkthrough-demos">4. 45-Second Walkthrough Demos (All 4 Forge Apps)</h2>
+        <p>See every Runs-on-Atlassian replacement in action before testing on your Cloud site:</p>
+        <div class="demo-video-grid">
+          <div class="demo-video-card">
+            <div class="demo-video-bar">
+              <span>Confluence CQL &amp; Bulk Tools</span>
+              <span class="demo-video-pill">45s HD</span>
+            </div>
+            <div class="demo-video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/Ekksn5V5bF8?rel=0" title="CQL Search &amp; Bulk Tools for Confluence 45-second walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="demo-video-caption">
+              <strong>Dry-Run Default + Audit JSON</strong>
+              <a href="../cql-search-bulk-tools/support.html">Docs &amp; Guide &rarr;</a>
+            </div>
+          </div>
+
+          <div class="demo-video-card">
+            <div class="demo-video-bar">
+              <span>Agile Print Cards for Jira</span>
+              <span class="demo-video-pill">45s HD</span>
+            </div>
+            <div class="demo-video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/25O98M2MRsQ?rel=0" title="Agile Print Cards for Jira 45-second walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="demo-video-caption">
+              <strong>Avery L7160/L7163 + Offline SVG QR</strong>
+              <a href="../jira-print-cards/support.html">Docs &amp; Guide &rarr;</a>
+            </div>
+          </div>
+
+          <div class="demo-video-card">
+            <div class="demo-video-bar">
+              <span>Worklog Report &amp; Timesheet Exporter</span>
+              <span class="demo-video-pill">45s HD</span>
+            </div>
+            <div class="demo-video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/YzbyMA4aSYY?rel=0" title="Worklog Report &amp; Timesheet Exporter for Jira 45-second walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="demo-video-caption">
+              <strong>Hydrates &gt;20 Worklogs + Pivot CSV/PDF</strong>
+              <a href="../jira-worklog-exporter/support.html">Docs &amp; Guide &rarr;</a>
+            </div>
+          </div>
+
+          <div class="demo-video-card">
+            <div class="demo-video-bar">
+              <span>Release Notes &amp; Changelog Generator</span>
+              <span class="demo-video-pill">45s HD</span>
+            </div>
+            <div class="demo-video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/A4bXNmPCosg?rel=0" title="Release Notes &amp; Changelog Generator for Jira 45-second walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="demo-video-caption">
+              <strong>100% Deterministic // Zero External AI</strong>
+              <a href="../jira-release-notes-generator/support.html">Docs &amp; Guide &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <strong>Need a Connect EOL Cutover Check?</strong> Email <a href="mailto:support@kundrikapps.co.uk?subject=Connect%20EOL%202027%20Migration%20Check">support@kundrikapps.co.uk</a> with the legacy Connect add-on names you are retiring for a quick Forge scope check or direct Marketplace launch notification.
+        </div>
+
+        <h2 id="admin-checklist">5. 15-Minute Admin Cutover Checklist</h2>
         <ol>
           <li><strong>Audit Connect Dependencies:</strong> Export your active apps list in Atlassian Administration and flag single-purpose Connect utilities that touch external servers.</li>
           <li><strong>Verify Zero-Egress Posture:</strong> Review our public <a href="../legal/security.html">Security &amp; Trust Overview</a>, <a href="../legal/eula.html">Bonterms EULA</a>, and <a href="../.well-known/security.txt">RFC 9116 security.txt</a> with your security team.</li>
