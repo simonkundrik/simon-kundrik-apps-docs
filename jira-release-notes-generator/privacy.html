@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+  <meta name="description" content="Strictly read-only, zero-egress privacy policy for Release Notes &amp; Changelog Generator for Jira Cloud (Runs on Atlassian Forge)." />
+  <!-- KUNDRIK_SEO_META_START -->
+  <link rel="canonical" href="https://kundrikapps.co.uk/jira-release-notes-generator/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kundrik Apps" />
+  <meta property="og:title" content="Privacy Policy: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps" />
+  <meta property="og:description" content="Strictly read-only, zero-egress privacy policy for Release Notes &amp; Changelog Generator for Jira Cloud (Runs on Atlassian Forge)." />
+  <meta property="og:url" content="https://kundrikapps.co.uk/jira-release-notes-generator/privacy.html" />
+  <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps" />
+  <meta name="twitter:description" content="Strictly read-only, zero-egress privacy policy for Release Notes &amp; Changelog Generator for Jira Cloud (Runs on Atlassian Forge)." />
+  <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <!-- KUNDRIK_SEO_META_END -->
+</head>
+<body>
+  <header class="site-header" data-site-header data-root="../"></header>
+  <script src="../nav.js?v=13"></script>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Release Notes &amp; Changelog Generator for Jira</span>
+      <span>/</span>
+      <span>Privacy Policy</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Document Metadata</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Release Notes &amp; Changelog Generator</strong></li>
+          <li><span>Platform</span><strong>Jira Cloud (Forge)</strong></li>
+          <li><span>Permissions</span><strong>Read-Only (2 Scopes)</strong></li>
+          <li><span>Effective Date</span><strong>December 2026</strong></li>
+          <li><span>Contact</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#egress">1. Zero External Egress</a></li>
+          <li><a href="#scopes">2. Read-Only Permissions</a></li>
+          <li><a href="#storage">3. Storage &amp; Preferences</a></li>
+          <li><a href="#residency">4. Residency &amp; Deletion</a></li>
+          <li><a href="#subprocessors">5. Subprocessors &amp; Analytics</a></li>
+          <li><a href="#contact">6. UK GDPR &amp; Contact</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Privacy Policy: Release Notes &amp; Changelog Generator for Jira</h1>
+        <p class="doc-subtitle">How Release Notes &amp; Changelog Generator reads Jira Cloud issues, formats changelogs in your browser, and keeps all data strictly inside Atlassian.</p>
+
+        <div class="summary-box">
+          <strong>Summary:</strong> Release Notes &amp; Changelog Generator for Jira is <strong>strictly read-only</strong>, runs 100% inside Atlassian Forge and your browser, generates all Markdown/HTML/Slack/CSV/JSON/PDF changelogs locally, makes <strong>zero external network requests</strong>, uses <strong>no external AI APIs</strong>, and stores <strong>no Jira issue data</strong> anywhere outside Atlassian.
+        </div>
+
+        <h2 id="egress">1. Zero External Data Egress ("Runs on Atlassian")</h2>
+        <p>The app runs solely inside Atlassian Forge Custom UI and declares zero external fetch or egress permissions. Issue grouping, filtering, and Markdown/HTML/Slack/CSV/PDF generation execute strictly in your browser memory.</p>
+
+        <h2 id="scopes">2. Read-Only Jira Permissions</h2>
+        <p>The app requests only two read-only OAuth scopes and cannot create, modify, or delete Jira issues:</p>
+        <ul>
+          <li><code>read:jira-work</code>: Run your JQL queries via <code>POST /rest/api/3/search/jql</code> and load project Fix Versions via <code>GET /rest/api/3/project/{key}/versions</code>.</li>
+          <li><code>read:jira-user</code>: Optionally display issue assignee names when enabled by the user.</li>
+        </ul>
+        <p>All requests execute strictly under the signed-in user's existing Jira project and issue-security permissions.</p>
+
+        <h2 id="storage">3. Storage &amp; Browser Preferences</h2>
+        <ul>
+          <li><strong>No Server-Side Storage:</strong> Zero external databases and zero Forge backend KV/SQL storage.</li>
+          <li><strong>Local Preferences Only:</strong> Formatting preferences and saved release presets are stored strictly in your browser's <code>localStorage</code> and contain no Jira issue data.</li>
+          <li><strong>Exports:</strong> Markdown, HTML, CSV, JSON, and printable PDF reports are generated directly in your browser and saved locally to your device.</li>
+        </ul>
+
+        <h2 id="residency">4. Data Residency, Retention &amp; Deletion</h2>
+        <p>No customer content leaves your Atlassian Cloud instance. Uninstalling the app immediately revokes all app access. Clearing browser site data removes saved formatting presets.</p>
+
+        <h2 id="subprocessors">5. Subprocessors &amp; Analytics</h2>
+        <p>Zero third-party subprocessors, external AI providers, external APIs, or tracking/analytics scripts are used. Runtime hosting is provided solely by Atlassian Forge.</p>
+
+        <h2 id="contact">6. GDPR / UK GDPR &amp; Contact</h2>
+        <p><strong>Kundrik Apps</strong>: Simon Kundrik (United Kingdom)<br />Email: <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
+        <a href="support.html">Support &amp; Docs</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>

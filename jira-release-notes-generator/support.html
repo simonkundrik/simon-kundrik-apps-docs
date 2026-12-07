@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation &amp; Support: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+  <meta name="description" content="Quick-start guide, Fix Version &amp; JQL scoping, Keep-a-Changelog grouping, and zero-egress Markdown/HTML/Slack/PDF export docs for Jira Cloud." />
+  <!-- KUNDRIK_SEO_META_START -->
+  <link rel="canonical" href="https://kundrikapps.co.uk/jira-release-notes-generator/support.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kundrik Apps" />
+  <meta property="og:title" content="Documentation &amp; Support: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps" />
+  <meta property="og:description" content="Quick-start guide, Fix Version &amp; JQL scoping, Keep-a-Changelog grouping, and zero-egress Markdown/HTML/Slack/PDF export docs for Jira Cloud." />
+  <meta property="og:url" content="https://kundrikapps.co.uk/jira-release-notes-generator/support.html" />
+  <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Documentation &amp; Support: Release Notes &amp; Changelog Generator for Jira | Kundrik Apps" />
+  <meta name="twitter:description" content="Quick-start guide, Fix Version &amp; JQL scoping, Keep-a-Changelog grouping, and zero-egress Markdown/HTML/Slack/PDF export docs for Jira Cloud." />
+  <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Release Notes & Changelog Generator for Jira",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web (Atlassian Jira Cloud)",
+        "url": "https://kundrikapps.co.uk/jira-release-notes-generator/support.html",
+        "publisher": {"@type": "Organization", "name": "Kundrik Apps", "url": "https://kundrikapps.co.uk/"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Release Notes & Changelog Generator send Jira tickets to external AI APIs?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. It runs 100% deterministically on Atlassian Forge (Runs on Atlassian eligible) with zero external egress permissions and only two read-only scopes: read:jira-work and read:jira-user."}
+          },
+          {
+            "@type": "Question",
+            "name": "Which export formats are supported?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Copy rich HTML directly into Confluence or email, copy or download Markdown (CHANGELOG.md), copy Slack mrkdwn announcements, print/save PDF, or export structured JSON and formula-safe CSV audits."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do I exclude internal or sensitive tickets?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Labels such as internal, no-release-notes, and chore are automatically excluded by default, and the Issue Picker tab lets you uncheck any individual issue in one click before exporting."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- KUNDRIK_SEO_META_END -->
+</head>
+<body>
+  <header class="site-header" data-site-header data-root="../"></header>
+  <script src="../nav.js?v=13"></script>
+
+  <main class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Release Notes &amp; Changelog Generator for Jira</span>
+      <span>/</span>
+      <span>Documentation &amp; Support</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Support Overview</p>
+        <ul class="rail-meta">
+          <li><span>App</span><strong>Release Notes &amp; Changelog Generator</strong></li>
+          <li><span>Response SLA</span><strong>&le; 2 UK Business Days</strong></li>
+          <li><span>Hours</span><strong>Mon–Fri, 09:00–17:30 UK</strong></li>
+          <li><span>Email</span><strong><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></strong></li>
+          <li data-marketplace-rail="jira-release-notes-generator"><span>Marketplace</span><strong><a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=docs_rail_pending" target="_blank" rel="noopener">In Review &middot; Partner Page &nearr;</a></strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#quickstart">Quick Start Guide</a></li>
+          <li><a href="#connect-eol">Connect EOL Migration</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+          <li><a href="#faq">Troubleshooting &amp; FAQ</a></li>
+        </ul>
+        <p class="rail-label">Also for Jira Cloud</p>
+        <ul class="rail-toc">
+          <li><a href="../jira-worklog-exporter/support.html">Worklog Report Exporter &rarr;</a></li>
+          <li><a href="../jira-print-cards/support.html">Agile Print Cards &rarr;</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Documentation &amp; Support: Release Notes &amp; Changelog Generator for Jira</h1>
+        <p class="doc-subtitle">Quick-start guide, Keep-a-Changelog grouping, internal-ticket filtering, and direct engineer support for Jira Cloud teams.</p>
+
+        <h2 id="quickstart">Quick Start Guide</h2>
+        <ol>
+          <li><strong>Launch from Anywhere:</strong> Open <strong>Apps &rarr; Release Notes</strong> in the top Jira bar for cross-project releases, or click <strong>Release Notes</strong> in any Jira Project sidebar to auto-load that project's Fix Versions.</li>
+          <li><strong>Scope Your Release:</strong> Select a <strong>Fix Version</strong>, enter a <strong>Sprint</strong>, pick a date range, or append custom JQL, then click <strong>Load Issues</strong>.</li>
+          <li><strong>Filter &amp; Curate:</strong> Internal labels (<code>internal</code>, <code>no-release-notes</code>, <code>chore</code>) and sub-tasks are excluded automatically. Switch to the <strong>Issue Picker</strong> tab to uncheck any sensitive ticket in one click.</li>
+          <li><strong>Publish Everywhere:</strong> Copy rich HTML directly into Confluence or email, copy or download <strong>Markdown</strong> (<code>RELEASE_NOTES.md</code>), copy <strong>Slack mrkdwn</strong>, print/save <strong>PDF</strong>, or export <strong>CSV</strong> / <strong>JSON</strong>.</li>
+        </ol>
+
+        <h2 id="connect-eol">Zero-Egress Alternative to Legacy Connect &amp; External AI Apps</h2>
+        <p>Many legacy Connect release-notes apps face the <strong>January 31, 2027 Connect EOL</strong>, while AI-powered SaaS tools send unreleased Jira roadmaps to external servers:</p>
+        <ul>
+          <li><strong>100% Zero External Egress:</strong> Runs strictly inside Atlassian Forge (<code>Runs on Atlassian</code> eligible) with zero external APIs, zero external AI models, and zero off-Atlassian databases.</li>
+          <li><strong>Read-Only Permissions:</strong> Uses only <code>read:jira-work</code> and <code>read:jira-user</code>; cannot modify Jira issues or workflows.</li>
+          <li><strong>Portable Saved Presets:</strong> Save customer, internal, and executive release templates locally and share them across teams via JSON Export / Import.</li>
+        </ul>
+
+        <h2 id="contact">Contact Support</h2>
+        <p>Email <a href="mailto:support@kundrikapps.co.uk"><code>support@kundrikapps.co.uk</code></a> (target response within 2 UK business days, Monday–Friday 09:00–17:30 Europe/London) and include:</p>
+        <ul>
+          <li>Your browser name and version.</li>
+          <li>The JQL or Fix Version filter used (with any sensitive titles redacted).</li>
+          <li>The export format selected (Markdown, HTML, Slack, PDF, CSV, or JSON).</li>
+        </ul>
+
+        <h2 id="faq">Troubleshooting &amp; FAQ</h2>
+
+        <details class="faq-item" open>
+          <summary>Does this send my Jira issues to an external AI model?</summary>
+          <p>No. Formatting and grouping run 100% deterministically inside your browser on Atlassian Forge. Zero issue text ever leaves your Atlassian Cloud instance.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I paste release notes cleanly into Confluence Cloud?</summary>
+          <p>Click <strong>Copy Rich HTML</strong> on the Formatted Preview tab and paste directly (<code>Ctrl+V</code> / <code>Cmd+V</code>) into any Confluence Cloud page: headings, bullet lists, and clickable Jira links preserve formatting cleanly.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is my Fix Version dropdown empty?</summary>
+          <p>Enter a Jira <strong>Project Key</strong> (e.g. <code>ENG</code>) and press Tab/Enter, or launch the app from your project's left sidebar. Archived Jira versions are automatically hidden.</p>
+        </details>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="../legal/security.html">Security</a>
+        <a href="../legal/eula.html">EULA</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+</body>
+</html>

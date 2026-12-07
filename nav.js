@@ -42,6 +42,13 @@
       dir: "jira-worklog-exporter",
       marketplaceUrl: "https://marketplace.atlassian.com/apps/2089370189/worklog-report-timesheet-exporter-for-jira",
       marketplaceLive: false
+    },
+    {
+      name: "Release Notes Generator",
+      sub: "Jira",
+      dir: "jira-release-notes-generator",
+      marketplaceUrl: "https://marketplace.atlassian.com/vendors/326916410/kundrik-apps",
+      marketplaceLive: false
     }
   ];
 
