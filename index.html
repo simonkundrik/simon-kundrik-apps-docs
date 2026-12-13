@@ -4,12 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
   <title>Kundrik Apps | Zero-Egress Atlassian Forge Apps &amp; Web Monitors</title>
-  <meta name="description" content="UK studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free stateful monitoring Actors on Apify." />
+  <meta name="description" content="Kundrik Apps is an independent UK software studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free Apify monitors." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
@@ -19,30 +22,62 @@
   <!-- KUNDRIK_SEO_META_START -->
   <link rel="canonical" href="https://kundrikapps.co.uk/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:site_name" content="Kundrik Apps" />
   <meta property="og:title" content="Kundrik Apps | Zero-Egress Atlassian Forge Apps &amp; Web Monitors" />
-  <meta property="og:description" content="UK studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free stateful monitoring Actors on Apify." />
+  <meta property="og:description" content="Kundrik Apps is an independent UK software studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free Apify monitors." />
   <meta property="og:url" content="https://kundrikapps.co.uk/" />
   <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kundrik Apps zero-egress Atlassian Forge apps and Apify web monitors" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kundrik Apps | Zero-Egress Atlassian Forge Apps &amp; Web Monitors" />
-  <meta name="twitter:description" content="UK studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free stateful monitoring Actors on Apify." />
+  <meta name="twitter:description" content="Kundrik Apps is an independent UK software studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free Apify monitors." />
   <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "WebSite",
+      "@id": "https://kundrikapps.co.uk/#website",
       "name": "Kundrik Apps",
+      "alternateName": ["Kundrik", "KundrikApps"],
       "url": "https://kundrikapps.co.uk/",
-      "logo": "https://kundrikapps.co.uk/assets/og-card.png",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://kundrikapps.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kundrikapps.co.uk/#organization",
+      "name": "Kundrik Apps",
+      "alternateName": ["Kundrik", "KundrikApps"],
+      "url": "https://kundrikapps.co.uk/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kundrikapps.co.uk/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://kundrikapps.co.uk/assets/og-card.png",
       "email": "support@kundrikapps.co.uk",
+      "founder": {
+        "@type": "Person",
+        "name": "Simon Kundrik"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
       "sameAs": [
         "https://marketplace.atlassian.com/vendors/326916410/kundrik-apps",
-        "https://apify.com/simon_kundrik"
+        "https://apify.com/simon_kundrik",
+        "https://github.com/simonkundrik",
+        "https://github.com/simonkundrik/apify-n8n-delta-monitors",
+        "https://n8n.io/workflows/24468"
       ]
     },
     {
@@ -50,28 +85,32 @@
       "name": "CQL Search & Bulk Tools for Confluence",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (Atlassian Confluence Cloud)",
-      "url": "https://kundrikapps.co.uk/cql-search-bulk-tools/support.html"
+      "url": "https://kundrikapps.co.uk/cql-search-bulk-tools/support.html",
+      "publisher": { "@id": "https://kundrikapps.co.uk/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "Agile Print Cards for Jira",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (Atlassian Jira Cloud)",
-      "url": "https://kundrikapps.co.uk/jira-print-cards/support.html"
+      "url": "https://kundrikapps.co.uk/jira-print-cards/support.html",
+      "publisher": { "@id": "https://kundrikapps.co.uk/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "Worklog Report & Timesheet Exporter for Jira",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (Atlassian Jira Cloud)",
-      "url": "https://kundrikapps.co.uk/jira-worklog-exporter/support.html"
+      "url": "https://kundrikapps.co.uk/jira-worklog-exporter/support.html",
+      "publisher": { "@id": "https://kundrikapps.co.uk/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "name": "Release Notes & Changelog Generator for Jira",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (Atlassian Jira Cloud)",
-      "url": "https://kundrikapps.co.uk/jira-release-notes-generator/support.html"
+      "url": "https://kundrikapps.co.uk/jira-release-notes-generator/support.html",
+      "publisher": { "@id": "https://kundrikapps.co.uk/#organization" }
     }
   ]
 }
@@ -101,7 +140,7 @@
             <span class="hero-stamp">ZERO-EGRESS</span> TOOLS FOR ATLASSIAN &amp; WEB INTEL.
           </h1>
           <p class="hero-lead">
-            Independent UK software studio building fast, single-purpose tools with no bloat. Client-side Forge apps that keep your Jira and Confluence data strictly inside your tenant, plus proxy-free Apify monitors built for scheduled alerts.
+            Kundrik Apps is an independent UK software studio building fast, single-purpose tools with no bloat. Client-side Forge apps that keep your Jira and Confluence data strictly inside your tenant, plus proxy-free Apify monitors built for scheduled alerts.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#forge-apps">Explore Forge Apps <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>

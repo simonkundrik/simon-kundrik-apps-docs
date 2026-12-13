@@ -1,0 +1,26 @@
+{
+  "name": "Kundrik Apps",
+  "short_name": "Kundrik Apps",
+  "description": "UK software studio building zero-egress Runs-on-Atlassian Forge apps and proxy-free Apify monitoring Actors.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#7B2EFF",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
