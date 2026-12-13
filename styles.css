@@ -11,6 +11,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
   interpolate-size: allow-keywords;
   --ink: #141518;
   --ink-body: #25272C;
@@ -1179,7 +1180,11 @@ code {
    True Charcoal Neo-Brutalist Dark: zero purple glows, zero blue-slate.
    Crisp chalk outlines + Electric Iris Purple / Solar Marigold hard shadows.
    ========================================================================== */
+[data-theme="light"] {
+  color-scheme: only light;
+}
 [data-theme="dark"] {
+  color-scheme: dark;
   --dm-bg: #0E0F12;
   --dm-alt: #13151B;
   --dm-card: #181A21;

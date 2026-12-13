@@ -9,6 +9,11 @@
         metas[i].setAttribute("content", next === "dark" ? "#0E0F12" : "#FFFFFF");
       }
     }
+    /* Prevent Samsung Internet from force-inverting either Dark or user-chosen Light mode */
+    var csMeta = document.querySelector('meta[name="color-scheme"]');
+    if (csMeta) {
+      csMeta.setAttribute("content", next === "dark" ? "dark" : "only light");
+    }
   }
 
   function applyTheme(theme, animateIcon) {
@@ -37,7 +42,6 @@
     }
 
     if (animateIcon) {
-      /* Force style flush then re-enable transitions on the next animation frame */
       void root.offsetHeight;
       requestAnimationFrame(function () {
         root.classList.remove("theme-switching");
@@ -46,8 +50,39 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var current = root.getAttribute("data-theme") || "light";
+    var saved = null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {}
+    var prefersDark =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var current =
+      saved === "dark" || saved === "light"
+        ? saved
+        : root.getAttribute("data-theme") || (prefersDark ? "dark" : "light");
+
     applyTheme(current, false);
+
+    /* Follow OS theme switches automatically if user has not saved a manual override */
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function (ev) {
+        var manual = null;
+        try {
+          manual = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+        if (!manual) {
+          applyTheme(ev.matches ? "dark" : "light", true);
+        }
+      };
+      if (mq.addEventListener) {
+        mq.addEventListener("change", onChange);
+      } else if (mq.addListener) {
+        mq.addListener(onChange);
+      }
+    }
+
     var btns = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
