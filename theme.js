@@ -2,29 +2,52 @@
   var STORAGE_KEY = "kundrik_theme";
   var root = document.documentElement;
 
-  function applyTheme(theme) {
+  function syncThemeMeta(next) {
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      if (!metas[i].hasAttribute("media")) {
+        metas[i].setAttribute("content", next === "dark" ? "#0E0F12" : "#FFFFFF");
+      }
+    }
+  }
+
+  function applyTheme(theme, animateIcon) {
     var next = theme === "dark" ? "dark" : "light";
+
+    /* Instant Theme Switch: freeze all page transitions for 1 frame so every card,
+       border, and hard shadow snaps in unison with zero sluggish lag. */
+    if (animateIcon) {
+      root.classList.add("theme-switching");
+    }
+
     root.setAttribute("data-theme", next);
+    syncThemeMeta(next);
+
     var btns = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < btns.length; i++) {
       var btn = btns[i];
       btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-      btn.setAttribute("aria-label", next === "dark" ? "Switch to light mode" : "Switch to dark mode");
-      var label = btn.querySelector(".theme-label");
-      var icon = btn.querySelector(".theme-icon");
-      if (label) label.textContent = next === "dark" ? "LIGHT" : "DARK";
-      if (icon) {
-        icon.innerHTML =
-          next === "dark"
-            ? '<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>'
-            : '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/>';
+      var msg = next === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      btn.setAttribute("aria-label", msg);
+      btn.setAttribute("title", msg);
+      var iconWrap = btn.querySelector(".theme-icon-swap");
+      if (iconWrap) {
+        iconWrap.setAttribute("data-mode", next);
       }
+    }
+
+    if (animateIcon) {
+      /* Force style flush then re-enable transitions on the next animation frame */
+      void root.offsetHeight;
+      requestAnimationFrame(function () {
+        root.classList.remove("theme-switching");
+      });
     }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     var current = root.getAttribute("data-theme") || "light";
-    applyTheme(current);
+    applyTheme(current, false);
     var btns = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
@@ -32,7 +55,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, next);
         } catch (e) {}
-        applyTheme(next);
+        applyTheme(next, true);
       });
     }
   });

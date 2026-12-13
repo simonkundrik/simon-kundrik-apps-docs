@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
   <title>404: Page Not Found | Kundrik Apps</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=15" />
+  <link rel="stylesheet" href="/styles.css?v=17" />
   <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-site-header data-root="/"></header>
-  <script src="/nav.js?v=13"></script>
+  <script src="/nav.js?v=14"></script>
 
-  <main class="wrap doc-shell" style="padding-top:4rem;padding-bottom:5rem;">
+  <main id="main-content" class="wrap doc-shell" style="padding-top:4rem;padding-bottom:5rem;">
     <section class="doc-article" style="max-width:740px;margin:0 auto;padding:2.5rem;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--surface);">
       <p class="rail-label" style="display:inline-block;padding:0.25rem 0.6rem;background:#FFC300;color:#141518;border:2px solid #141518;margin-bottom:1rem;">HTTP 404 / NOT FOUND</p>
       <h1 style="margin-top:0;">This route does not exist.</h1>

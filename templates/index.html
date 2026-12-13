@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
   <title>n8n Workflow Templates for Apify Delta Monitors | Kundrik Apps</title>
   <meta name="description" content="Download free, ready-to-import n8n JSON workflow templates connecting Kundrik Apps Apify delta monitors to Slack and Discord webhooks in under 60 seconds." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=15" />
+  <link rel="stylesheet" href="../styles.css?v=17" />
   <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
   <!-- KUNDRIK_SEO_META_START -->
@@ -49,10 +52,11 @@
   <!-- KUNDRIK_SEO_META_END -->
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-site-header data-root="../"></header>
-  <script src="../nav.js?v=13"></script>
+  <script src="../nav.js?v=14"></script>
 
-  <main class="wrap doc-shell">
+  <main id="main-content" class="wrap doc-shell">
     <p class="breadcrumb">
       <a href="../index.html">Kundrik Apps</a>
       <span>/</span>
@@ -93,7 +97,7 @@
 
         <h2 id="shopify-n8n">1. Shopify Price Drop &amp; Back-in-Stock Alerts</h2>
         <p>Checks your Shopify store watchlist every 6 hours for price drops (&ge;10%), newly started sales, and back-in-stock variants via <code>simon_kundrik/shopify-price-restock-monitor</code>, escalating &ge;25% drops or restocks to your urgent channel (with an official n8n Library AI-analyst version available for 1-click import).</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="https://n8n.io/workflows/24468" target="_blank" rel="noopener">Use Official n8n Template (#24468) &nearr;</a>
           <a class="btn btn-secondary" href="shopify-price-drop-discord.json" download>Download Lightweight JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/shopify-price-restock-monitor/examples/shopify-competitor-price-drop-tracker" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
@@ -102,7 +106,7 @@
 
         <h2 id="sec-n8n">2. SEC EDGAR 8-K &amp; Insider Form 4 Alerts</h2>
         <p>Polls US public tickers every 30 minutes for new SEC 8-K material events (with pre-decoded item codes like <code>2.02 Earnings</code> and <code>1.05 Cybersecurity</code>), Form 4 insider trades, 10-K/10-Q, and SC 13D filings via <code>simon_kundrik/sec-edgar-filings-monitor</code>.</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="sec-edgar-8k-form4-slack.json" download>Download SEC EDGAR n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor/examples/magnificent-7-sec-8k-form4-tracker" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
@@ -110,7 +114,7 @@
 
         <h2 id="ats-n8n">3. Multi-ATS Hiring-Signal Job Alerts</h2>
         <p>Monitors Greenhouse, Lever, Ashby, SmartRecruiters, Workable, and Recruitee boards every 6 hours and posts matching newly opened roles (with normalized salary bands and remote status) straight to Slack or Discord via <code>simon_kundrik/multi-ats-jobs-delta-monitor</code>.</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="multi-ats-jobs-slack.json" download>Download Multi-ATS n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor/examples/ai-startup-engineering-jobs-monitor" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
@@ -118,7 +122,7 @@
 
         <h2 id="release-cve-n8n">4. GitHub Releases &amp; PyPI/npm CVE Security Alerts</h2>
         <p>Monitors GitHub repositories, PyPI packages, and npm packages every 4 hours for new releases, yanked/deprecated versions, and HIGH/CRITICAL OSV.dev CVEs via <code>simon_kundrik/github-package-release-cve-monitor</code>.</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="release-cve-slack-alert.json" download>Download Release &amp; CVE n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor/examples/python-js-cve-and-github-release-watcher" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
@@ -126,7 +130,7 @@
 
         <h2 id="delta-n8n">5. RSS, Atom, Sitemap &amp; JSON Delta Alerts</h2>
         <p>Polls RSS feeds, XML sitemaps, and public JSON APIs hourly using conditional ETag/304 caching and posts only newly published or changed entries via <code>simon_kundrik/stateful-delta-monitor</code>.</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="stateful-delta-slack-alert.json" download>Download Delta Feed n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor/examples/hacker-news-and-tech-blogs-rss-delta" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
@@ -134,7 +138,7 @@
 
         <h2 id="status-ssl-n8n">6. Vendor Status Page, Uptime &amp; SSL Expiry Alerts</h2>
         <p>Checks SaaS status pages (Statuspage.io, Instatus, BetterStack, RSS) plus live HTTPS uptime and TLS certificate expiry every 15 minutes, escalating outages or expiring certificates via <code>simon_kundrik/status-ssl-change-monitor</code>.</p>
-        <p>
+        <p class="btn-group">
           <a class="btn btn-primary" href="status-ssl-outage-slack-alert.json" download>Download Status &amp; SSL n8n JSON &darr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor/examples/saas-cloud-outage-ssl-expiry-watcher" target="_blank" rel="noopener">Try Live Preset Task &nearr;</a>
           <a class="btn btn-secondary" href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Open Actor &nearr;</a>
@@ -162,5 +166,6 @@
     </div>
   </footer>
   <script src="../theme.js"></script>
+  <script src="../enhance.js"></script>
 </body>
 </html>

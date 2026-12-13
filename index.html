@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
   <title>Kundrik Apps | Zero-Egress Atlassian Forge Apps &amp; Web Monitors</title>
   <meta name="description" content="UK studio building zero-egress Runs-on-Atlassian Forge apps for Jira &amp; Confluence Cloud, plus proxy-free stateful monitoring Actors on Apify." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
   <!-- KUNDRIK_SEO_META_START -->
@@ -75,8 +78,9 @@
   <!-- KUNDRIK_SEO_META_END -->
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-site-header data-root=""></header>
-  <script src="nav.js?v=13"></script>
+  <script src="nav.js?v=14"></script>
 
   <div class="ticker-bar" aria-label="Studio facts">
     <div class="ticker-inner">
@@ -84,11 +88,11 @@
       <span><span class="ticker-mint">02</span> ZERO EXTERNAL SERVERS</span>
       <span><span class="ticker-hl">03</span> 4 RUNS-ON-ATLASSIAN FORGE APPS</span>
       <span><span class="ticker-mint">04</span> 6 LIVE APIFY MONITORS</span>
-      <span><span class="ticker-hl">05</span> ENGLAND &amp; WALES</span>
+      <span><span class="ticker-hl">05</span> 0 TRACKING COOKIES</span>
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="hero-band">
       <div class="wrap hero-grid">
         <div class="hero-copy-box">
@@ -99,20 +103,43 @@
             Independent UK software studio building fast, single-purpose tools with no bloat. Client-side Forge apps that keep your Jira and Confluence data strictly inside your tenant, plus proxy-free Apify monitors built for scheduled alerts.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#forge-apps">Explore Forge Apps &rarr;</a>
+            <a class="btn btn-primary" href="#forge-apps">Explore Forge Apps <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-secondary" href="legal/security.html">Security Specs</a>
+          </div>
+          <div class="hud-telemetry" aria-label="Key studio metrics">
+            <div class="hud-cell">
+              <span class="hud-num is-purple" data-count-to="4" data-count-pad="2">04</span>
+              <span class="hud-label">Forge Apps</span>
+            </div>
+            <div class="hud-cell">
+              <span class="hud-num is-teal" data-count-to="6" data-count-pad="2">06</span>
+              <span class="hud-label">Live Monitors</span>
+            </div>
+            <div class="hud-cell">
+              <span class="hud-num" data-count-to="0" data-count-pad="2">00</span>
+              <span class="hud-label">Ext. Servers</span>
+            </div>
+            <div class="hud-cell">
+              <span class="hud-num" data-count-to="0" data-count-pad="2">00</span>
+              <span class="hud-label">Cookies Set</span>
+            </div>
           </div>
         </div>
 
-        <aside class="spec-panel" aria-label="Vendor architecture specification">
+        <aside class="spec-panel cyber-corners" data-tilt data-tilt-max="3" aria-label="Vendor architecture specification">
           <div class="spec-panel-head">
-            <span>Architecture Spec</span>
+            <span class="hud-beacon-group">
+              <span class="hud-beacon" aria-hidden="true"></span>
+              <span>Architecture Spec // Verified</span>
+            </span>
             <span class="spec-rev">REV 2026.12</span>
           </div>
           <ul class="spec-list">
             <li>
               <span class="spec-key">Forge Data Egress</span>
-              <span class="spec-val verified">NONE (0 DOMAINS)</span>
+              <span class="spec-val verified">
+                <span class="tip-trigger" tabindex="0" data-tip="Manifest declares zero external fetch permissions. Verified eligible for Atlassian Runs on Atlassian.">NONE (0 DOMAINS)</span>
+              </span>
             </li>
             <li>
               <span class="spec-key">External App Servers</span>
@@ -120,11 +147,15 @@
             </li>
             <li>
               <span class="spec-key">Execution Runtime</span>
-              <span class="spec-val">Client @forge/bridge</span>
+              <span class="spec-val">
+                <span class="tip-trigger" tabindex="0" data-tip="Custom UI runs strictly in the user's browser via Atlassian's signed-in @forge/bridge API.">Client @forge/bridge</span>
+              </span>
             </li>
             <li>
               <span class="spec-key">EULA Standard</span>
-              <span class="spec-val mint">Bonterms v1.0</span>
+              <span class="spec-val mint">
+                <span class="tip-trigger" tabindex="0" data-tip="Industry-standard Bonterms Marketplace EULA v1.0 with transparent England &amp; Wales cover terms.">Bonterms v1.0</span>
+              </span>
             </li>
             <li>
               <span class="spec-key">Support SLA</span>
@@ -132,15 +163,32 @@
             </li>
             <li>
               <span class="spec-key">Atlassian Partner</span>
-              <span class="spec-val"><a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=hero_spec" target="_blank" rel="noopener">Marketplace Profile &nearr;</a></span>
+              <span class="spec-val"><a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=hero_spec" target="_blank" rel="noopener">Marketplace Profile <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></span>
             </li>
             <li>
               <span class="spec-key">Apify Store</span>
-              <span class="spec-val"><a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=hero_spec" target="_blank" rel="noopener">Apify Profile &nearr;</a></span>
+              <span class="spec-val"><a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=hero_spec" target="_blank" rel="noopener">Apify Profile <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></span>
             </li>
             <li>
               <span class="spec-key">Direct Email</span>
-              <span class="spec-val"><a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a></span>
+              <span class="spec-val spec-email-row">
+                <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>
+                <button type="button" class="copy-chip" data-copy-text="support@kundrikapps.co.uk" aria-label="Copy support email address">
+                  <span class="copy-icon-wrap" aria-hidden="true">
+                    <svg class="icon-copy" viewBox="0 0 16 16" fill="none">
+                      <rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <svg class="icon-check" viewBox="0 0 16 16" fill="none">
+                      <path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                  </span>
+                  <span class="copy-label-slot">
+                    <span class="label-idle">COPY</span>
+                    <span class="label-done" aria-hidden="true">COPIED</span>
+                  </span>
+                </button>
+              </span>
             </li>
           </ul>
         </aside>
@@ -159,13 +207,14 @@
               Modern, lightweight replacements for legacy Connect apps ahead of Connect EOL. Zero off-Atlassian infrastructure, minimal OAuth scopes, and instant client-side execution.
             </p>
             <p class="marketplace-vendor-bar">
-              <a class="marketplace-vendor-link" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=forge_section" target="_blank" rel="noopener">View Kundrik Apps on Atlassian Marketplace &nearr;</a>
+              <a class="marketplace-vendor-link" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=forge_section" target="_blank" rel="noopener">View Kundrik Apps on Atlassian Marketplace <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
+              <a class="marketplace-vendor-link is-secondary" href="guides/connect-eol-2027.html">Connect EOL 2027 Guide <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
             </p>
           </div>
         </div>
 
         <div class="product-stack">
-          <article class="product-row">
+          <article class="product-row" data-reveal>
             <div class="product-info">
               <div class="product-header">
                 <img class="product-logo" src="assets/confluence_cql_logo_144.png" alt="CQL Search &amp; Bulk Tools icon" width="50" height="50" />
@@ -197,7 +246,7 @@
               </dl>
               <div class="product-marketplace-slot" data-marketplace-app="cql-search-bulk-tools">
                 <span class="marketplace-pending-pill">In Marketplace Review</span>
-                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=cql_card_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=cql_card_pending" target="_blank" rel="noopener">Partner Page <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
               </div>
               <div class="product-links">
                 <a href="cql-search-bulk-tools/support.html">Docs &amp; Support</a>
@@ -206,17 +255,20 @@
               </div>
             </div>
             <div class="product-preview">
-              <div class="browser-frame">
+              <button type="button" class="browser-frame-btn cyber-corners" data-tilt data-tilt-max="4" data-lightbox-frame data-lightbox-title="CONFLUENCE CLOUD / CQL BULK TOOLS" aria-label="Inspect full screenshot of CQL Search and Bulk Tools for Confluence">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>CONFLUENCE CLOUD / CQL BULK TOOLS</span>
+                  <span class="browser-bar-right">
+                    <span>CONFLUENCE CLOUD / CQL BULK TOOLS</span>
+                    <span class="browser-inspect-tag" aria-hidden="true">INSPECT UI</span>
+                  </span>
                 </div>
                 <img src="assets/confluence_cql_bulk_preview.png" alt="CQL Search &amp; Bulk Tools running inside Confluence Cloud showing CQL editor and dry-run bulk label actions" loading="lazy" />
-              </div>
+              </button>
             </div>
           </article>
 
-          <article class="product-row is-jira">
+          <article class="product-row is-jira" data-reveal>
             <div class="product-info">
               <div class="product-header">
                 <img class="product-logo" src="assets/jira_print_cards_logo_144.png" alt="Agile Print Cards for Jira icon" width="50" height="50" />
@@ -248,7 +300,7 @@
               </dl>
               <div class="product-marketplace-slot" data-marketplace-app="jira-print-cards">
                 <span class="marketplace-pending-pill">In Marketplace Review</span>
-                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=print_cards_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=print_cards_pending" target="_blank" rel="noopener">Partner Page <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
               </div>
               <div class="product-links">
                 <a href="jira-print-cards/support.html">Docs &amp; Support</a>
@@ -257,17 +309,20 @@
               </div>
             </div>
             <div class="product-preview">
-              <div class="browser-frame">
+              <button type="button" class="browser-frame-btn cyber-corners" data-tilt data-tilt-max="4" data-lightbox-frame data-lightbox-title="JIRA CLOUD / AGILE PRINT CARDS" aria-label="Inspect full screenshot of Agile Print Cards for Jira">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>JIRA CLOUD / AGILE PRINT CARDS</span>
+                  <span class="browser-bar-right">
+                    <span>JIRA CLOUD / AGILE PRINT CARDS</span>
+                    <span class="browser-inspect-tag" aria-hidden="true">INSPECT UI</span>
+                  </span>
                 </div>
                 <img src="assets/jira_print_cards_preview.png" alt="Agile Print Cards running inside Jira Cloud displaying sprint cards with Story Points, colour bands, and offline QR codes" loading="lazy" />
-              </div>
+              </button>
             </div>
           </article>
 
-          <article class="product-row is-jira">
+          <article class="product-row is-jira" data-reveal>
             <div class="product-info">
               <div class="product-header">
                 <img class="product-logo" src="assets/jira_worklog_exporter_logo_144.png" alt="Worklog Report &amp; Timesheet Exporter for Jira icon" width="50" height="50" />
@@ -299,7 +354,7 @@
               </dl>
               <div class="product-marketplace-slot" data-marketplace-app="jira-worklog-exporter">
                 <span class="marketplace-pending-pill">In Marketplace Review</span>
-                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=worklog_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=worklog_pending" target="_blank" rel="noopener">Partner Page <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
               </div>
               <div class="product-links">
                 <a href="jira-worklog-exporter/support.html">Docs &amp; Support</a>
@@ -308,17 +363,20 @@
               </div>
             </div>
             <div class="product-preview">
-              <div class="browser-frame">
+              <button type="button" class="browser-frame-btn cyber-corners" data-tilt data-tilt-max="4" data-lightbox-frame data-lightbox-title="JIRA CLOUD / WORKLOG REPORT EXPORTER" aria-label="Inspect full screenshot of Worklog Report and Timesheet Exporter for Jira">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>JIRA CLOUD / WORKLOG REPORT EXPORTER</span>
+                  <span class="browser-bar-right">
+                    <span>JIRA CLOUD / WORKLOG REPORT EXPORTER</span>
+                    <span class="browser-inspect-tag" aria-hidden="true">INSPECT UI</span>
+                  </span>
                 </div>
                 <img src="assets/jira_worklog_exporter_preview.png" alt="Worklog Report &amp; Timesheet Exporter running inside Jira Cloud showing Contributor by Day pivot timesheet and export controls" loading="lazy" />
-              </div>
+              </button>
             </div>
           </article>
 
-          <article class="product-row is-jira">
+          <article class="product-row is-jira" data-reveal>
             <div class="product-info">
               <div class="product-header">
                 <img class="product-logo" src="assets/jira_release_notes_logo_144.png" alt="Release Notes &amp; Changelog Generator for Jira icon" width="50" height="50" />
@@ -350,7 +408,7 @@
               </dl>
               <div class="product-marketplace-slot" data-marketplace-app="jira-release-notes-generator">
                 <span class="marketplace-pending-pill">In Marketplace Review</span>
-                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=release_notes_pending" target="_blank" rel="noopener">Partner Page &nearr;</a>
+                <a class="marketplace-vendor-fallback" href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=release_notes_pending" target="_blank" rel="noopener">Partner Page <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
               </div>
               <div class="product-links">
                 <a href="jira-release-notes-generator/support.html">Docs &amp; Support</a>
@@ -359,13 +417,16 @@
               </div>
             </div>
             <div class="product-preview">
-              <div class="browser-frame">
+              <button type="button" class="browser-frame-btn cyber-corners" data-tilt data-tilt-max="4" data-lightbox-frame data-lightbox-title="JIRA CLOUD / RELEASE NOTES GENERATOR" aria-label="Inspect full screenshot of Release Notes and Changelog Generator for Jira">
                 <div class="browser-bar">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>JIRA CLOUD / RELEASE NOTES GENERATOR</span>
+                  <span class="browser-bar-right">
+                    <span>JIRA CLOUD / RELEASE NOTES GENERATOR</span>
+                    <span class="browser-inspect-tag" aria-hidden="true">INSPECT UI</span>
+                  </span>
                 </div>
                 <img src="assets/jira_release_notes_preview.png" alt="Release Notes &amp; Changelog Generator running inside Jira Cloud showing Keep-a-Changelog preview and Markdown, Confluence, Slack, and PDF export buttons" loading="lazy" />
-              </div>
+              </button>
             </div>
           </article>
         </div>
@@ -384,14 +445,33 @@
               Proxy-free, 256 MB memory-footprint Actors running under <code>LIMITED_PERMISSIONS</code> with Key-Value delta state. Built for scheduled n8n, Make, Slack, and MCP agent pipelines.
             </p>
             <p class="marketplace-vendor-bar">
-              <a class="marketplace-vendor-link" href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=apify_section" target="_blank" rel="noopener">View Kundrik Apps on Apify Store &nearr;</a>
-              &nbsp;&middot;&nbsp;
-              <a class="marketplace-vendor-link" href="templates/index.html">n8n Workflow Templates &rarr;</a>
+              <a class="marketplace-vendor-link" href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=apify_section" target="_blank" rel="noopener">View Kundrik Apps on Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a>
+              <a class="marketplace-vendor-link is-secondary" href="templates/index.html">n8n Workflow Templates <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
             </p>
           </div>
         </div>
 
-        <div class="directory">
+        <div class="dir-controls">
+          <div class="filter-tabs-track" data-actor-filter role="group" aria-label="Filter Apify Actors by category">
+            <span class="filter-slider" aria-hidden="true"></span>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">ALL (6)</button>
+            <button type="button" class="filter-tab" data-filter="devsec" aria-pressed="false">DEV &amp; SEC (2)</button>
+            <button type="button" class="filter-tab" data-filter="feeds" aria-pressed="false">FEEDS &amp; FILINGS (2)</button>
+            <button type="button" class="filter-tab" data-filter="jobs" aria-pressed="false">JOBS (1)</button>
+            <button type="button" class="filter-tab" data-filter="commerce" aria-pressed="false">COMMERCE (1)</button>
+          </div>
+          <div class="dir-search-wrap" data-actor-search-wrap>
+            <svg class="dir-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="2"/>
+              <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+            <input type="text" class="dir-search-input" data-actor-search placeholder="Filter actors (e.g. cve, shopify)..." aria-label="Search Apify Actors" autocomplete="off" spellcheck="false" />
+            <button type="button" class="dir-search-clear" data-actor-clear aria-label="Clear search">&times;</button>
+          </div>
+          <p class="filter-status" data-filter-count aria-live="polite">SHOWING 6 OF 6 LIVE ACTORS</p>
+        </div>
+
+        <div class="directory" data-reveal>
           <table class="dir-table">
             <thead>
               <tr>
@@ -403,11 +483,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-category="feeds">
                 <td class="dir-id">ACT-01</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_stateful_delta.png" alt="Stateful Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_stateful_delta.png" alt="Stateful Delta Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">Stateful RSS, Sitemap &amp; JSON Delta Monitor</span>
                       <span class="dir-sub">Conditional ETag/304 caching across RSS, Atom, XML sitemaps, and JSON dot-paths with regex filtering.</span>
@@ -416,13 +496,13 @@
                 </td>
                 <td class="dir-mono">$0.0005 check<br />$0.002 item</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/stateful-delta-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
               </tr>
-              <tr>
+              <tr data-category="jobs">
                 <td class="dir-id">ACT-02</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_multi_ats_jobs.png" alt="Multi-ATS Jobs Delta Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_multi_ats_jobs.png" alt="Multi-ATS Jobs Delta Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">Multi-ATS Jobs API &amp; Delta Monitor</span>
                       <span class="dir-sub">Official public JSON board endpoints across Greenhouse, Lever, Ashby, SmartRecruiters, Workable, and Recruitee.</span>
@@ -431,13 +511,13 @@
                 </td>
                 <td class="dir-mono">$0.001 board<br />$0.0015 job</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/multi-ats-jobs-delta-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
               </tr>
-              <tr>
+              <tr data-category="commerce">
                 <td class="dir-id">ACT-03</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_shopify_price.png" alt="Shopify Price &amp; Restock Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_shopify_price.png" alt="Shopify Price &amp; Restock Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">Shopify Store Price, Discount &amp; Restock Monitor</span>
                       <span class="dir-sub">Variant-level price drops, back-in-stock alerts, sale detection, and currency normalization via public <code>products.json</code>.</span>
@@ -446,13 +526,13 @@
                 </td>
                 <td class="dir-mono">$0.001 store<br />$0.001 event</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/shopify-price-restock-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/shopify-price-restock-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
               </tr>
-              <tr>
+              <tr data-category="devsec">
                 <td class="dir-id">ACT-04</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_status_ssl.png" alt="Status Page &amp; SSL Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_status_ssl.png" alt="Status Page &amp; SSL Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">Status Page, SSL Expiry &amp; Endpoint Change Monitor</span>
                       <span class="dir-sub">Auto-detects Statuspage.io, Instatus, BetterStack, and RSS/Atom feeds plus live HTTPS uptime &amp; TLS certificate expiry.</span>
@@ -461,13 +541,13 @@
                 </td>
                 <td class="dir-mono">$0.0005 target<br />$0.002 alert</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/status-ssl-change-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
               </tr>
-              <tr>
+              <tr data-category="feeds">
                 <td class="dir-id">ACT-05</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_sec_edgar.png" alt="SEC EDGAR Filings Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_sec_edgar.png" alt="SEC EDGAR Filings Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">SEC EDGAR Public Filings &amp; Insider Form 4 Delta Monitor</span>
                       <span class="dir-sub">Official SEC JSON API by ticker or CIK for 8-K (with item code decoder), 10-K, 10-Q, Form 4, 13F, and SC 13D/G.</span>
@@ -476,13 +556,13 @@
                 </td>
                 <td class="dir-mono">$0.001 co.<br />$0.002 filing</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/sec-edgar-filings-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
               </tr>
-              <tr>
+              <tr data-category="devsec">
                 <td class="dir-id">ACT-06</td>
                 <td>
-                  <div style="display:flex;align-items:flex-start;gap:12px;">
-                    <img src="assets/apify/icon_release_cve.png" alt="GitHub Releases &amp; CVE Monitor icon" width="36" height="36" style="border-radius:6px;border:2px solid var(--ink);padding:3px;flex-shrink:0;margin-top:2px;" loading="lazy" />
+                  <div class="dir-actor-cell">
+                    <img class="dir-actor-icon" src="assets/apify/icon_release_cve.png" alt="GitHub Releases &amp; CVE Monitor icon" width="38" height="38" loading="lazy" />
                     <div>
                       <span class="dir-title">GitHub Releases, Security Advisories &amp; PyPI/npm Monitor</span>
                       <span class="dir-sub">Tracks GitHub releases (REST + Atom fallback), PyPI/npm versions, yanked/deprecated packages, and OSV.dev CVEs.</span>
@@ -491,7 +571,13 @@
                 </td>
                 <td class="dir-mono">$0.0005 pkg<br />$0.002 event</td>
                 <td><span class="pill pill-live">LIVE</span></td>
-                <td><a href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Apify Store &nearr;</a></td>
+                <td><a href="https://apify.com/simon_kundrik/github-package-release-cve-monitor" target="_blank" rel="noopener">Apify Store <span class="arrow-ne" aria-hidden="true">&nearr;</span></a></td>
+              </tr>
+              <tr class="dir-empty-row" data-actor-empty hidden>
+                <td colspan="5">
+                  NO MATCHING ACTORS FOUND.
+                  <button type="button" class="dir-empty-reset" data-actor-reset>RESET FILTER</button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -511,26 +597,99 @@
           </p>
         </div>
 
-        <div class="trust-split">
-          <div class="trust-feature">
+        <div class="trust-split" data-reveal>
+          <div class="trust-feature cyber-corners">
             <span class="trust-tag">DOC / SEC-01</span>
             <h3>Zero-Egress Security Architecture</h3>
             <p>All four Forge apps declare zero external fetch permissions, run zero off-Atlassian backend servers, and store zero customer records outside your Atlassian Cloud instance. Review our full OAuth scope matrix, XSS hardening, and 24-hour disclosure SLA.</p>
-            <a class="btn" href="legal/security.html">Read Security Overview &rarr;</a>
+            <ul class="verify-checklist" aria-label="Verified manifest controls">
+              <li>
+                <span class="verify-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path class="v-check-path" d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+                </span>
+                <span>0 EXTERNAL FETCH DOMAINS IN MANIFEST</span>
+              </li>
+              <li>
+                <span class="verify-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path class="v-check-path" d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+                </span>
+                <span>0 OFF-ATLASSIAN SERVERS OR DATABASES</span>
+              </li>
+              <li>
+                <span class="verify-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path class="v-check-path" d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+                </span>
+                <span>RUNS ON ATLASSIAN PROGRAM ELIGIBLE</span>
+              </li>
+            </ul>
+            <a class="btn" href="legal/security.html">Read Security Overview <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
           </div>
 
           <div class="trust-stack">
             <div class="trust-mini">
               <span class="trust-num">DOC / LEG-02</span>
               <h3>Bonterms Standard EULA v1.0</h3>
-              <p>Industry-standard Marketplace licensing paired with transparent England &amp; Wales cover terms.</p>
-              <a class="link-more" href="legal/eula.html">Read EULA Terms &rarr;</a>
+              <p>Industry-standard Marketplace licensing paired with transparent England &amp; Wales cover terms, zero hidden fees, and Atlassian/Apify refund policies.</p>
+              <a class="link-more" href="legal/eula.html">Read EULA Terms <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
             </div>
             <div class="trust-mini is-mint">
               <span class="trust-num">DOC / SUP-03</span>
               <h3>Direct Developer Support</h3>
               <p>No outsourced ticket queues. Every message reaches the developer directly within 2 UK business days.</p>
-              <a class="link-more" href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk &rarr;</a>
+              <div class="trust-actions-row">
+                <a class="link-more" href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="copy-chip is-light-surface" data-copy-text="support@kundrikapps.co.uk" aria-label="Copy support email address">
+                  <span class="copy-icon-wrap" aria-hidden="true">
+                    <svg class="icon-copy" viewBox="0 0 16 16" fill="none">
+                      <rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <svg class="icon-check" viewBox="0 0 16 16" fill="none">
+                      <path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                  </span>
+                  <span class="copy-label-slot">
+                    <span class="label-idle">COPY</span>
+                    <span class="label-done" aria-hidden="true">COPIED</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="legal-disclosure" data-reveal>
+          <button type="button" class="legal-disclosure-btn" data-disclosure-toggle aria-expanded="false" aria-controls="site-legal-panel">
+            <span class="legal-disclosure-head">
+              <span class="legal-disclosure-badge">DOC / PRIV-04</span>
+              <span class="legal-disclosure-title">Site Privacy, 0 Tracking Cookies, Refunds &amp; UK Business Details</span>
+            </span>
+            <span class="legal-disclosure-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+              </svg>
+            </span>
+          </button>
+          <div id="site-legal-panel" class="legal-disclosure-panel" aria-hidden="true">
+            <div class="legal-disclosure-inner">
+              <div class="legal-disclosure-grid">
+                <div class="legal-disclosure-col">
+                  <h4>0 Tracking Cookies</h4>
+                  <p><code>kundrikapps.co.uk</code> runs zero analytics or ad scripts and sets zero tracking cookies. Only one strictly necessary <code>localStorage</code> key (<code>kundrik_theme</code>) saves your Dark/Light toggle locally.</p>
+                </div>
+                <div class="legal-disclosure-col">
+                  <h4>Billing &amp; Refunds</h4>
+                  <p>No payments are taken on this site. Forge apps are billed and refunded via Atlassian Marketplace Terms; Apify Actors use transparent Pay-Per-Event billing under Apify Terms. Zero hidden fees.</p>
+                </div>
+                <div class="legal-disclosure-col">
+                  <h4>UK Operator &amp; Data Deletion</h4>
+                  <p>Operated by Simon Kundrik (Sole Trader, England &amp; Wales, UK). Request deletion of any support email correspondence anytime via <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>.</p>
+                </div>
+              </div>
+              <div class="legal-disclosure-foot">
+                <span>Hosted on GitHub Pages + Cloudflare DNS; fonts served via Google Fonts.</span>
+                <a href="legal/site-privacy.html">Read full Site Privacy &amp; Billing Notice <span class="arrow-shift" aria-hidden="true">&rarr;</span></a>
+              </div>
             </div>
           </div>
         </div>
@@ -540,12 +699,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 KUNDRIK APPS / SIMON KUNDRIK (UNITED KINGDOM)</span>
+      <span>&copy; 2026 KUNDRIK APPS / SIMON KUNDRIK (SOLE TRADER, ENGLAND &amp; WALES, UK)</span>
       <div class="footer-links">
         <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
         <a href="https://apify.com/simon_kundrik?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Apify Store &nearr;</a>
         <a href="legal/security.html">Security</a>
         <a href="legal/eula.html">EULA</a>
+        <a href="legal/site-privacy.html">Site Privacy &amp; Zero Cookies</a>
         <a href="cql-search-bulk-tools/privacy.html">Confluence Privacy</a>
         <a href="jira-print-cards/privacy.html">Print Cards Privacy</a>
         <a href="jira-worklog-exporter/privacy.html">Worklog Exporter Privacy</a>
@@ -556,5 +716,6 @@
     </div>
   </footer>
   <script src="theme.js"></script>
+  <script src="enhance.js"></script>
 </body>
 </html>
