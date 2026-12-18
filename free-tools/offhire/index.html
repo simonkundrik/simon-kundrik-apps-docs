@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#C7F58A">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>OffHire | Free equipment hire invoice checker | Kundrik Apps</title>
+  <meta name="description" content="Compare plant and equipment hire invoice lines with your agreed rates and off-hire dates. Check possible extra charges and draft a supplier query in your browser.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/offhire/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=25">
+  <link rel="stylesheet" href="offhire.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>OffHire</h1>
+          <p>Did you pay for extra hire days? Compare an equipment invoice with your agreed rates and stop dates, then draft a query for your supplier.</p>
+        </div>
+        <img src="digger.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap work">
+      <noscript>Enable JavaScript to check an invoice in your browser.</noscript>
+      <form id="checker" autocomplete="off" novalidate>
+        <div class="sheet">
+          <div class="bar">
+            <h2>Hire invoice</h2>
+            <div class="actions">
+              <button type="button" class="link" id="sample">Try sample invoice</button>
+              <button type="button" class="link" id="reset">Reset</button>
+            </div>
+          </div>
+          <p class="hint">Use hire charges only. Leave out VAT, delivery, fuel, damage cover and other extras.</p>
+          <div class="pair">
+            <label>Supplier <small>Optional</small><input id="supplier" maxlength="90" placeholder="Company name"></label>
+            <label>Invoice number <small>Optional</small><input id="invoice" maxlength="60" placeholder="INV-1042"></label>
+          </div>
+          <div id="lines"></div>
+          <button type="button" id="add" class="link">+ Add equipment</button>
+        </div>
+        <aside class="receipt" aria-labelledby="summary-title">
+          <div class="bar">
+            <h2 id="summary-title">Invoice check</h2>
+            <span class="tag" id="badge">GBP</span>
+          </div>
+          <div class="total"><span>Above expected</span><strong id="above">—</strong></div>
+          <dl>
+            <div><dt>Invoiced hire</dt><dd id="actual">—</dd></div>
+            <div><dt>Expected hire</dt><dd id="expected">—</dd></div>
+            <div><dt>Below expected</dt><dd id="below">—</dd></div>
+          </dl>
+          <p id="status" role="status"></p>
+          <button type="submit" class="btn btn-primary">Check invoice →</button>
+          <p class="hint">Your details stay in this tab. Nothing is uploaded or sent to the supplier.</p>
+        </aside>
+      </form>
+      <section id="results" class="sheet" hidden aria-labelledby="report-title">
+        <div class="bar">
+          <h2 id="report-title" tabindex="-1">Invoice breakdown</h2>
+          <div class="actions">
+            <button type="button" class="link" id="own" hidden>Check my own invoice</button>
+            <button type="button" class="btn btn-secondary" id="download">Download report ↓</button>
+          </div>
+        </div>
+        <p id="overview"></p>
+        <div id="breakdown"></div>
+        <p class="hint">These estimates use the rates and dates you entered. Check your agreement, minimum terms and off-hire confirmation before querying a charge.</p>
+        <div id="query">
+          <div class="bar">
+            <h3><label for="draft">Supplier email draft</label></h3>
+            <button type="button" class="link" id="copy">Copy draft</button>
+          </div>
+          <p class="hint">Review the draft and attach any relevant confirmation yourself. It includes only flagged lines.</p>
+          <textarea id="draft" readonly rows="10"></textarea>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+      <details class="help">
+        <summary>Which dates should I use?</summary>
+        <p>Enter the first and last hire days shown on this invoice, inclusive. Use the last day you agreed to pay for, which may differ from the day you called or the day the equipment was collected. The collection date is for your records only.</p>
+        <p>For an ongoing hire, use the billed end date if you agree the whole period was chargeable. Charges stop at the earlier of the agreed end and the billed end. An invoice period entirely after the agreed end has zero expected hire.</p>
+      </details>
+      <details class="help">
+        <summary>How does OffHire calculate the difference?</summary>
+        <p>Enter the agreed rate per unit and the actual hire amount for the whole line. Calendar days include weekends. Weekdays include Monday to Friday, including bank holidays. Pro-rata weeks use the weekly rate divided by seven and round once per line. Started weeks charge for each full or partial seven-day block from the first billed day.</p>
+        <p>OffHire shows amounts above and below expected separately so one cannot hide the other. A date mismatch can still be worth checking when the price matches. The checker supports up to 30 lines on one invoice in pounds. It does not model minimum periods, partial days, holidays, discounts, credits or custom billing cycles.</p>
+      </details>
+    </div>
+  </main>
+  <template id="row">
+    <fieldset>
+      <legend><span class="tag"></span> Equipment</legend>
+      <div class="fields">
+        <label class="wide">Equipment or plant ID<input name="name" maxlength="100" placeholder="e.g. Mini digger" required></label>
+        <label>Quantity<input name="quantity" value="1" inputmode="numeric" required></label>
+        <label class="wide">Rate basis<select name="plan"></select></label>
+        <label>Unit rate (£)<input name="rate" inputmode="decimal" placeholder="85.00" maxlength="18" required></label>
+        <label>Billed from<input name="from" type="date" required></label>
+        <label>Billed through<input name="through" type="date" required></label>
+        <label>Last chargeable day<input name="last" type="date" required></label>
+      </div>
+      <p class="hint">Use the agreed last day of charging, even if collection was later. Both end dates are inclusive.</p>
+      <div class="pair">
+        <label>Invoiced hire (£)<input name="actual" inputmode="decimal" maxlength="18" placeholder="Total for this line" required></label>
+        <details>
+          <summary>Off-hire details <small>Optional</small></summary>
+          <label>Off-hire reference<input name="reference" maxlength="80"></label>
+          <label>Collection date<input name="collected" type="date"></label>
+        </details>
+      </div>
+      <div class="bar row-end">
+        <p class="line-note"></p>
+        <button type="button" class="link remove">Remove</button>
+      </div>
+      <p class="error" role="alert" hidden></p>
+    </fieldset>
+  </template>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
