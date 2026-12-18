@@ -9,7 +9,7 @@ const prices = {
   pitchradar:'£4.99', venuemath:'£9.99', upgradebrief:'£15'
 };
 
-test('each tool keeps a direct free link plus a separate early access link',()=>{
+test('each tool keeps a direct free link plus a separate offer link',()=>{
   const index = read('index.html');
   assert.deepEqual(Object.keys(plans).sort(),Object.keys(prices).sort());
   for (const slug of Object.keys(prices)) {
@@ -18,6 +18,12 @@ test('each tool keeps a direct free link plus a separate early access link',()=>
     const anchor = slug==='venuemath' ? 'decision-pack' : 'early-access';
     assert.ok(index.includes('href="'+base+'#'+anchor+'"'));
     const doc = read(base+'index.html');
+    if (slug==='venuemath') {
+      assert.ok(doc.includes('href="#decision-pack"'));
+      assert.ok(doc.includes('id="pack-buy"'));
+      assert.ok(!doc.includes('data-plan="venuemath"'));
+      continue;
+    }
     assert.equal(doc.split('id="early-access"').length,2);
     assert.ok(doc.includes('data-plan="'+slug+'"'));
     assert.ok(doc.includes('href="#early-access"'));
