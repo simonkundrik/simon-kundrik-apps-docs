@@ -1,4 +1,4 @@
-import {categories, reviewed} from './markets.js';
+import {categories, reviewed} from './markets.js?v=11';
 
 export const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 export const money = p => (p < 0 ? '−' : '') + '£' + (Math.abs(p)/100).toLocaleString('en-GB',{minimumFractionDigits:p % 100 ? 2 : 0, maximumFractionDigits:2});
@@ -9,7 +9,12 @@ export function schedule(rate) {
 }
 
 const plain = text => text.toLowerCase().replace(/[’']/g,'').trim();
+export function validBudget(value) {
+  return value === '' || (/^(?:\d+|\d*\.\d{1,2})$/.test(value) && Number.isFinite(Number(value)));
+}
 export function filterMarkets(markets, {query='',region='',type='',day='',budget='',sort=''} = {}) {
+  if (!validBudget(budget)) return [];
+  const maxPence = budget === '' ? null : Math.round(Number(budget)*100);
   const results = [];
   for (const market of markets) {
     if (region && region !== market.region) continue;
@@ -18,7 +23,7 @@ export function filterMarkets(markets, {query='',region='',type='',day='',budget
     const rates = [];
     for (const rate of market.rates) {
       if (type && !rate.types.includes(type)) continue;
-      if (budget !== '' && (rate.pence == null || rate.pence > Math.round(Number(budget)*100))) continue;
+      if (maxPence !== null && (rate.pence == null || rate.pence > maxPence)) continue;
       const matching = [...rate.days].filter(d => !day || day.includes(d)).join('');
       if (day && !matching) continue;
       rates.push({...rate,days:matching});

@@ -1,5 +1,5 @@
-import {markets, categories, reviewed} from './markets.js';
-import {filterMarkets, schedule, days, money, estimate, csv} from './core.js';
+import {markets, categories, reviewed} from './markets.js?v=11';
+import {filterMarkets, schedule, days, money, estimate, csv, validBudget} from './core.js?v=11';
 
 const get = id => document.getElementById(id);
 function el(tag, text, cls) {
@@ -49,8 +49,8 @@ function card(m) {
   });
   function mark() {
     const active = saved.has(m.url + m.name);
-    save.textContent = active ? '★ Saved' : '☆ Save';
-    save.setAttribute('aria-label',(active ? 'Remove from shortlist, ' : 'Save to shortlist, ') + m.name);
+    save.textContent = active ? '★ All rates saved' : '☆ Save all rates';
+    save.setAttribute('aria-label',(active ? 'All rates saved. Remove from shortlist, ' : 'Save all rates to shortlist, ') + m.name);
     save.setAttribute('aria-pressed',String(active));
   }
   mark();
@@ -74,6 +74,18 @@ function card(m) {
 
 function render() {
   const short = view === 'saved';
+  const budget = get('budget');
+  const invalid = !short && (!budget.validity.valid || !validBudget(budget.value));
+  get('budget-error').hidden = !invalid;
+  budget.setAttribute('aria-invalid',String(invalid));
+  if (invalid) {
+    results = [];
+    get('heading').textContent = 'Check the fee limit';
+    get('export').disabled = true;
+    get('more').hidden = true;
+    get('list').replaceChildren();
+    return;
+  }
   const filters = {sort:get('sort').value};
   if (!short) for (const id of ['query','type','region','budget','day']) filters[id] = get(id).value;
   results = filterMarkets(short ? markets.filter(m=>saved.has(m.url + m.name)) : markets,filters);
