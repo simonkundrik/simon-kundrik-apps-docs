@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>ShiftProof | Free timesheet and invoice checker | Kundrik Apps</title>
+  <meta name="description" content="Compare up to five timesheets with invoice hours. Check missing shifts, duplicate lines and unsigned sheets. Import CSVs, attach photos and print a report in your browser.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/shiftproof/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=27">
+  <link rel="stylesheet" href="shiftproof.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>ShiftProof</h1>
+          <p>Do the hours on your invoice match each timesheet? Check up to five shifts for missing hours, double billing and unsigned sheets.</p>
+        </div>
+        <img src="shifts.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap work">
+      <noscript>Enable JavaScript to check shifts in your browser.</noscript>
+      <div class="layout">
+        <section class="panel" id="editor" aria-labelledby="entry-title">
+          <div class="bar">
+            <h2 id="entry-title">Your shifts</h2>
+            <div class="actions">
+              <button id="sample" class="link">Try sample data</button>
+              <button id="reset" class="link">Reset</button>
+            </div>
+          </div>
+          <p class="hint">Enter decimal hours below or match two spreadsheets. Files stay in this tab. No sign-up or upload.</p>
+          <details id="import">
+            <summary>Import timesheet and invoice CSVs</summary>
+            <p>Use one row per shift in the timesheet file. Both files need <b>ref</b> and <b>hours</b>. Use the same unique reference on both sides. We combine repeated invoice lines and flag them for review.</p>
+            <p>Optional columns include <b>worker</b>, <b>site</b> and <b>date</b> (YYYY-MM-DD). Only the timesheet file supplies <b>signed</b> (Yes, No or Unchecked) and <b>rate</b> (GBP/hour). Other columns are ignored.</p>
+            <div class="actions">
+              <button class="link" id="sheet-template">Timesheet example ↓</button>
+              <button class="link" id="bill-template">Invoice example ↓</button>
+            </div>
+            <div class="pair">
+              <label>Timesheet CSV<input id="sheets" type="file" accept=".csv,.tsv,text/csv"></label>
+              <label>Invoice CSV<input id="bills" type="file" accept=".csv,.tsv,text/csv"></label>
+            </div>
+            <button id="match" class="btn btn-secondary">Match files →</button>
+            <p class="error" id="import-error" role="alert"></p>
+          </details>
+          <div class="pair setup">
+            <label>Client / invoice <small>Optional</small><input id="job" maxlength="80" placeholder="e.g. West Yard · INV-042" autocomplete="off"></label>
+            <label>Hourly rate (£) <small>Optional</small><input id="base" inputmode="decimal" maxlength="10" placeholder="Hours only" autocomplete="off"></label>
+          </div>
+          <div class="bar">
+            <p class="hint">Use 0 for missing hours. Enter 7.5 for 7 h 30 min.</p>
+            <span id="count"></span>
+          </div>
+          <p id="notice" role="status" hidden></p>
+          <div id="rows"></div>
+          <div class="bar bottom">
+            <button class="btn btn-secondary" id="add">+ Add shift</button>
+            <a class="link" href="#review">View summary ↓</a>
+          </div>
+        </section>
+        <section class="panel" id="review" aria-labelledby="review-title">
+          <div class="bar"><h2 id="review-title">Invoice check</h2><span class="stamp">Free</span></div>
+          <p id="status" role="status"></p>
+          <div id="totals"></div>
+          <p id="advice" class="hint"></p>
+          <div class="exports">
+            <button class="btn btn-primary" id="download" disabled>Download CSV ↓</button>
+            <button class="btn btn-secondary" id="print" disabled>Print / Save PDF</button>
+          </div>
+          <p class="hint">Print includes attached photos. The CSV contains the review data only.</p>
+        </section>
+      </div>
+      <section class="help">
+        <h2>How ShiftProof checks a shift</h2>
+        <details><summary>What counts as a discrepancy?</summary>
+          <p>Each reference should identify one shift. Use separate references for split shifts. If a sheet has no invoice line, enter 0 invoice hours. For an invoice without paperwork, select “Missing sheet” and enter 0 sheet hours. A doubled quantity or repeated invoice reference needs review, even if it was intentional.</p>
+        </details>
+        <details><summary>How do I use a timesheet photo?</summary>
+          <p>Open a shift’s details to attach a photo, then read the hours and confirm the signature yourself. The free checker does no handwriting recognition or signature verification. Review the image before printing. A photo may contain sensitive information. Only share it with authorised recipients.</p>
+        </details>
+        <details><summary>What do the pound amounts mean?</summary>
+          <p>ShiftProof multiplies each side by the same hourly rate and rounds each line to the nearest penny. A shift rate overrides the default. We show hours alone if any shift lacks a rate. Estimates exclude VAT, expenses and premiums. Use a separate shift for each rate. Confirm missing paperwork before changing an invoice.</p>
+        </details>
+        <details><summary>Where are my files saved?</summary>
+          <p>ShiftProof works locally in this tab. Download or print a report before resetting or leaving. Keep your original documents separately. Import UTF-8 CSV or tab-separated files up to 1 MB each.</p>
+        </details>
+      </section>
+    </div>
+    <div id="paper"></div>
+  </main>
+  <template id="shift">
+    <fieldset>
+      <legend></legend>
+      <div class="core">
+        <label>Shift ref<input name="ref" maxlength="60" autocomplete="off"></label>
+        <label>Sheet hours<input name="sheet" inputmode="decimal" placeholder="8" maxlength="8" autocomplete="off"></label>
+        <label>Invoice hours<input name="billed" inputmode="decimal" placeholder="8" maxlength="8" autocomplete="off"></label>
+        <label>Signed?<select name="signed"><option>Unchecked</option><option>Yes</option><option>No</option><option value="Missing">Missing sheet</option></select></label>
+      </div>
+      <p class="parts"></p>
+      <label class="ack" hidden><input type="checkbox" class="reviewed"> I checked the original invoice lines for duplicates</label>
+      <div class="bar"><p class="finding"></p><button class="link remove">Remove</button></div>
+      <details>
+        <summary>Worker, date, rate &amp; photo</summary>
+        <div class="pair">
+          <label>Worker<input name="worker" maxlength="60" autocomplete="off"></label>
+          <label>Shift date<input type="date" name="date"></label>
+          <label>Site<input name="site" maxlength="60" autocomplete="off"></label>
+          <label>Shift rate (£/h)<input name="rate" placeholder="Use default rate" inputmode="decimal" maxlength="10" autocomplete="off"></label>
+        </div>
+        <label>Review note<input name="note" maxlength="240" autocomplete="off"></label>
+        <label>Timesheet photo <small>JPG, PNG or WebP · up to 10 MB</small><input type="file" class="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <p class="hint">Read the photo and fill in the hours and signature status above.</p>
+        <p class="error" role="alert"></p>
+        <div class="preview" hidden>
+          <img alt="Attached timesheet">
+          <div class="actions"><button class="link enlarge">Enlarge photo</button><button class="link rotate">Rotate 90°</button><button class="link detach">Remove photo</button></div>
+        </div>
+      </details>
+    </fieldset>
+  </template>
+  <dialog id="viewer"><button class="btn btn-secondary" id="close">Close ×</button><img alt="Full timesheet preview"></dialog>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
