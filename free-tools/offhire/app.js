@@ -82,7 +82,7 @@ function update(showErrors=false) {
   get('add').hidden = all.length>=maxLines;
   get('badge').textContent = sample ? 'Sample' : 'GBP';
   const report = !tooLong && valid.length===all.length ? summarise(valid) : null;
-  for (const key of ['above','actual','expected','below']) get(key).textContent = report ? money(report[key]) : '—';
+  for (const key of ['above','actual','expected','below']) get(key).textContent = report ? money(report[key]) : '-';
   let status = showErrors ? 'Check the highlighted fields.' : 'Complete each line to see your totals. All amounts exclude VAT.';
   if (report) {
     status = report.flagged ? report.flagged+' of '+all.length+' lines to review.' : 'All lines match the terms entered.';

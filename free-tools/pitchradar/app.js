@@ -134,7 +134,7 @@ get('export').onclick = ()=>{
 
 function setPitch(m) {
   current = m;
-  get('pitch').textContent = m ? m.name + ' · ' + m.town + ' — ' + m.note : 'Enter your figures for one day, or choose Calculate profit on a market listing.';
+  get('pitch').textContent = m ? m.name + ' · ' + m.town + ': ' + m.note : 'Enter your figures for one day, or choose Calculate profit on a market listing.';
   get('rate').replaceChildren();
   get('rate-label').hidden = !m;
   if (m) m.rates.forEach((r,i)=>get('rate').add(new Option(rateText(m,r),i)));

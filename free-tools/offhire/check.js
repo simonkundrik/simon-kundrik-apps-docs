@@ -1,7 +1,7 @@
 // Use whole UTC days and integer pence. Round pro-rata rates once per line.
 export const plans = {
   daily: 'Per calendar day',
-  weekday: 'Per weekday (Mon–Fri)',
+  weekday: 'Per weekday (Mon to Fri)',
   weekly: 'Per week, pro rata over 7 days',
   started: 'Per started week (7 days)'
 };

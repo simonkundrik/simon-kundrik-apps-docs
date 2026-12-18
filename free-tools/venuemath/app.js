@@ -34,7 +34,7 @@ function rebuildBands() {
     const segment = make('span','',key);
     segment.style.flex = String(end - start + 1);
     scale.append(segment);
-    const count = start === end ? start : start + '–' + end;
+    const count = start === end ? start : start + ' to ' + end;
     const choice = button('',key,()=>{
       input.value = start;
       updateGuests();
@@ -154,7 +154,7 @@ function breakdown(results) {
   body.replaceChildren();
   for (const key of Object.keys(results[0].breakdown)) {
     if (results.some(r=>r.available && r.breakdown[key])) {
-      body.append(row(key,results.map(r=>r.available ? money(r.breakdown[key]) : '—')));
+      body.append(row(key,results.map(r=>r.available ? money(r.breakdown[key]) : '-')));
     }
   }
   table.tFoot.replaceChildren(row('Total',results.map(r=>r.available ? money(r.total) : r.missingRate ? 'Rate needed' : 'Over capacity')));

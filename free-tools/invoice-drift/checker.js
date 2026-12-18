@@ -82,7 +82,7 @@ for (const id of slots) {
       ledgers[id] = parseLedger(source);
       showFile(id, file.name);
     } catch (e) {
-      if (versions[id] === version) error((id === 'billed' ? 'Billed' : 'Current') + ' CSV — ' + e.message);
+      if (versions[id] === version) error((id === 'billed' ? 'Billed' : 'Current') + ' CSV: ' + e.message);
     }
   }
   input.onchange = () => load(input.files);
@@ -99,7 +99,7 @@ function showRows() {
   const body = document.querySelector('tbody');
   for (const row of report.changes.slice(shown, shown + 100)) {
     const tr = document.createElement('tr');
-    const cells = [row.labels.map(x => x || '—').join(' / '), duration(row.before), duration(row.after), duration(row.delta, true)];
+    const cells = [row.labels.map(x => x || '-').join(' / '), duration(row.before), duration(row.after), duration(row.delta, true)];
     if (rate) cells.push(money.format(estimate(row.delta, rate)));
     tr.append(...cells.map(value => element('td', value)));
     body.append(tr);

@@ -182,6 +182,9 @@
     '            <div class="nav-menu-label">App Docs</div>' +
                  supportLinks +
     '            <div class="nav-menu-sep"></div>' +
+    '            <div class="nav-menu-label">Guides</div>' +
+    '            <a href="' + href("guides/confluence-cql-cheat-sheet.html") + '"' + (isCurrent("guides/confluence-cql-cheat-sheet.html") ? ' aria-current="page"' : "") + ">Confluence CQL Cheat Sheet</a>" +
+    '            <div class="nav-menu-sep"></div>' +
     '            <a href="mailto:support@kundrikapps.co.uk">Email Support <span class="arrow-shift">&rarr;</span></a>' +
     "          </div>" +
     "        </div>" +

@@ -141,7 +141,7 @@ export function analyse(link, product, {country, currency, price, discount, size
   const prices = offers.map(v => Number(v.price.amount));
   const min = Math.min(...prices), max = Math.max(...prices);
   const amounts = new Intl.NumberFormat('en-GB',{style:'currency',currency:code,currencyDisplay:'code'});
-  const actual = amounts.format(min) + (min === max ? '' : ' – ' + amounts.format(max));
+  const actual = amounts.format(min) + (min === max ? '' : ' to ' + amounts.format(max));
   if (price !== '') {
     if (currency !== code) issues.push('Advertised in ' + currency + ', shop returned ' + code + '. No conversion applied.');
     else if (prices.some(p => p !== Number(price))) issues.push('Advertised ' + amounts.format(Number(price)) + ' differs from ' + (min === max ? 'the listed price.' : 'one or more prices.'));

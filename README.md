@@ -1,4 +1,4 @@
-# Simon Kundrik Apps — Static Legal & Docs Site (GitHub Pages)
+# Simon Kundrik Apps: Static Legal & Docs Site (GitHub Pages)
 
 Zero-dependency, zero-tracker static HTML/CSS site hosting the Privacy Policies, Support pages, Bonterms EULA cover page, and Security & Trust overview required by Atlassian Marketplace for:
 - **CQL Search & Bulk Tools for Confluence**
