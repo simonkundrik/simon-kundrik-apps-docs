@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=21">
   <link rel="stylesheet" href="sendsafe.css">
+  <link rel="stylesheet" href="pack.css">
   <link rel="stylesheet" href="../early-access.css">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
@@ -30,7 +31,10 @@
           <a href="../../index.html#free-tools">← Free Tools</a>
           <h1>SendSafe</h1>
           <p>Check up to five Shopify products before you send a campaign. Catch sold-out variants, missing sizes and offers that don’t match the store.</p>
-          <a class="ea-jump" href="#early-access">Pricing &amp; early access ↓</a>
+          <div class="sendsafe-links">
+            <a class="ea-jump" href="#campaign-check-pack">Campaign Check Pack · £19 ↓</a>
+            <a class="ea-jump" href="#early-access">SendSafe Pro early access ↓</a>
+          </div>
         </div>
         <img src="campaign.svg" alt="" width="320" height="200">
       </div>
@@ -90,6 +94,25 @@
         <p id="together" hidden></p>
         <div id="rows"></div>
         <p class="hint">These results reflect the Shopify catalogue at the time shown. Open each link to verify the landing page, redirects and checkout offers before sending.</p>
+      </section>
+      <section id="campaign-check-pack" aria-labelledby="pack-title">
+        <img src="cover.png" alt="" width="1400" height="1400" loading="lazy">
+        <div>
+          <p class="pack-label">Desktop download · £19 one-off</p>
+          <h2 id="pack-title">Campaign Check Pack</h2>
+          <p>Has the price changed since you built your email? Is a featured size still available? Run a final comparison before you send.</p>
+          <ul>
+            <li><strong>Check up to 100 Shopify product links.</strong> Paste direct public links or email HTML before tracking redirects are added. Set advertised prices, minimum discounts and key sizes.</li>
+            <li><strong>See what changed.</strong> Save a campaign locally as JSON. Reopen it and run a manual recheck against the saved baseline.</li>
+            <li><strong>Complete the review.</strong> Assign owners, record decisions and notes, export CSV or print the review. A separate printable send-day checklist is included.</li>
+          </ul>
+          <div class="actions">
+            <a id="pack-buy" class="btn btn-primary" href="https://payhip.com/buy?link=PFtYe" target="_blank" rel="noopener noreferrer">Buy for £19 ↗</a>
+            <a href="sample.html" target="_blank" rel="noopener noreferrer">Preview a send-day review ↗</a>
+          </div>
+          <p class="hint">Payhip opens in a new tab. Check the total before paying. Download and extract the ZIP, then open the HTML app in a desktop browser. Live checks require internet access and contact each listed shop. Stores can block checks. Verify unresolved links and checkout yourself.</p>
+          <p class="hint">The five-product checker stays free. No subscription, scheduling, automatic alerts or email sending. <a href="../../legal/site-privacy.html#billing-refunds">Payment and download help</a></p>
+        </div>
       </section>
       <section id="early-access" data-plan="sendsafe">
         <p>Interested in SendSafe Pro? <a href="mailto:support@kundrikapps.co.uk?subject=%5BEarly%20access%5D%20SendSafe%20Pro">Request early access by email</a>. Joining is free.</p>
