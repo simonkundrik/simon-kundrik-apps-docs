@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>PitchRadar | UK market stall finder &amp; profit calculator | Kundrik Apps</title>
+  <meta name="description" content="Find UK markets by trading day, product and stall fee. Compare pitches, download a shortlist and calculate how many sales you need to break even.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/pitchradar/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=22">
+  <link rel="stylesheet" href="pitch.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>PitchRadar</h1>
+          <p>Find a UK market for your stall. Compare trading days and pitch fees, then see how many sales you need to break even.</p>
+        </div>
+        <img src="market.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap bench">
+      <noscript>Enable JavaScript to use the market directory and calculator.</noscript>
+      <div id="switcher" role="group" aria-label="PitchRadar views">
+        <button aria-pressed="true" id="browse">Find markets</button>
+        <button aria-pressed="false" id="saved">Shortlist (0)</button>
+        <button aria-pressed="false" id="calc">Profit calculator</button>
+      </div>
+      <section id="directory" aria-label="Market directory">
+        <form id="filters" autocomplete="off">
+          <div class="filter-grid">
+            <label>Search
+              <input type="search" id="query" placeholder="Town or market name" maxlength="100">
+            </label>
+            <label>Region<select id="region"><option value="">All regions</option></select></label>
+            <label>What you sell<select id="type"><option value="">All products</option></select></label>
+            <label>Trading day<select id="day"><option value="">Any day</option><option value="67">Weekend</option><option value="12345">Weekday</option></select></label>
+            <label>Max fee (£)<input type="number" id="budget" min="0" step="0.01" inputmode="decimal" placeholder="Any fee"></label>
+          </div>
+          <div class="bar">
+            <span class="hint">A fee limit excludes unpriced markets. Day filters exclude unconfirmed dates.</span>
+            <button class="link" type="reset">Clear filters</button>
+          </div>
+        </form>
+        <div class="bar" id="results-bar">
+          <h2 id="heading" aria-live="polite" tabindex="-1">Markets</h2>
+          <div class="actions">
+            <select id="sort" aria-label="Sort markets">
+              <option value="">Featured first</option>
+              <option value="price">Lowest fee first</option>
+              <option value="town">Town A–Z</option>
+            </select>
+            <button id="export" class="btn btn-secondary">Download CSV ↓</button>
+          </div>
+        </div>
+        <p class="hint" id="scope"></p>
+        <p class="hint" id="short-note" hidden>Saved for this page only. Download your shortlist before leaving. All trading days are shown here.</p>
+        <div id="list"></div>
+        <button class="btn btn-primary" id="more" hidden>Show more</button>
+      </section>
+      <section id="calculator" hidden>
+        <div class="bar"><h2 tabindex="-1" id="calc-title">Stall profit calculator</h2><button class="link" id="back">← Back to markets</button></div>
+        <p id="pitch"></p>
+        <div class="calc-grid">
+          <form id="costs" autocomplete="off">
+            <label id="rate-label" hidden>Trading day and fee<select id="rate"></select></label>
+            <label>Pitch fee (£)<input id="fee" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required placeholder="Enter fee"></label>
+            <label>Travel and parking (£)<input id="travel" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="0" required></label>
+            <label>Other fixed costs (£)<input id="other" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="0" required></label>
+            <label>Average sale (£)<input id="price" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required placeholder="e.g. 15"></label>
+            <label>Cost per sale (£)<input id="cost" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required placeholder="Stock, packaging"></label>
+            <label>Expected sales<input id="units" type="number" min="0" max="100000" step="1" inputmode="numeric" required placeholder="e.g. 20"></label>
+            <div class="actions"><button type="button" class="link" id="example">Try example</button><button type="reset" class="link">Clear figures</button></div>
+          </form>
+          <div id="summary" aria-live="polite"></div>
+        </div>
+        <p class="hint">Estimates cover one trading day before tax. Include packaging and payment fees in the cost per sale, and any staffing, equipment or power charges in fixed costs. Check the pitch quote with the organiser.</p>
+      </section>
+      <details>
+        <summary>How current are the listings?</summary>
+        <p>This is a curated directory of selected UK markets. Each listing links to a council or organiser. Market days reflect regular patterns. Events can skip dates, and a listing does not guarantee a vacant pitch or acceptance of your product. Confirm eligibility and fees with the organiser before travelling.</p>
+        <p>Prices describe one trading day or event, using the stated stall type. A “from” price is a starting point. Where fees depend on the day, the filter matches only the days within budget. A date or budget filter hides entries without that information.</p>
+        <p><a href="mailto:support@kundrikapps.co.uk?subject=PitchRadar%20listing">Suggest a market or report a change</a> with a link to the organiser’s trader page.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
