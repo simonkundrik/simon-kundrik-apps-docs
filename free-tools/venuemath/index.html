@@ -13,12 +13,12 @@
   <link rel="icon" href="../../assets/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=23">
-  <link rel="stylesheet" href="venue.css?v=2">
+  <link rel="stylesheet" href="venue.css?v=3">
   <link rel="stylesheet" href="../early-access.css">
   <script type="module" src="pack.js?v=2"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -57,7 +57,7 @@
       <div id="venues"></div>
       <section class="panel" id="crossings" hidden>
         <h2>Which venue costs least?</h2>
-        <p class="hint">Select a guest range to try it. Venues over capacity drop out of the comparison.</p>
+        <p class="hint">Select a guest range to try it. Only venues with capacity and complete prices are compared.</p>
         <div id="scale" aria-hidden="true"></div>
         <div id="bands"></div>
       </section>
@@ -110,7 +110,8 @@
           <label>Food per guest (£)<input name="food" type="number"></label>
           <label>Drinks per guest (£)<input name="drinks" type="number"></label>
         </div>
-        <p class="hint">Per-guest charges apply only beyond the included count. For an all-inclusive package, enter the cost of each extra guest under food and leave drinks blank.</p>
+        <p class="hint">For a package, enter the extra guest rate under food and leave drinks blank if included. Until you confirm a rate, the package drops out above its included count.</p>
+        <label id="free-extra-label" hidden><input type="checkbox" name="freeExtras"> The venue confirmed extra guests cost £0.</label>
         <div class="fields">
           <label>Minimum billed guests<input name="minGuests" type="number"></label>
           <label>Max capacity<input name="capacity" type="number" placeholder="No limit"></label>

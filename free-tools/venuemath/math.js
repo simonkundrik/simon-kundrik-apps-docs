@@ -24,7 +24,10 @@ export function quoteAt(quote, guests) {
   const subtotal = base + catering + beverages + topUp + accommodation + extras + roomFee + serviceFee;
   const tax = charge(subtotal, vat);
   const total = subtotal + tax;
-  return {available:!capacity || guests <= capacity, total, perHead:Math.round(total/guests), paidGuests,
+  const withinCapacity = !capacity || guests <= capacity;
+  // A blank extra rate is unknown until the venue confirms a zero charge.
+  const missingRate = withinCapacity && included > 0 && paidGuests > 0 && !food && !drinks && quote.freeExtras !== true;
+  return {available:withinCapacity && !missingRate, missingRate, total, perHead:Math.round(total/guests), paidGuests,
     breakdown:{'Hire or package':base,'Food':catering,'Drinks':beverages,'Minimum spend top-up':topUp,
       'Accommodation':accommodation,'Other costs':extras,'Guest threshold fee':roomFee,'Service charge':serviceFee,'VAT added':tax}};
 }
@@ -33,17 +36,17 @@ export function compare(quotes, guests) {
   const results = quotes.map(q=>quoteAt(q,guests));
   const order = results.map((r,index)=>({...r,index})).filter(r=>r.available).sort((a,b)=>a.total-b.total);
   const winners = order.filter(r=>r.total === order[0].total).map(r=>r.index);
-  return {results, winners, eligible:order.length, saving:order.length > 1 ? order[1].total-order[0].total : 0};
+  return {results, winners, incomplete:results.some(r=>r.missingRate), eligible:order.length, saving:order.length > 1 ? order[1].total-order[0].total : 0};
 }
 
 // Enumerating whole guest counts preserves isolated ties and capacity cut-offs.
 export function ranges(quotes, limit) {
   const bands = [];
   for (let n=1; n<=limit; n++) {
-    const {winners} = compare(quotes,n);
+    const {winners,incomplete} = compare(quotes,n);
     const last = bands.at(-1);
-    if (last && last.winners.join() === winners.join()) last.end=n;
-    else bands.push({start:n,end:n,winners});
+    if (last && !!last.incomplete === incomplete && last.winners.join() === winners.join()) last.end=n;
+    else bands.push(incomplete ? {start:n,end:n,winners,incomplete} : {start:n,end:n,winners});
   }
   return bands;
 }
