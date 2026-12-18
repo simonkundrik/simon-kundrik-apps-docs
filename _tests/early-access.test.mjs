@@ -15,7 +15,8 @@ test('each tool keeps a direct free link plus a separate early access link',()=>
   for (const slug of Object.keys(prices)) {
     const base = 'free-tools/'+slug+'/';
     assert.ok(index.includes('href="'+base+'"'));
-    assert.ok(index.includes('href="'+base+'#early-access"'));
+    const anchor = slug==='venuemath' ? 'decision-pack' : 'early-access';
+    assert.ok(index.includes('href="'+base+'#'+anchor+'"'));
     const doc = read(base+'index.html');
     assert.equal(doc.split('id="early-access"').length,2);
     assert.ok(doc.includes('data-plan="'+slug+'"'));
