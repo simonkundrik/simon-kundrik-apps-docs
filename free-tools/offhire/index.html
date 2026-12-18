@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=25">
   <link rel="stylesheet" href="offhire.css">
+  <link rel="stylesheet" href="pack.css">
   <link rel="stylesheet" href="../early-access.css">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
@@ -30,7 +31,10 @@
           <a href="../../index.html#free-tools">← Free Tools</a>
           <h1>OffHire</h1>
           <p>Did you pay for extra hire days? Compare an equipment invoice with your agreed rates and stop dates, then draft a query for your supplier.</p>
-          <a class="ea-jump" href="#early-access">Pricing &amp; early access ↓</a>
+          <div class="offhire-links">
+            <a class="ea-jump" href="#credit-tracker-pack">Credit Tracker Pack · £29 ↓</a>
+            <a class="ea-jump" href="#early-access">OffHire Pro early access ↓</a>
+          </div>
         </div>
         <img src="digger.svg" alt="" width="320" height="200">
       </div>
@@ -89,6 +93,25 @@
           <p class="hint">Review the draft and attach any relevant confirmation yourself. It includes only flagged lines.</p>
           <textarea id="draft" readonly rows="10"></textarea>
           <p id="feedback" role="status"></p>
+        </div>
+      </section>
+      <section id="credit-tracker-pack" aria-labelledby="pack-title">
+        <img src="cover.png" alt="" width="1400" height="1400" loading="lazy">
+        <div>
+          <p class="pack-label">Offline download · £29 one-off</p>
+          <h2 id="pack-title">Credit Tracker Pack</h2>
+          <p>A supplier agrees a £255 credit but only £170 appears on the statement. Keep the remaining £85 in view until the next credit arrives.</p>
+          <ul>
+            <li><strong>Track multiple invoices.</strong> Import the free checker’s TXT reports or enter your own hire lines. Keep up to 500 cases per ledger with off-hire references, dates and notes.</li>
+            <li><strong>Match partial credits.</strong> Allocate credit notes against agreed amounts. See outstanding balances, surplus credits and overdue follow-ups.</li>
+            <li><strong>Follow up with suppliers.</strong> Review a draft email for each case, print a filtered report or export cases and credit history to CSV.</li>
+          </ul>
+          <div class="actions">
+            <a id="pack-buy" class="btn btn-primary" href="https://payhip.com/buy?link=UgT2R" target="_blank" rel="noopener noreferrer">Buy for £29 ↗</a>
+            <a href="sample.html" target="_blank" rel="noopener noreferrer">View a sample case and draft ↗</a>
+          </div>
+          <p class="hint">Payhip opens in a new tab. Check the total before paying. Download and extract the ZIP, then open the HTML tracker in a desktop browser. Save and reopen your ledger as a local JSON file. Your invoices stay on your computer.</p>
+          <p class="hint">GBP excluding VAT and extras. The invoice checker stays free. No subscription, PDF extraction, background reminders or automatic emails. <a href="../../legal/site-privacy.html#billing-refunds">Payment and download help</a></p>
         </div>
       </section>
       <section id="early-access" data-plan="offhire">
