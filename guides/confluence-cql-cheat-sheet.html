@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
+  <title>Confluence CQL Cheat Sheet: 30 Copy-Paste Queries | Kundrik Apps</title>
+  <meta name="description" content="A Confluence CQL cheat sheet for Cloud admins: every documented field and operator, date functions, text search tips and 30 copy-paste queries." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=27" />
+  <script>(function(){try{var t=localStorage.getItem("kundrik_theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){t="dark";}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+  <style>
+    .doc-article .cql-example { margin: 0 0 16px; max-width: 780px; }
+    .doc-article .cql-example__what { margin: 0 0 6px; max-width: none; font-weight: 600; color: var(--ink); }
+    .cql-example__row { display: flex; align-items: center; gap: 8px; border: var(--border); background: var(--canvas); box-shadow: var(--shadow-sm); }
+    .doc-article .cql-example__code { flex: 1 1 auto; margin: 0; padding: 11px 12px; border: 0; background: transparent; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .cql-example__row .copy-chip { flex: 0 0 auto; margin: 0 10px 0 0; }
+    .cql-table-wrap { overflow-x: auto; margin: 18px 0 24px; }
+    .cql-table-wrap .spec-table { margin: 0; min-width: 640px; }
+    .cql-table-wrap .spec-table tbody th { width: auto; white-space: nowrap; }
+    .cql-table-wrap .spec-table td code { white-space: nowrap; }
+    .cql-ops { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); }
+    [data-theme="dark"] .cql-ops { color: var(--dm-muted); }
+    .k-toast { max-width: min(560px, calc(100vw - 40px)); overflow-wrap: anywhere; }
+    .doc-article h3[id^="examples-"] { margin: 34px 0 14px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); }
+    [data-theme="dark"] .doc-article h3[id^="examples-"] { color: var(--purple-bright); }
+    [data-theme="dark"] .doc-article .cql-example__what { color: var(--dm-ink); }
+    [data-theme="dark"] .cql-example__row { background: var(--dm-elevated); border-color: var(--dm-subtle); }
+    @media (max-width: 640px) {
+      .cql-example__row { flex-direction: column; align-items: stretch; }
+      .cql-example__row .copy-chip { align-self: flex-start; margin: 0 10px 10px; }
+    }
+  </style>
+
+  <!-- KUNDRIK_SEO_META_START -->
+  <link rel="canonical" href="https://kundrikapps.co.uk/guides/confluence-cql-cheat-sheet.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kundrik Apps" />
+  <meta property="og:title" content="Confluence CQL Cheat Sheet: 30 Copy-Paste Queries | Kundrik Apps" />
+  <meta property="og:description" content="A Confluence CQL cheat sheet for Cloud admins: every documented field and operator, date functions, text search tips and 30 copy-paste queries." />
+  <meta property="og:url" content="https://kundrikapps.co.uk/guides/confluence-cql-cheat-sheet.html" />
+  <meta property="og:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kundrik Apps zero-egress Atlassian Forge apps and Apify web monitors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Confluence CQL Cheat Sheet: 30 Copy-Paste Queries | Kundrik Apps" />
+  <meta name="twitter:description" content="A Confluence CQL cheat sheet for Cloud admins: every documented field and operator, date functions, text search tips and 30 copy-paste queries." />
+  <meta name="twitter:image" content="https://kundrikapps.co.uk/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Confluence CQL Cheat Sheet: Fields, Operators and 30 Copy-Paste Queries",
+        "description": "A Confluence CQL cheat sheet for Cloud admins: every documented field and operator, date functions, text search tips and 30 copy-paste queries.",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18",
+        "author": {
+          "@type": "Organization",
+          "name": "Kundrik Apps",
+          "url": "https://kundrikapps.co.uk/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Kundrik Apps",
+          "url": "https://kundrikapps.co.uk/"
+        },
+        "mainEntityOfPage": "https://kundrikapps.co.uk/guides/confluence-cql-cheat-sheet.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is CQL in Confluence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CQL stands for Confluence Query Language. It is a structured query syntax, a field followed by an operator and a value, used by the Confluence REST API and by apps to search pages, blog posts, comments and attachments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I run a CQL query?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Through the Confluence Cloud REST API at /wiki/rest/api/content/search with a cql parameter, or in an app that provides a CQL box, such as CQL Search & Bulk Tools for Confluence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find pages that have not been updated for a year?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use type = page AND lastModified < now(\"-52w\") ORDER BY lastModified ASC. To find pages untouched since the start of this year, use lastModified < startOfYear()."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my query fail when it starts with NOT or !=?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Atlassian documents that a negative expression cannot be the first clause. Put a positive clause first, for example type = page AND label != draft."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I search by a person's name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly. In Confluence Cloud the user fields (creator, contributor, mention and watcher) take an Atlassian accountId, not a name or an email address. Use currentUser() for yourself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- KUNDRIK_SEO_META_END -->
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../"></header>
+  <script src="../nav.js?v=15"></script>
+
+  <main id="main-content" class="wrap doc-shell">
+    <p class="breadcrumb">
+      <a href="../index.html">Kundrik Apps</a>
+      <span>/</span>
+      <span>Guides</span>
+      <span>/</span>
+      <span>Confluence CQL Cheat Sheet</span>
+    </p>
+
+    <div class="doc-layout">
+      <aside class="doc-rail">
+        <p class="rail-label">Cheat Sheet Snapshot</p>
+        <ul class="rail-meta">
+          <li><span>Language</span><strong>Confluence Query Language</strong></li>
+          <li><span>Runs in</span><strong>Confluence Cloud REST API</strong></li>
+          <li><span>Fields covered</span><strong>18 content fields</strong></li>
+          <li><span>Copy-paste queries</span><strong>30</strong></li>
+          <li><span>Source</span><strong><a href="https://developer.atlassian.com/cloud/confluence/advanced-searching-using-cql/" target="_blank" rel="noopener">Atlassian CQL reference &nearr;</a></strong></li>
+          <li><span>Checked</span><strong>December 18, 2026</strong></li>
+        </ul>
+        <p class="rail-label">On This Page</p>
+        <ul class="rail-toc">
+          <li><a href="#how-cql-works">1. How a Query Works</a></li>
+          <li><a href="#fields">2. Field Reference</a></li>
+          <li><a href="#operators">3. Operators and Keywords</a></li>
+          <li><a href="#dates">4. Dates and Functions</a></li>
+          <li><a href="#text-search">5. Text Search</a></li>
+          <li><a href="#examples">6. 30 Copy-Paste Queries</a></li>
+          <li><a href="#mistakes">7. Common Mistakes</a></li>
+          <li><a href="#clean-up">8. From Query to Clean-Up</a></li>
+          <li><a href="#faq">9. FAQ</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-article">
+        <h1>Confluence CQL Cheat Sheet: Fields, Operators and 30 Copy-Paste Queries</h1>
+        <p class="doc-subtitle">A practical reference for Confluence Cloud admins who need to find, audit and clean up content with the Confluence Query Language.</p>
+
+        <div class="summary-box">
+          <strong>The short version:</strong> a CQL query is a field, an operator and a value, joined with AND, OR and NOT. This page lists every content field Atlassian documents, the operators and date functions that work with them, and 30 queries you can copy into the REST API or into an app that offers a CQL box.
+        </div>
+
+        <h2 id="how-cql-works">1. How a CQL Query Works</h2>
+        <p>CQL is the Confluence Query Language, the structured search behind Confluence's search API. A query is made of clauses, and a clause is a field, an operator and a value, for example <code>space = DEV</code>. Join clauses with <code>AND</code>, <code>OR</code> and <code>NOT</code>, group them with parentheses, and sort the results with <code>ORDER BY</code>.</p>
+        <ul>
+          <li><strong>Fields are not comparable.</strong> CQL cannot compare one field with another. Compare each field with a value or a date function.</li>
+          <li><strong>Left to right.</strong> Without parentheses a statement is evaluated left to right, so add parentheses whenever you mix AND with OR.</li>
+          <li><strong>No negative first clause.</strong> Atlassian notes that a negative expression cannot be the first clause. Write <code>type = page AND label != draft</code>, not <code>label != draft</code>.</li>
+          <li><strong>Not a database language.</strong> CQL borrows ORDER BY from SQL, but it has no SELECT. Results come back as Confluence content.</li>
+        </ul>
+        <p>To run a query yourself, call the Confluence Cloud REST API, for example <code>GET /wiki/rest/api/content/search?cql=space=TEST</code> on your own site, or use an app that provides a CQL box. Everything on this page follows <a href="https://developer.atlassian.com/cloud/confluence/advanced-searching-using-cql/" target="_blank" rel="noopener">Atlassian's CQL reference</a>, checked on December 18, 2026. Field availability can differ between sites, so run a query once before you rely on it.</p>
+
+        <h2 id="fields">2. Field Reference</h2>
+        <p>These are the content fields in Atlassian's reference. The user fields take an Atlassian accountId, or <code>currentUser()</code> for yourself, not a name or an email address.</p>
+        <div class="cql-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>What it matches</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>ancestor</code></th>
+              <td>All descendants of a page: children, grandchildren and so on (content ID)<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>ancestor = 123456</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>content</code></th>
+              <td>A content ID (an alias of id)<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>content = 123456</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>contributor</code></th>
+              <td>Content a user created or edited<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>contributor = currentUser()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>created</code></th>
+              <td>The creation date<span class="cql-ops">Operators: =, !=, &gt;, &gt;=, &lt;, &lt;=</span></td>
+              <td><code>created &gt;= now("-4w")</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>creator</code></th>
+              <td>Who created the content<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>creator = currentUser()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>favourite</code></th>
+              <td>Content you have favourited (only your own favourites; favorite also works)<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>favourite = currentUser()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>id</code></th>
+              <td>A content ID<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>id IN (123, 223, 323)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>label</code></th>
+              <td>A label on the content<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>label NOT IN (draft, review)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>lastModified</code></th>
+              <td>The date of the last edit<span class="cql-ops">Operators: =, !=, &gt;, &gt;=, &lt;, &lt;=</span></td>
+              <td><code>lastModified &lt; startOfYear()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>macro</code></th>
+              <td>Content whose body uses a macro, by macro name<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>macro IN (toc, widget)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>mention</code></th>
+              <td>Content that mentions a user<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>mention = currentUser()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>pageStatus</code></th>
+              <td>The page status, such as Rough draft<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>pageStatus = "Rough draft"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>parent</code></th>
+              <td>Direct children of a page (content ID)<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>parent = 123456</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>space</code></th>
+              <td>The space key<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>space IN (DEV, QA)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>text</code></th>
+              <td>The master text field: title, body and labels<span class="cql-ops">Operators: ~, !~</span></td>
+              <td><code>text ~ "runbook"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>title</code></th>
+              <td>The page title<span class="cql-ops">Operators: =, !=, ~, !~, IN, NOT IN</span></td>
+              <td><code>title ~ "onboard*"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>type</code></th>
+              <td>The content type: page, blogpost, comment, attachment, whiteboard, database, embed or folder<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>type IN (page, blogpost)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>watcher</code></th>
+              <td>Content a user is watching<span class="cql-ops">Operators: =, !=, IN, NOT IN</span></td>
+              <td><code>watcher = currentUser()</code></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="operators">3. Operators and Keywords</h2>
+        <div class="cql-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>What it does</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>=</code></th>
+              <td>Exact match. For free text use ~ instead.</td>
+              <td><code>space = DEV</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>!=</code></th>
+              <td>Not equal. The same as NOT field = value.</td>
+              <td><code>type = page AND creator != currentUser()</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&gt; &gt;= &lt; &lt;=</code></th>
+              <td>Greater or less than. Date fields only.</td>
+              <td><code>created &gt;= "2026-01-01"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>IN</code></th>
+              <td>Any of several values, in parentheses and separated by commas. Shorter than several = clauses joined with OR.</td>
+              <td><code>type IN (page, blogpost)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>NOT IN</code></th>
+              <td>None of several values. Shorter than several != clauses joined with AND.</td>
+              <td><code>type = page AND label NOT IN (draft, review)</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>~</code></th>
+              <td>Contains. Text fields only (title and text). Supports wildcards and exact phrases.</td>
+              <td><code>title ~ "onboard*"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>!~</code></th>
+              <td>Does not contain. Text fields only.</td>
+              <td><code>type = page AND title !~ archive</code></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <ul>
+          <li><code>AND</code> narrows a search, <code>OR</code> widens it, and <code>NOT</code> negates a clause or a group in parentheses.</li>
+          <li><code>ORDER BY</code> sorts the results. By default each field uses its own sort order; add <code>ASC</code> or <code>DESC</code> to choose, and separate several fields with commas, as in <code>ORDER BY created DESC, title</code>.</li>
+        </ul>
+
+        <h2 id="dates">4. Dates and Functions</h2>
+        <p>The date fields (<code>created</code> and <code>lastModified</code>) accept four formats: <code>"yyyy/MM/dd HH:mm"</code>, <code>"yyyy-MM-dd HH:mm"</code>, <code>"yyyy/MM/dd"</code> and <code>"yyyy-MM-dd"</code>. Results follow your configured time zone.</p>
+        <ul>
+          <li><strong>Start and end functions:</strong> <code>startOfDay()</code>, <code>endOfDay()</code>, <code>startOfWeek()</code>, <code>endOfWeek()</code>, <code>startOfMonth()</code>, <code>endOfMonth()</code>, <code>startOfYear()</code> and <code>endOfYear()</code>. Add an offset in quotes to move the boundary, as in <code>startOfWeek("-1w")</code> for the start of last week.</li>
+          <li><strong>Relative dates:</strong> <code>now("-4w")</code> means four weeks ago. This guide uses <code>w</code> for weeks.</li>
+          <li><strong>Users:</strong> <code>currentUser()</code> works with <code>creator</code>, <code>contributor</code>, <code>favourite</code>, <code>mention</code> and <code>watcher</code>.</li>
+        </ul>
+
+        <h2 id="text-search">5. Text Search</h2>
+        <p>The contains operator <code>~</code> works on the <code>title</code> and <code>text</code> fields. The <code>text</code> field is the master field: it searches the title, the body and the labels, the same fields Confluence's own search uses.</p>
+        <ul>
+          <li><strong>A word:</strong> <code>title ~ win</code> also matches simple derivatives such as "wins".</li>
+          <li><strong>A wildcard:</strong> <code>title ~ "win*"</code> matches any title with a word starting "win".</li>
+          <li><strong>An exact phrase:</strong> put the phrase in quotes inside the quoted value and escape the inner quotes: <code>text ~ "\"advanced search\""</code>.</li>
+          <li><strong>Leaving words out:</strong> <code>!~</code> matches content whose title or text does not contain the word.</li>
+        </ul>
+        <p>The full syntax is in Atlassian's guide to <a href="https://developer.atlassian.com/cloud/confluence/performing-text-searches-using-cql/" target="_blank" rel="noopener">performing text searches using CQL</a>.</p>
+
+        <h2 id="examples">6. 30 Copy-Paste Queries</h2>
+        <p>Replace <code>DEV</code>, <code>123456</code> and the label names with your own. Every query is a single line, so you can paste it into a CQL box, or into the <code>cql</code> parameter of the REST API after URL-encoding it.</p>
+        <h3 id="examples-1">Housekeeping and stale content</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">1. Pages nobody has edited since the start of this year</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND lastModified &lt; startOfYear() ORDER BY lastModified ASC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND lastModified &lt; startOfYear() ORDER BY lastModified ASC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">2. Pages not edited in the last 26 weeks</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND lastModified &lt; now("-26w") ORDER BY lastModified ASC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND lastModified &lt; now(&quot;-26w&quot;) ORDER BY lastModified ASC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">3. Stale pages in one space (a year or more)</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">space = DEV AND type = page AND lastModified &lt; now("-52w")</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="space = DEV AND type = page AND lastModified &lt; now(&quot;-52w&quot;)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">4. Drafts that were left behind</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND label IN (draft, wip) AND lastModified &lt; now("-8w")</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND label IN (draft, wip) AND lastModified &lt; now(&quot;-8w&quot;)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">5. Old attachments in a space</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">space = DEV AND type = attachment AND created &lt; startOfYear()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="space = DEV AND type = attachment AND created &lt; startOfYear()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <h3 id="examples-2">What changed recently</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">6. Everything created in the last four weeks</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">created &gt;= now("-4w")</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="created &gt;= now(&quot;-4w&quot;)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">7. Pages edited since the start of this week</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND lastModified &gt;= startOfWeek()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND lastModified &gt;= startOfWeek()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">8. Blog posts created this year</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = blogpost AND created &gt;= startOfYear()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = blogpost AND created &gt;= startOfYear()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">9. Blog posts since the start of last week</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = blogpost AND created &gt;= startOfWeek("-1w")</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = blogpost AND created &gt;= startOfWeek(&quot;-1w&quot;)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">10. Content edited on one specific day</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">lastModified &gt;= "2026-12-01" AND lastModified &lt; "2026-12-02"</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="lastModified &gt;= &quot;2026-12-01&quot; AND lastModified &lt; &quot;2026-12-02&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <h3 id="examples-3">People</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">11. Pages you created</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND creator = currentUser()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND creator = currentUser()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">12. Content you created or edited, newest first</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">contributor = currentUser() ORDER BY lastModified DESC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="contributor = currentUser() ORDER BY lastModified DESC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">13. Content that mentions you</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">mention = currentUser()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="mention = currentUser()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">14. Pages you are watching</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND watcher = currentUser()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND watcher = currentUser()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">15. Your favourites</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">favourite = currentUser()</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="favourite = currentUser()" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <h3 id="examples-4">Labels, macros and page trees</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">16. Pages with one label</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND label = "release-notes"</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND label = &quot;release-notes&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">17. Pages with either of two labels</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND label IN (policy, runbook)</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND label IN (policy, runbook)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">18. Pages in a space that are missing a label</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND space = DEV AND label != reviewed</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND space = DEV AND label != reviewed" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">19. Pages that use the Jira issue macro</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND macro = jira</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND macro = jira" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">20. Every page below a parent page, A to Z</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">ancestor = 123456 AND type = page ORDER BY title ASC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="ancestor = 123456 AND type = page ORDER BY title ASC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <h3 id="examples-5">Text search</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">21. Pages whose title contains a word</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND title ~ "onboarding"</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND title ~ &quot;onboarding&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">22. Titles that start with a prefix (wildcard)</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">title ~ "onboard*"</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="title ~ &quot;onboard*&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">23. An exact phrase in the body</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">text ~ "\"incident response\""</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="text ~ &quot;\&quot;incident response\&quot;&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">24. A word anywhere in title, body or labels, in one space</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">space = DEV AND text ~ "runbook"</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="space = DEV AND text ~ &quot;runbook&quot;" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">25. Titles that do not contain a word</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">space = DEV AND title !~ archive</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="space = DEV AND title !~ archive" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <h3 id="examples-6">Combining, excluding and sorting</h3>
+        <div class="cql-example">
+          <p class="cql-example__what">26. Two spaces at once, newest first</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">space IN (DEV, QA) ORDER BY created DESC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="space IN (DEV, QA) ORDER BY created DESC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">27. Pages in one space plus your own blog posts</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">(type = page AND space = DEV) OR (type = blogpost AND creator = currentUser())</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="(type = page AND space = DEV) OR (type = blogpost AND creator = currentUser())" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">28. Pages everywhere except two spaces</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">type = page AND space NOT IN (ARCHIVE, SANDBOX)</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="type = page AND space NOT IN (ARCHIVE, SANDBOX)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">29. Direct children of one page, A to Z</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">parent = 123456 ORDER BY title ASC</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="parent = 123456 ORDER BY title ASC" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+        <div class="cql-example">
+          <p class="cql-example__what">30. A handful of known pages by ID</p>
+          <div class="cql-example__row">
+            <code class="cql-example__code">id IN (123, 223, 323)</code>
+            <button type="button" class="copy-chip is-light-surface" data-copy-text="id IN (123, 223, 323)" aria-label="Copy this CQL query"><span class="copy-icon-wrap" aria-hidden="true"><svg class="icon-copy" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" stroke="currentColor" stroke-width="1.8"/><path d="M11 5V3H3v8h2" stroke="currentColor" stroke-width="1.8"/></svg><svg class="icon-check" viewBox="0 0 16 16" fill="none"><path class="check-path" d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span><span class="copy-label-slot"><span class="label-idle">COPY</span><span class="label-done" aria-hidden="true">COPIED</span></span></button>
+          </div>
+        </div>
+
+        <h2 id="mistakes">7. Common Mistakes</h2>
+        <ul>
+          <li><strong>Starting with a negative clause.</strong> Atlassian notes that a negative expression cannot be the first clause. Starting with <code>label != draft</code> does not work; <code>type = page AND label != draft</code> does.</li>
+          <li><strong>Mixing AND with OR without parentheses.</strong> Without parentheses a statement is evaluated left to right, which is rarely what you meant. Group each side: <code>(a AND b) OR (c AND d)</code>.</li>
+          <li><strong>Comparing two fields.</strong> CQL cannot compare one field with another, so something like <code>created = lastModified</code> is not possible. Compare each field with a value or a date function.</li>
+          <li><strong>Searching people by name.</strong> In Confluence Cloud the user fields (<code>creator</code>, <code>contributor</code>, <code>mention</code>, <code>watcher</code>) take an Atlassian accountId. Use <code>currentUser()</code> for yourself.</li>
+          <li><strong>Using = for free text.</strong> Use <code>~</code> for words and phrases in <code>title</code> and <code>text</code>. To match an exact phrase, escape the inner quotes: <code>text ~ "\"incident response\""</code>.</li>
+          <li><strong>Sorting by label.</strong> ORDER BY is not supported on fields that can hold several values per item, such as <code>label</code>. Sort by <code>created</code>, <code>lastModified</code> or <code>title</code> instead.</li>
+          <li><strong>Trusting a long result list from the API.</strong> Atlassian warns that <code>expand=body.storage.value</code> returns at most 50 results even when <code>limit</code> is higher, and the response does not tell you.</li>
+        </ul>
+
+        <h2 id="clean-up">8. From Query to Clean-Up</h2>
+        <p>A query only tells you what is there. The next step is usually to label, archive or trash the matches. <strong>CQL Search &amp; Bulk Tools for Confluence</strong> is our Forge app for that job. It runs your CQL inside Confluence, shows the matches in a table, exports them as CSV, JSON or Markdown, and applies label, watcher, archive and trash actions with a dry-run preview first and a downloadable JSON audit log. It runs on Atlassian's platform with no external servers.</p>
+        <div class="summary-box">
+          <strong>Availability:</strong> the Marketplace listing is pending Atlassian approval. The <a href="../cql-search-bulk-tools/support.html">documentation</a> and the <a href="../cql-search-bulk-tools/privacy.html">privacy notice</a> are live. Questions are welcome at <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>. If you are moving off a legacy Connect app, read the <a href="connect-eol-2027.html">Connect end-of-support checklist</a>.
+        </div>
+
+        <h2 id="faq">9. FAQ</h2>
+
+        <details class="faq-item" open>
+          <summary>What is CQL in Confluence?</summary>
+          <p>CQL stands for Confluence Query Language. It is a structured query syntax, a field followed by an operator and a value, used by the Confluence REST API and by apps to search pages, blog posts, comments and attachments.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I run a CQL query?</summary>
+          <p>Through the Confluence Cloud REST API at <code>/wiki/rest/api/content/search</code> with a <code>cql</code> parameter, or in an app that provides a CQL box, such as CQL Search &amp; Bulk Tools for Confluence.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I find pages that have not been updated for a year?</summary>
+          <p>Use <code>type = page AND lastModified &lt; now("-52w") ORDER BY lastModified ASC</code>. To find pages untouched since the start of this year, use <code>lastModified &lt; startOfYear()</code>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why does my query fail when it starts with NOT or !=?</summary>
+          <p>Atlassian documents that a negative expression cannot be the first clause. Put a positive clause first, for example <code>type = page AND label != draft</code>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I search by a person's name?</summary>
+          <p>Not directly. In Confluence Cloud the user fields (creator, contributor, mention and watcher) take an Atlassian accountId, not a name or an email address. Use <code>currentUser()</code> for yourself.</p>
+        </details>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Kundrik Apps &middot; Simon Kundrik (United Kingdom)</span>
+      <div class="footer-links">
+        <a href="../index.html">&larr; Back to Kundrik Apps</a>
+        <a href="../legal/security.html">Security Overview</a>
+        <a href="../legal/eula.html">EULA</a>
+        <a href="https://marketplace.atlassian.com/vendors/326916410/kundrik-apps?utm_source=kundrikapps&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener">Atlassian Marketplace &nearr;</a>
+        <a href="mailto:support@kundrikapps.co.uk">support@kundrikapps.co.uk</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../theme.js"></script>
+  <script src="../enhance.js"></script>
+</body>
+</html>
