@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>VenueMath | Free UK wedding venue cost calculator | Kundrik Apps</title>
+  <meta name="description" content="Compare up to three wedding venue quotes in pounds. Adjust guest numbers to see minimum spends, package prices, extras and which venue costs least.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/venuemath/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=23">
+  <link rel="stylesheet" href="venue.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>VenueMath</h1>
+          <p>Compare up to three wedding venues. Move the guest slider to see how packages, minimum spends and extras change the total.</p>
+        </div>
+        <img src="venue.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap bench">
+      <noscript>Enable JavaScript to compare quotes in your browser.</noscript>
+      <div class="bar modes">
+        <div><h2 id="heading">Example quotes</h2><p class="hint" id="mode-note">Fictional venues and prices. Try changing the guest count.</p></div>
+        <button class="btn btn-primary" id="switch">Enter my quotes →</button>
+      </div>
+      <section class="controls panel" aria-label="Wedding details">
+        <label for="guests">Guests
+          <input type="number" required id="guests" min="1" max="1000" step="1" inputmode="numeric" value="80">
+        </label>
+        <div class="slider">
+          <input type="range" aria-label="Adjust guest count" id="slider" min="1" max="250" value="80">
+          <div class="bar hint"><span>1 guest</span><span id="limit">250 guests</span></div>
+        </div>
+        <label for="budget">Budget (£) <small>Optional</small>
+          <input type="number" id="budget" min="0" step="0.01" max="100000000" inputmode="decimal" placeholder="No limit">
+        </label>
+      </section>
+      <div id="message" role="status"></div>
+      <div id="venues"></div>
+      <section class="panel" id="crossings" hidden>
+        <h2>Which venue costs least?</h2>
+        <p class="hint">Select a guest range to try it. Venues over capacity drop out of the comparison.</p>
+        <div id="scale" aria-hidden="true"></div>
+        <div id="bands"></div>
+      </section>
+      <section class="panel" id="details" hidden>
+        <h2>Cost breakdown</h2>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Itemised quote comparison">
+          <table><thead></thead><tbody></tbody><tfoot></tfoot></table>
+        </div>
+      </section>
+      <details>
+        <summary>How does VenueMath calculate the total?</summary>
+        <p>Use a single guest list and one average food and drinks rate per venue. For a package, enter the full package as the base price, the guests it includes and the rates for additional guests. A minimum billed headcount can increase the number you pay for.</p>
+        <p>VenueMath subtracts included guests from the higher of actual and minimum billed guests. It adds any shortfall against the remaining food and drinks minimum. The optional service percentage applies to this food and drinks total, including the shortfall.</p>
+        <p>Accommodation, other fixed costs and any threshold fee are added separately. Optional VAT applies to the whole subtotal including service. Leave it blank for VAT-inclusive quotes. For mixed rates or different terms, use inclusive prices or enter a fixed adjustment instead. Check the final figures with each venue.</p>
+        <p>Price per guest uses the actual number attending. The cheapest venue is based on the total at that count. Your budget shows the difference separately. If you have more than 250 guests, type a count up to 1,000 to expand the slider.</p>
+      </details>
+      <p class="hint privacy">Free to use. Your figures stay in this page and clear when you reload or leave.</p>
+    </div>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <form id="quote" autocomplete="off">
+        <div class="bar">
+          <h2 id="edit-title">Add venue</h2>
+          <button type="button" class="link" id="cancel">Cancel</button>
+        </div>
+        <p class="hint">Enter pounds in GBP. Blank costs count as zero.</p>
+        <label>Venue name<input name="name" maxlength="48" required placeholder="e.g. Willow Hall"></label>
+        <div class="fields">
+          <label>Hire or package (£)<input name="base" type="number"></label>
+          <label>Guests included<input name="included" type="number"></label>
+          <label>Food per guest (£)<input name="food" type="number"></label>
+          <label>Drinks per guest (£)<input name="drinks" type="number"></label>
+        </div>
+        <p class="hint">Per-guest charges apply only beyond the included count. For an all-inclusive package, enter the cost of each extra guest under food and leave drinks blank.</p>
+        <div class="fields">
+          <label>Minimum billed guests<input name="minGuests" type="number"></label>
+          <label>Max capacity<input name="capacity" type="number" placeholder="No limit"></label>
+        </div>
+        <label>Remaining food &amp; drink minimum (£)<input name="minimum" type="number"></label>
+        <p class="hint">Enter the minimum still to spend after any package credit. Only the shortfall is added.</p>
+        <div class="fields">
+          <label>Accommodation (£)<input name="accommodation" type="number"></label>
+          <label>Other fixed costs (£)<input name="extras" type="number"></label>
+          <label>Service on food &amp; drink (%)<input name="service" type="number"></label>
+          <label>VAT to add on all costs (%)<input name="vat" type="number"></label>
+        </div>
+        <p class="hint">Leave percentages blank if already included. Count only costs you pay. Exclude deposits credited towards your bill.</p>
+        <fieldset>
+          <legend>Extra fee for a larger party</legend>
+          <div class="fields">
+            <label>Above this many guests<input name="threshold" type="number"></label>
+            <label>One-off fee (£)<input name="surcharge" type="number"></label>
+          </div>
+        </fieldset>
+        <p class="hint" id="preview" role="status"></p>
+        <p id="error" role="alert" hidden></p>
+        <div class="bar">
+          <button type="submit" class="btn btn-primary">Save quote</button>
+          <button type="button" id="remove" class="link">Remove venue</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
