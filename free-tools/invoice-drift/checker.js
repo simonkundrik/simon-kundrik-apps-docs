@@ -1,4 +1,4 @@
-import {parseLedger, compare, estimate, reportCsv} from './compare.js';
+import {parseLedger, compare, estimate, reportCsv} from './compare.js?v=11';
 
 const get = id => document.getElementById(id);
 function element(tag, text) {
