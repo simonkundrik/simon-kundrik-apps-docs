@@ -3860,6 +3860,19 @@ html.has-reveal [data-reveal].is-revealed {
 .venue-feature { background: #ffb6ce; }
 .upgrade-feature { background: #a8d8ff; }
 .offhire-feature { background: #c7f58a; }
+#free-tools .plan-link {
+  display: inline-block;
+  margin: 9px 0 0 20px;
+  color: #141518;
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+#free-tools .plan-link:hover { background: white; }
+@media (max-width: 960px) {
+  #free-tools .plan-link { display: block; width: fit-content; margin: 19px 0 0; }
+}
 @media (max-width: 420px) {
   .upgrade-feature .btn { white-space: normal; }
 }
