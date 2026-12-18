@@ -14,14 +14,44 @@ export function productLink(raw) {
   return {host:url.hostname, handle, variant, href:url.origin + url.pathname + (variant ? '?variant=' + variant : '')};
 }
 
+// Scan tags without creating a document or loading images. Attribute values
+// can contain > and even text that looks like another href.
+function* candidates(text) {
+  const tags = /<!--[\s\S]*?-->|<(\/?)([a-z][\w:-]*)(?=[\s/>])((?:[^<>"']|"[^"]*"|'[^']*')*)>/gi;
+  let end = 0, inAnchor = false, raw = '';
+  function* plain(chunk) {
+    for (const token of chunk.split(/[\s,]+/)) {
+      if (/^https?:\/\//i.test(token)) yield token;
+    }
+  }
+  for (const tag of text.matchAll(tags)) {
+    if (!raw && !inAnchor) yield* plain(text.slice(end,tag.index));
+    end = tag.index + tag[0].length;
+    const name = tag[2]?.toLowerCase();
+    if (raw) {
+      if (tag[1] && name === raw) raw = '';
+    } else if (!tag[1] && (name === 'script' || name === 'style')) {
+      raw = name;
+    } else if (name === 'a') {
+      inAnchor = !tag[1];
+      if (!inAnchor) continue;
+      const attrs = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+      for (const [,key,double,single,bare] of tag[3].matchAll(attrs)) {
+        if (key.toLowerCase() === 'href') {
+          yield (double ?? single ?? bare ?? '').trim();
+          break;
+        }
+      }
+    }
+  }
+  if (!end) yield* text.split(/[\s,]+/).filter(Boolean);
+  else if (!raw && !inAnchor) yield* plain(text.slice(end));
+}
+
 export function extract(text) {
   const links = new Map();
   let skipped = 0;
-  const html = /<a\s/i.test(text);
-  const candidates = html
-    ? Array.from(text.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi), m => (m[1] || m[2] || m[3] || '').trim())
-    : text.split(/[\s,]+/).filter(Boolean);
-  for (const value of candidates) {
+  for (const value of candidates(text)) {
     if (!/^https:\/\//i.test(value)) { skipped++; continue; }
     try {
       const link = productLink(value);
