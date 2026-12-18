@@ -162,6 +162,7 @@
     "          </div>" +
     "        </div>" +
     '        <a class="nav-link-item" data-nav-item href="' + href("index.html#apify-actors") + '">Apify Actors</a>' +
+    '        <a class="nav-link-item" data-nav-item href="' + href("index.html#free-tools") + '"' + (pathname.includes("/free-tools/") ? ' aria-current="location"' : "") + ">Free Tools</a>" +
     '        <a class="nav-link-item" data-nav-item href="' + href("templates/index.html") + '"' + (inTemplatesPage ? ' aria-current="page"' : "") + ">Templates</a>" +
     '        <div class="nav-dropdown" data-nav-item>' +
     '          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="menu-legal"' +
@@ -212,7 +213,7 @@
   syncScrollState();
 
   /* ---------- Smooth Sliding Hover Pill on Desktop Nav ---------- */
-  var desktopMedia = window.matchMedia && window.matchMedia("(min-width: 821px)");
+  var desktopMedia = window.matchMedia && window.matchMedia("(min-width: 1041px)");
 
   function moveHoverPill(el) {
     if (!hoverPill || !el || (desktopMedia && !desktopMedia.matches)) return;

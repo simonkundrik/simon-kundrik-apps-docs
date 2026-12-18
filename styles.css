@@ -3843,6 +3843,27 @@ html.has-reveal [data-reveal].is-revealed {
   color: var(--dm-muted);
 }
 
+/* Free tools */
+.drift-feature {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 52px);
+  margin: 26px 5px 0 0;
+  padding: 28px clamp(20px, 4vw, 52px);
+  background: var(--purple-stage);
+  color: #141518;
+  border: 2.5px solid #141518;
+  box-shadow: 6px 6px #141518;
+}
+.drift-feature img { width: min(35%, 320px); height: auto; }
+.drift-feature h3 { font: 800 clamp(24px, 3vw, 36px)/1.15 var(--font-display); margin: 0; }
+.drift-feature p { max-width: 60ch; margin: 12px 0 22px; font-size: 17px; color: #141518; }
+@media (max-width: 650px) {
+  .drift-feature { flex-direction: column; }
+  .drift-feature img { width: min(85%, 230px); }
+  .drift-feature .btn { font-size: 12px; padding: 12px; }
+}
+
 /* Centered Fluid Nav Rail with Sliding Magnetic Hover Pill */
 .nav-shell {
   display: flex;
@@ -4253,8 +4274,8 @@ html.has-reveal [data-reveal].is-revealed {
   transform: rotate(-45deg);
 }
 
-/* Hover-open on desktop >= 821px */
-@media (hover: hover) and (min-width: 821px) {
+/* Hover-open on desktop >= 1041px */
+@media (hover: hover) and (min-width: 1041px) {
   .nav-dropdown:hover > .nav-menu {
     opacity: 1;
     visibility: visible;
@@ -4267,8 +4288,8 @@ html.has-reveal [data-reveal].is-revealed {
   }
 }
 
-/* Smooth Mobile Slide-Down Drawer (<= 820px) */
-@media (max-width: 820px) {
+/* Smooth Mobile Slide-Down Drawer (<= 1040px) */
+@media (max-width: 1040px) {
   .header-inner {
     flex-wrap: wrap;
     height: auto;
@@ -4379,7 +4400,7 @@ html.has-reveal [data-reveal].is-revealed {
 [data-theme="dark"] .header-actions {
   border-left-color: var(--dm-subtle);
 }
-@media (max-width: 820px) {
+@media (max-width: 1040px) {
   .nav-shell {
     margin: 0;
   }
@@ -4553,7 +4574,7 @@ html.has-reveal [data-reveal].is-revealed {
   box-shadow: none;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1040px) {
   .header-inner {
     flex-wrap: wrap;
     align-items: center;

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>Invoice Drift | Free Jira worklog CSV checker | Kundrik Apps</title>
+  <meta name="description" content="Compare billed and current timesheets for the same period. Find added hours, reductions and estimated billing differences in your browser. Free, no upload.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/invoice-drift/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=20">
+  <link rel="stylesheet" href="checker.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="checker.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a class="back" href="../../index.html#free-tools">← Free Tools</a>
+          <h1>Invoice Drift</h1>
+          <p>Find hours added or removed after billing. Compare the timesheet you invoiced with a fresh export for the same period.</p>
+        </div>
+        <img src="ledger.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap workbench">
+      <noscript>Enable JavaScript to compare files locally.</noscript>
+      <form id="checker" autocomplete="off">
+        <div class="bar">
+          <h2>Compare worklogs</h2>
+          <div class="actions">
+            <button type="button" id="sample" class="link">Try sample data</button>
+            <button type="reset" class="link">Reset</button>
+          </div>
+        </div>
+        <div class="pair">
+          <label class="slot" for="billed">
+            <span class="slot-name"><b>01</b> Billed CSV</span>
+            <span class="hint">The export used for your invoice</span>
+            <span class="drop">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15v6h16v-6M12 16V3m-6 6 6-6 6 6"/></svg>
+              <strong>Choose billed file</strong><span>or drop a CSV here</span>
+              <input type="file" id="billed" accept=".csv,.tsv,text/csv">
+            </span>
+          </label>
+          <label class="slot" for="current">
+            <span class="slot-name"><b>02</b> Current CSV</span>
+            <span class="hint">A new export with the same dates and filters</span>
+            <span class="drop">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15v6h16v-6M12 16V3m-6 6 6-6 6 6"/></svg>
+              <strong>Choose current file</strong><span>or drop a CSV here</span>
+              <input type="file" id="current" accept=".csv,.tsv,text/csv">
+            </span>
+          </label>
+        </div>
+        <div class="controls">
+          <label>Hourly rate <span class="hint">(optional)</span>
+            <input id="rate" type="number" step="0.01" min="0" max="10000" placeholder="Hours only" inputmode="decimal">
+          </label>
+          <label>Currency
+            <select id="currency"><option>GBP</option><option>USD</option><option>EUR</option><option>CAD</option><option>AUD</option><option>NZD</option><option>INR</option></select>
+          </label>
+          <button type="submit" class="btn btn-primary">Compare files <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div class="note">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="1"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>
+          Files stay in this tab. No upload or sign-up.
+        </div>
+      </form>
+      <section id="results" aria-labelledby="title" hidden>
+        <div class="bar">
+          <h2 id="title" tabindex="-1">Comparison</h2>
+          <button id="download" class="btn btn-secondary">Download CSV ↓</button>
+        </div>
+        <p id="context"></p>
+        <p id="warning" hidden></p>
+        <div id="totals"></div>
+        <p id="summary"></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Changed worklog groups">
+          <table><thead></thead><tbody></tbody></table>
+        </div>
+        <button class="link" id="more">Show more rows</button>
+        <p class="hint">Review changes against the invoice before billing. A missing entry can reflect changed filters or permissions. Estimates use one rate across all rows and round each total independently.</p>
+      </section>
+      <details id="help">
+        <summary>CSV format and sample files</summary>
+        <p>Using the <a href="../../jira-worklog-exporter/support.html">Kundrik Jira Worklog Exporter</a>? Choose <strong>Ledger CSV</strong> twice for the same period. A pivot report or invoice PDF won’t work.</p>
+        <p>For other timesheets, include <code>hours</code> (decimal) or <code>timeSpentSeconds</code> (preferred), plus at least one matching column from the list below. Use non-negative numbers without thousands separators. Remove subtotal rows.</p>
+        <code>client, projectKey, issueKey, author, date, worklogId</code>
+        <p>Use the same grouping columns and date format in both files. Save as UTF-8, separated by commas, semicolons or tabs. Limit each file to 10 MB and 50,000 rows.</p>
+        <p><a download="billed.csv">Download billed sample</a> &nbsp; <a download="current.csv">Download current sample</a></p>
+      </details>
+      <details>
+        <summary>How are differences calculated?</summary>
+        <p>Invoice Drift adds up the seconds for each combination of recognised grouping columns. It subtracts the billed time from the current time. It compares trimmed text exactly, including capitalisation. A renamed contributor or moved entry may appear as two changes. Edits that cancel out within one group won’t show up.</p>
+        <p>Decimal hours round to the nearest second. If both duration fields exist, exact seconds take priority. Any amount columns are ignored. For different rates, compare each rate separately.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
