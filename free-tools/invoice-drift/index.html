@@ -18,7 +18,7 @@
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
-  <script type="module" src="checker.js"></script>
+  <script type="module" src="checker.js?v=11"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -132,7 +132,7 @@
       <details>
         <summary>How are differences calculated?</summary>
         <p>Invoice Drift adds up the seconds for each combination of recognised grouping columns. It subtracts the billed time from the current time. It compares trimmed text exactly, including capitalisation. A renamed contributor or moved entry may appear as two changes. Edits that cancel out within one group won’t show up.</p>
-        <p>Decimal hours round to the nearest second. If both duration fields exist, exact seconds take priority. Any amount columns are ignored. For different rates, compare each rate separately.</p>
+        <p>Each row’s decimal hours round to the nearest second before grouping. Half a second rounds up. If both duration fields exist, exact seconds take priority. Any amount columns are ignored. For different rates, compare each rate separately.</p>
       </details>
     </div>
   </main>

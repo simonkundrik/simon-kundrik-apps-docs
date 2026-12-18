@@ -26,6 +26,14 @@ test('direct URLs, email HTML, deduplication and removal of tracking parameters'
   assert.equal(extract(Array.from({length:6},(_,i)=>base+i).join('\n')).links.length,6);
 });
 
+test('mixed links and quoted attributes preserve order and ignore unrelated HTML', () => {
+  const html = base + '\n<A title="Save > 20%" HREF="' + pin.href + '">Shirt</A>' +
+    '<a title=\'See href="' + base + 'x"\' href=' + base + 'y>Buy</a>' +
+    '<!-- <a href="' + base + 'z"> --> <img src="' + base + 'z">' +
+    '<style> ' + base + 'x </style><a href="/collections">Other</a>\n' + base + 'w';
+  assert.deepEqual(extract(html),{links:[link,pin,productLink(base+'y'),productLink(base+'w')],skipped:1});
+});
+
 test('reject malformed, indirect, local, and non-HTTPS links', () => {
   for (const raw of ['http://shop.example.com/products/x','https://127.0.0.1/products/test','https://user@shop.example.com/products/secret',
     'https://shop.example.com/redirect?url='+base,base+'?variant=one',base+'?variant=1&variant=2',base+'%2Fextra']) {

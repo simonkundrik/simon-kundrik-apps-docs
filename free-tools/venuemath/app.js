@@ -1,4 +1,4 @@
-import {examples, maxGuests, money, quoteAt, compare, ranges} from './math.js';
+import {examples, maxGuests, money, quoteAt, compare, ranges} from './math.js?v=3';
 
 const get = id => document.getElementById(id);
 const letters = ['A','B','C'];
@@ -29,7 +29,7 @@ function rebuildBands() {
   region.replaceChildren();
   scale.replaceChildren();
   bands = state.quotes.length > 1 ? ranges(state.quotes,state.limit) : [];
-  for (const {start,end,winners} of bands) {
+  for (const {start,end,winners,incomplete} of bands) {
     const key = winners.length === 1 ? letters[winners[0]] : winners.length ? 'tie' : 'none';
     const segment = make('span','',key);
     segment.style.flex = String(end - start + 1);
@@ -41,7 +41,8 @@ function rebuildBands() {
       get('message').scrollIntoView({block:'nearest'});
     });
     choice.append(make('span',count + (end === 1 ? ' guest' : ' guests')),
-      make('strong',!winners.length ? 'Over capacity' : (winners.length > 1 ? 'Tie · ' : '') + names(winners)));
+      make('strong',!winners.length ? (incomplete ? 'Rate needed' : 'Over capacity') :
+        (winners.length > 1 ? 'Tie · ' : '') + names(winners) + (incomplete ? ' · incomplete quotes excluded' : '')));
     region.append(choice);
   }
   scale.append(make('i','','marker'));
@@ -95,8 +96,10 @@ get('switch').onclick = ()=>{
   if (!own.quotes.length) edit(0);
 };
 
-function status({eligible,winners,saving}) {
+function status({eligible,winners,saving,incomplete}) {
   if (!state.quotes.length) return 'Add a quote to get started. You can change the guest count at any time.';
+  if (incomplete) return (eligible ? 'Lowest complete quote · ' + names(winners) + '. ' : '') +
+    'Edit incomplete packages to confirm the extra guest rate.';
   if (!eligible) return 'None of these venues can accommodate ' + state.guests + ' guests.';
   if (state.quotes.length === 1) return 'Add another venue to compare costs.';
   if (eligible === 1) return names(winners) + ' is the only venue within capacity.';
@@ -115,13 +118,12 @@ function venueCard(q,index,result,winners) {
   }
   card.append(top,make('h3',q.name));
   if (result) {
-    if (!result.available) {
+    if (result.missingRate) {
+      card.append(make('strong','Rate needed','unavailable'),make('p','Enter the extra guest rate or confirm extra guests cost £0.','over'));
+    } else if (!result.available) {
       card.append(make('strong','Over capacity','unavailable'),make('p','Maximum ' + q.capacity + ' guests.'));
     } else {
       card.append(make('strong',money(result.total),'total'),make('span',money(result.perHead) + ' per guest','hint'));
-      if (q.included && result.paidGuests && !q.food && !q.drinks) {
-        card.append(make('p','No extra guest rate entered. Check the package terms.','over'));
-      }
       if (state.budget !== '') {
         const gap = Math.round(Number(state.budget)*100) - result.total;
         card.append(make('p',gap === 0 ? 'On budget' : money(Math.abs(gap)) + (gap > 0 ? ' under budget' : ' over budget'),gap < 0 ? 'over' : ''));
@@ -155,7 +157,7 @@ function breakdown(results) {
       body.append(row(key,results.map(r=>r.available ? money(r.breakdown[key]) : '—')));
     }
   }
-  table.tFoot.replaceChildren(row('Total',results.map(r=>r.available ? money(r.total) : 'Over capacity')));
+  table.tFoot.replaceChildren(row('Total',results.map(r=>r.available ? money(r.total) : r.missingRate ? 'Rate needed' : 'Over capacity')));
 }
 
 function render() {
@@ -194,6 +196,7 @@ function edit(index) {
   editing = index;
   const q = own.quotes[index];
   form.reset();
+  form.elements.freeExtras.checked = q?.freeExtras === true;
   form.elements.namedItem('name').value = q?.name || '';
   for (const field of fields) {
     const val = q?.[field.name];
@@ -213,14 +216,25 @@ function readQuote() {
   for (const field of fields) {
     q[field.name] = Math.round(Number(field.value)*(countFields.includes(field.name) ? 1 : 100));
   }
+  q.freeExtras = form.elements.freeExtras.checked;
   return q;
 }
 function preview() {
-  const result = quoteAt(readQuote(),state.guests);
+  const q = readQuote();
+  const showFree = q.included > 0 && !q.food && !q.drinks;
+  get('free-extra-label').hidden = !showFree;
+  if (!showFree) form.elements.freeExtras.checked = false;
+  if (!get('guests').validity.valid) {
+    get('preview').textContent = 'Enter a valid guest count to see an estimate.';
+    return;
+  }
+  const result = quoteAt(q,state.guests);
   get('preview').textContent = fields.some(f=>!f.validity.valid) ? 'Check the highlighted amounts before saving.' :
+    result.missingRate ? 'Rate needed. Add an extra guest rate or confirm £0 before comparing this package.' :
     result.available ? 'Estimate for ' + state.guests + ' guests · ' + money(result.total) : 'This group exceeds the venue capacity.';
 }
-form.oninput = ()=>{
+form.oninput = e=>{
+  if (['included','food','drinks'].includes(e.target.name)) form.elements.freeExtras.checked = false;
   get('error').hidden = true;
   get('remove').textContent = 'Remove venue';
   preview();

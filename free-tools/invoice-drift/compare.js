@@ -2,10 +2,12 @@
 export function readRows(source, consume) {
   const text = source.replace(/^\uFEFF/, '');
   if (!text || /[\u0000\uFFFD]/.test(text)) throw Error('Choose a non-empty UTF-8 CSV file.');
-  const separator = text.trimStart().split(/[\r\n]/, 1)[0].match(/[,;\t]/)?.[0] || ',';
+  let separator;
   let field = '', row = [], quoted = false, closed = false, line = 1;
   for (let i = 0; i <= text.length; i++) {
     const c = text[i] ?? '\n';
+    // Pick the first separator outside the quoted header fields.
+    if (!separator && !quoted && ',;\t'.includes(c)) separator = c;
     if (field.length > 100000) throw Error('A field is too long in record ' + line + '. Remove long comments or check the file format.');
     if (quoted) {
       if (c !== '"') field += c;
@@ -38,6 +40,13 @@ const groups = {
   'Worklog ID': ['worklogid']
 };
 
+function hoursToSeconds(raw) {
+  // Up to eight fractional digits. Keep the numerator small by splitting off whole hours.
+  const [whole, fraction = ''] = raw.split(/[.,]/);
+  const scale = 10 ** fraction.length;
+  return Number(whole) * 3600 + Math.floor((Number(fraction) * 3600 + scale / 2) / scale);
+}
+
 export function parseLedger(source) {
   let fields, width, seconds, hours, count = 0, total = 0;
   const entries = new Map();
@@ -62,7 +71,7 @@ export function parseLedger(source) {
     if (!dims.some(Boolean)) throw Error('Missing group details in record ' + line + '.');
     const raw = row[seconds ?? hours];
     const valid = seconds != null ? /^\d+$/.test(raw) : /^(?:\d+(?:[.,]\d{1,8})?|[.,]\d{1,8})$/.test(raw);
-    const duration = Math.round(Number(raw.replace(',', '.')) * (seconds != null ? 1 : 3600));
+    const duration = seconds != null ? Number(raw) : hoursToSeconds(raw);
     if (!valid || !Number.isSafeInteger(duration) || duration > 3600000000) {
       throw Error('Check ' + (seconds != null ? 'whole seconds' : 'decimal hours') + ' in record ' + line + '. Use a non-negative number without thousands separators.');
     }

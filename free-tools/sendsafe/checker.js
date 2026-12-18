@@ -1,4 +1,4 @@
-import {extract, lookup, splitSizes, analyse, sharedSizes, csv} from './shopify.js';
+import {extract, lookup, splitSizes, analyse, sharedSizes, csv} from './shopify.js?v=1.1';
 
 const get = id => document.getElementById(id);
 function el(tag, text, style) {
@@ -43,8 +43,12 @@ function field(parent, label, index, type, value = '') {
   return input;
 }
 
+const offersByUrl = new Map();
 function preview() {
-  const previous = new Map(items.map(i => [i.link.href,i]));
+  for (const {link,price,discount} of items) {
+    if (price.value || discount.value) offersByUrl.set(link.href,{price:price.value,discount:discount.value});
+    else offersByUrl.delete(link.href);
+  }
   const parsed = extract(get('source').value);
   skipped = parsed.skipped;
   const count = parsed.links.length;
@@ -56,10 +60,10 @@ function preview() {
   get('preview').hidden = !count || count > 5;
   items = count > 5 ? [] : parsed.links.map((link,index) => {
     const row = el('div','','offer');
-    const old = previous.get(link.href);
+    const old = offersByUrl.get(link.href);
     row.append(el('strong',(index+1) + '. ' + link.href.slice(8)));
-    const price = field(row,'Advertised price',index,'price',old?.price.value);
-    const discount = field(row,'Minimum % off',index,'discount',old?.discount.value);
+    const price = field(row,'Advertised price',index,'price',old?.price);
+    const discount = field(row,'Minimum % off',index,'discount',old?.discount);
     get('products').append(row);
     return {link,price,discount};
   });
@@ -74,6 +78,7 @@ get('form').onreset = () => {
   get('demo').hidden = true;
   get('check').textContent = 'Check products →';
   items = [];
+  offersByUrl.clear();
   preview();
 };
 

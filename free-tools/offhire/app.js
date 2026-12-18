@@ -1,4 +1,4 @@
-import {checkLine, dateLabel, draft, finding, maxLines, money, period, plans, summarise} from './check.js';
+import {checkLine, dateLabel, draft, finding, maxLines, money, period, plans, summarise} from './check.js?v=11';
 
 const get = id => document.getElementById(id);
 const rows = () => [...get('lines').children];
@@ -40,6 +40,7 @@ function update(showErrors=false) {
   get('results').hidden = true;
   get('feedback').textContent = '';
   get('draft').value = '';
+  get('choices').replaceChildren();
   get('breakdown').replaceChildren();
   get('overview').textContent = '';
   reportText = '';
@@ -94,8 +95,13 @@ function render(report) {
   const intro = [sample?'Sample invoice':'Hire invoice',invoice(),supplier()].filter(Boolean).join(' · ');
   const overview = intro+' — '+get('status').textContent;
   get('overview').textContent = overview;
-  const text = ['OffHire',overview,'','Invoiced hire '+money(report.actual),'Expected hire '+money(report.expected),
-    'Above expected '+money(report.above),'Below expected '+money(report.below),'All amounts exclude VAT and extras.',''];
+  // Older trackers prompt for names instead of silently splitting a separator inside a name.
+  const ambiguous = [invoice(),supplier()].some(value=>/ [·—] /.test(value));
+  const header = ambiguous ? (sample?'Sample invoice':'Hire invoice')+' — '+get('status').textContent : overview;
+  const text = ['OffHire',header,'','Invoiced hire '+money(report.actual),'Expected hire '+money(report.expected),
+    'Above expected '+money(report.above),'Below expected '+money(report.below),'All amounts exclude VAT and extras.',
+    'OffHire TXT 1.1','Invoice number: '+invoice(),'Supplier: '+supplier(),''];
+  const choices = [];
   for (const line of report.lines) {
     const article = element('article','');
     const heading = element('div','','bar');
@@ -110,13 +116,29 @@ function render(report) {
     for (const detail of details) article.append(element('p',detail));
     get('breakdown').append(article);
     text.push(line.name+' — '+resultLabel(line),...details,'');
+    if (line.review) {
+      const box = element('input','');
+      box.type = 'checkbox';
+      box.checked = true;
+      const label = element('label','');
+      label.append(box, get('breakdown').childElementCount+'. '+line.name+' — '+resultLabel(line));
+      get('choices').append(label);
+      choices.push({box,line});
+    }
   }
   text.push(get('results').querySelector('.hint').textContent);
-  const email = draft(report,invoice(),supplier());
-  get('draft').value = email;
-  get('query').hidden = !email;
-  if (email) text.push('','Supplier email draft','',email);
-  reportText = text.join('\n')+'\n';
+  get('query').hidden = !choices.length;
+  function updateDraft() {
+    const lines = choices.filter(({box})=>box.checked).map(({line})=>line);
+    const email = draft({lines},invoice(),supplier());
+    get('draft').value = email;
+    get('draft').hidden = !email;
+    get('copy').hidden = !email;
+    get('feedback').textContent = email ? '' : 'Select a line to draft a query.';
+    reportText = [...text,...(email ? ['','Supplier email draft','',email] : [])].join('\n')+'\n';
+  }
+  for (const {box} of choices) box.onchange = updateDraft;
+  updateDraft();
   get('results').hidden = false;
   get('report-title').focus({preventScroll:true});
   get('results').scrollIntoView({block:'start'});

@@ -66,3 +66,30 @@ test('guest counts must be whole numbers between 1 and 1000', () => {
   for (const n of [-1,0,2.5,NaN,1001]) assert.throws(()=>quoteAt({},n),RangeError);
   assert.equal(quoteAt({food:1234},1000).total,1234000);
 });
+
+test('package quotes require an extra rate beyond the included count, including minimum billing', () => {
+  const q={base:495000,included:50,capacity:100};
+  assert.equal(quoteAt(q,50).available,true);
+  assert.equal(quoteAt(q,51).missingRate,true);
+  assert.equal(quoteAt({...q,minGuests:51},48).missingRate,true);
+  assert.equal(quoteAt({...q,freeExtras:true},80).available,true);
+  assert.equal(quoteAt({...q,freeExtras:true},80).total,495000);
+  assert.equal(quoteAt({...q,freeExtras:'yes'},80).available,false);
+  assert.equal(quoteAt({...q,food:8000},80).total,735000);
+  assert.equal(quoteAt({...q,drinks:2000},80).available,true);
+  assert.equal(quoteAt(q,101).missingRate,false);
+  assert.equal(quoteAt(q,101).available,false);
+});
+
+test('missing rates never win, contribute savings or mask capacity boundaries', () => {
+  const packageQuote={base:495000,included:50,capacity:150};
+  const quotes=[packageQuote,{base:729485,capacity:120}];
+  assert.deepEqual(compare(quotes,80).winners,[1]);
+  assert.equal(compare(quotes,80).saving,0);
+  assert.deepEqual(ranges(quotes,160),[
+    {start:1,end:50,winners:[0]},
+    {start:51,end:120,winners:[1],incomplete:true},
+    {start:121,end:150,winners:[],incomplete:true},
+    {start:151,end:160,winners:[]}
+  ]);
+});

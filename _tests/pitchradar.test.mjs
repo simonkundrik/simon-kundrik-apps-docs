@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {markets, categories} from '../free-tools/pitchradar/markets.js';
-import {filterMarkets, schedule, estimate, money, csv} from '../free-tools/pitchradar/core.js';
+import {filterMarkets, schedule, estimate, money, csv, validBudget} from '../free-tools/pitchradar/core.js';
+
+test('invalid maximum fees cannot round up into a matching result', () => {
+  for (const budget of ['34.119', '-1', '3e2', 'NaN', '34.120']) {
+    assert.equal(validBudget(budget), false);
+    assert.deepEqual(filterMarkets(markets, {budget}), []);
+  }
+  for (const budget of ['', '0', '.50', '1.5', '34.12']) assert.equal(validBudget(budget), true);
+});
 
 test('all markets have trader sources, unique identifiers, and valid rate bands', () => {
   assert.equal(new Set(markets.map(m=>m.name + m.url)).size,markets.length);

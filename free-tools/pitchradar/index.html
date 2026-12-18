@@ -18,7 +18,7 @@
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=11"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,8 +54,9 @@
             <label>Region<select id="region"><option value="">All regions</option></select></label>
             <label>What you sell<select id="type"><option value="">All products</option></select></label>
             <label>Trading day<select id="day"><option value="">Any day</option><option value="67">Weekend</option><option value="12345">Weekday</option></select></label>
-            <label>Max fee (£)<input type="number" id="budget" min="0" step="0.01" inputmode="decimal" placeholder="Any fee"></label>
+            <label>Max fee (£)<input type="number" id="budget" min="0" step="0.01" inputmode="decimal" placeholder="Any fee" aria-describedby="budget-error"></label>
           </div>
+          <p id="budget-error" role="alert" hidden>Enter a fee of £0 or more with up to two decimal places, or clear the fee limit.</p>
           <div class="bar">
             <span class="hint">A fee limit excludes unpriced markets. Day filters exclude unconfirmed dates.</span>
             <button class="link" type="reset">Clear filters</button>
