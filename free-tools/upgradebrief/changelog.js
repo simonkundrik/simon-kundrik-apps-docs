@@ -26,12 +26,19 @@ export function versionOrder(a,b) {
 
 function classify(section, text) {
   const heading = section.toLowerCase();
-  const line = text.replace(issuePrefix, '').toLowerCase();
+  // Ignore a leading module for classification only. Keep semantic tags
+  // and the original entry intact for display, matching and export.
+  const line = text.replace(issuePrefix, '')
+    .replace(/^\[(?!breaking\b|security\]|fix\]|feature\]|action required\])[^\]]{1,80}\]\s*/i, '')
+    .replace(issuePrefix, '').toLowerCase();
   if (/breaking change|^breaking\b|incompatible change/.test(heading) ||
       /^(?:\[?breaking\b|[\w-]+(?:\([^)]*\))?!:)|\bbreaking changes?:/.test(line)) return kinds[0];
   if (/migration|action required|required actions?|upgrade (?:steps|instructions)|manual steps/.test(heading) ||
       /\b(?:must (?:now )?(?:run|change|set|update|install|upgrade|migrate|remove|enable|disable|restart|switch|replace|rebuild|back up)|action required|requires manual|before upgrading)\b|^(?:run|migrate|replace|update your|upgrade to|restart) /i.test(line)) return kinds[1];
-  if (/^remov|^delet/.test(heading) || /^(?:removed?|deleted?|dropped support|no longer support)/.test(line)) return kinds[2];
+  if (/^remov|^delet/.test(heading) || /^(?:dropped support|no longer support|(?:removed?|deleted?) .*\bsupport\b)/.test(line)) return kinds[2];
+  if (/^(?:removed?|deleted?)\b/.test(line)) {
+    return /^(?:fixed|fixes|bug fixes|defects?)\b/.test(heading) ? kinds[6] : kinds[2];
+  }
   if (/deprecat/.test(heading) || /\bdeprecated?\b/.test(line)) return kinds[3];
   if (/security/.test(heading) || /^(?:security|cve-\d+)|\bcve-\d+/.test(line)) return kinds[4];
   if (/^add|feature|^stories/.test(heading) || /^(?:add(?:ed|s)?\b|feat(?:\([^)]*\))?:|new feature\b)/.test(line)) return kinds[5];

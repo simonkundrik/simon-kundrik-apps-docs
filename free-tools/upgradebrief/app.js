@@ -1,4 +1,4 @@
-import {limit, parse, build, markdown, groupEntries, summaryText} from './changelog.js';
+import {limit, parse, build, markdown, groupEntries, summaryText} from './changelog.js?v=1.1';
 
 const get = id => document.getElementById(id);
 function el(tag, text, cls) {
@@ -230,10 +230,17 @@ get('hide').onchange = ()=>{
   message('feedback');
   if (report) render();
 };
+function focusReport() {
+  get('title').focus({preventScroll:true});
+  get('results').scrollIntoView({block:'start'});
+}
 get('checker').onsubmit = e=>{
   e.preventDefault();
-  clearReport();
   if (pending.size) return;
+  // Source, mode and range changes already invalidate the report. Reusing it
+  // also preserves the entry identities tracked by the checklist and export.
+  if (report) return focusReport();
+  clearReport();
   try {
     if (!get('target').value.trim() || (!single && !get('current').value.trim())) {
       throw Error(single?'Paste a release history with two or more version headings.':'Add both changelogs or try the sample.');
@@ -244,8 +251,7 @@ get('checker').onsubmit = e=>{
     }
     report = build(target, single?null:parse(get('current').value),get('start').value,get('end').value);
     render();
-    get('title').focus({preventScroll:true});
-    get('results').scrollIntoView({block:'start'});
+    focusReport();
   } catch (err) { message('error',err.message); }
 };
 

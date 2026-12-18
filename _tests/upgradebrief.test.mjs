@@ -74,3 +74,17 @@ test('exports escape HTML and Markdown from changelog entries', () => {
   const report = build(parse('- Added <b>label</b> and *option*'),parse('Earlier change'));
   assert.ok(markdown(report,new Set(),true).includes('Added \\<b\\>label\\</b\\> and \\*option\\*'));
 });
+
+test('module labels do not mask upgrade work or disappear from the brief', () => {
+  const notes = parse('### Changed\n- [Imports] Removed legacy CSV support.\n- [Billing] BREAKING: Switch to invoice v2.\n- APP-42 [Sales] Run setup\n- [Orders] APP-19 Replace imported mappings\n- [Breaking changes] Move to UTC');
+  assert.deepEqual(notes.entries.map(e=>e.kind),['Removed','Breaking changes','Required actions','Required actions','Breaking changes']);
+  assert.ok(notes.entries.every(e=>e.action));
+  assert.equal(summaryText(notes.entries[2],true),'[Sales] Run setup');
+  assert.match(markdown(build(notes,parse('Previous')),new Set(),true),/\\\[Imports\\\] Removed legacy CSV/);
+});
+
+test('corrections in Fixed avoid false removals while upgrade warnings remain actionable', () => {
+  const notes = parse('### Fixed\n- Removed duplicate rows in exports.\n- [Reports] Removed extra whitespace from printed reports.\n- BREAKING: Format changed\n- Removed legacy CSV support\n- You must run setup\n### Removed\n- Obsolete API');
+  assert.deepEqual(notes.entries.map(e=>e.kind),['Bug fixes','Bug fixes','Breaking changes','Removed','Required actions','Removed']);
+  assert.equal(notes.entries.filter(e=>e.action).length,4);
+});
