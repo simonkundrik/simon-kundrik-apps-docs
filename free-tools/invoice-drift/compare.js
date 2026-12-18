@@ -1,5 +1,5 @@
 // Parse one record at a time so large comment fields need not remain in memory.
-function readRows(source, consume) {
+export function readRows(source, consume) {
   const text = source.replace(/^\uFEFF/, '');
   if (!text || /[\u0000\uFFFD]/.test(text)) throw Error('Choose a non-empty UTF-8 CSV file.');
   const separator = text.trimStart().split(/[\r\n]/, 1)[0].match(/[,;\t]/)?.[0] || ',';

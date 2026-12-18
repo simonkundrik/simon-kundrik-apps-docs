@@ -3860,6 +3860,7 @@ html.has-reveal [data-reveal].is-revealed {
 .venue-feature { background: #ffb6ce; }
 .upgrade-feature { background: #a8d8ff; }
 .offhire-feature { background: #c7f58a; }
+.shiftproof-feature { background: #ffb58c; }
 #free-tools .plan-link {
   display: inline-block;
   margin: 9px 0 0 20px;
