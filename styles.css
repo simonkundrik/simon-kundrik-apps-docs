@@ -3855,6 +3855,7 @@ html.has-reveal [data-reveal].is-revealed {
   border: 2.5px solid #141518;
   box-shadow: 6px 6px #141518;
 }
+.sendsafe-feature { background: var(--teal); }
 .drift-feature img { width: min(35%, 320px); height: auto; }
 .drift-feature h3 { font: 800 clamp(24px, 3vw, 36px)/1.15 var(--font-display); margin: 0; }
 .drift-feature p { max-width: 60ch; margin: 12px 0 22px; font-size: 17px; color: #141518; }

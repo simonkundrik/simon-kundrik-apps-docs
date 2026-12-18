@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>SendSafe | Free Shopify campaign checker | Kundrik Apps</title>
+  <meta name="description" content="Check up to five Shopify products before sending a campaign. Spot sold-out variants, missing sizes and price differences, then download a free CSV report.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/sendsafe/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=21">
+  <link rel="stylesheet" href="sendsafe.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="checker.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>SendSafe</h1>
+          <p>Check up to five Shopify products before you send a campaign. Catch sold-out variants, missing sizes and offers that don’t match the store.</p>
+        </div>
+        <img src="campaign.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap bench">
+      <noscript>Enable JavaScript to check Shopify products.</noscript>
+      <form id="form" autocomplete="off">
+        <div class="bar">
+          <h2>Campaign check</h2>
+          <div class="actions">
+            <button type="button" id="sample" class="link">Try sample data</button>
+            <button type="reset" class="link">Reset</button>
+          </div>
+        </div>
+        <p id="demo" hidden>Sample campaign · Fictional products and prices. Reset to check your own links.</p>
+        <div class="bar">
+          <label for="source">Product links or email HTML</label>
+          <span class="count" id="count">0 / 5</span>
+        </div>
+        <textarea id="source" maxlength="500000" rows="4" spellcheck="false" aria-describedby="guide" placeholder="https://shop.example.com/products/linen-shirt&#10;https://shop.example.com/products/linen-shorts?variant=123"></textarea>
+        <p class="hint" id="guide">Paste one HTTPS link per line or the email source. Use direct product links before your email platform adds tracking redirects.</p>
+        <p id="notice" role="status" hidden></p>
+        <section id="preview" hidden>
+          <h3>Review products <small>Optional offer checks</small></h3>
+          <div id="products"></div>
+        </section>
+        <div class="options">
+          <label>Shopper market
+            <select id="market">
+              <option value="">Store default</option><option value="GB">United Kingdom</option>
+              <option value="US">United States</option><option value="CA">Canada</option><option value="AU">Australia</option>
+              <option value="NZ">New Zealand</option><option value="IE">Ireland</option><option value="DE">Germany</option>
+              <option value="FR">France</option><option value="NL">Netherlands</option><option value="FI">Finland</option>
+              <option value="ES">Spain</option><option value="IT">Italy</option><option value="IN">India</option>
+            </select>
+          </label>
+          <label>Offer currency
+            <select id="currency"><option>GBP</option><option>USD</option><option>EUR</option><option>CAD</option><option>AUD</option><option>NZD</option><option>INR</option></select>
+          </label>
+          <label>Key sizes <small>Optional</small>
+            <input id="sizes" maxlength="120" placeholder="S, M, L" spellcheck="false">
+          </label>
+        </div>
+        <div class="bar submit">
+          <span class="hint">Free · No sign-up. Live checks contact the listed stores directly.</span>
+          <button type="submit" class="btn btn-primary" id="check">Check products →</button>
+        </div>
+        <p id="status" role="status" hidden></p>
+      </form>
+      <section id="results" aria-labelledby="report" hidden>
+        <div class="bar">
+          <h2 id="report" tabindex="-1">Campaign report</h2>
+          <button id="download" class="btn btn-secondary">Download CSV ↓</button>
+        </div>
+        <p id="checked" class="hint"></p>
+        <div id="counts"></div>
+        <p id="together" hidden></p>
+        <div id="rows"></div>
+        <p class="hint">These results reflect the Shopify catalogue at the time shown. Open each link to verify the landing page, redirects and checkout offers before sending.</p>
+      </section>
+      <details>
+        <summary>What does SendSafe check?</summary>
+        <p>SendSafe looks up the product handle at the store you enter. It checks whether Shopify lists each variant as available for sale. Some shops allow backorders. Quantity on hand, delivery dates, page loading and checkout aren’t verified.</p>
+        <p>Direct links containing <code>?variant=</code> use that variant’s price and availability. Size checks keep its colour and other options fixed. Without a variant, the check covers all colours and compares your advertised price with each available variant.</p>
+        <p>Enter a price without a currency symbol, or a minimum percentage off. Discounts use the store’s compare-at price. Coupon codes, automatic checkout discounts, shipping and currency conversions are outside this check. Choose the shopper market explicitly for regional links.</p>
+      </details>
+      <details>
+        <summary>How do sizes and matching sets work?</summary>
+        <p>Enter exact size labels separated by commas. For example, use <strong>S, M, L</strong> if the shop uses those labels. SendSafe ignores capitalisation. For multiple products it also lists sizes available across all of them. The same label can fit differently across products.</p>
+      </details>
+      <details>
+        <summary>Which links work and where does my data go?</summary>
+        <p>Use public Shopify links with <code>/products/</code> in the path. Email HTML is read as text in this tab. SendSafe extracts direct links from anchors and removes tracking parameters. Check the preview for skipped links and unfamiliar domains.</p>
+        <p>When you run a check, your browser asks the displayed shops for product details using the product handle and market. Your email, offer values and size preferences stay in your browser. A shop that blocks access or uses a custom storefront may need a manual check. See <a href="../../legal/site-privacy.html#hosting-fonts">site privacy</a>.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
