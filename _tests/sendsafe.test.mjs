@@ -26,6 +26,20 @@ test('direct URLs, email HTML, deduplication and removal of tracking parameters'
   assert.equal(extract(Array.from({length:6},(_,i)=>base+i).join('\n')).links.length,6);
 });
 
+test('commas inside tracking parameters keep the selected variant in plain text and HTML', () => {
+  const tracked = base + '?utm_content=a,b&variant=2';
+  for (const source of [tracked, '<a href="' + tracked.replace('&','&amp;') + '">Link</a>']) {
+    assert.deepEqual(extract(source),{links:[pin],skipped:0});
+  }
+  assert.deepEqual(extract(tracked + ', ' + base),{links:[pin,link],skipped:0});
+  assert.deepEqual(extract(base + ',' + tracked),{links:[link,pin],skipped:0});
+  assert.deepEqual(extract(tracked + '<p>Text</p>'),{links:[pin],skipped:0});
+  assert.deepEqual(extract(tracked + ',3'),{links:[],skipped:1});
+  const ambiguous = base + '?utm_content=a,https://example.com/promo&variant=2';
+  assert.deepEqual(extract(ambiguous),{links:[],skipped:1});
+  assert.deepEqual(extract('<a href="' + ambiguous + '">Link</a>'),{links:[pin],skipped:0});
+});
+
 test('mixed links and quoted attributes preserve order and ignore unrelated HTML', () => {
   const html = base + '\n<A title="Save > 20%" HREF="' + pin.href + '">Shirt</A>' +
     '<a title=\'See href="' + base + 'x"\' href=' + base + 'y>Buy</a>' +
@@ -104,4 +118,17 @@ test('absent products, rate limits and incomplete responses never become stock c
   await assert.rejects(lookup(link,'GB'),/not found/);
   await assert.rejects(lookup(link,'GB'),/busy/);
   await assert.rejects(lookup(link,'GB'),/complete result/);
+});
+
+test('variant data needs a boolean pagination flag even after a successful first page', async t => {
+  let pageInfo;
+  t.mock.method(globalThis,'fetch',async (_,init) => {
+    const {after} = JSON.parse(init.body).variables;
+    const variants = {nodes:shirt.variants.slice(after ? 1 : 0,after ? 3 : 1),
+      pageInfo:after ? pageInfo : {hasNextPage:true,endCursor:'first'}};
+    return {ok:true,json:async()=>({data:{product:{...shirt,variants}}})};
+  });
+  for (pageInfo of [undefined,{}, {hasNextPage:null}, {hasNextPage:0}, {hasNextPage:'false'}]) {
+    await assert.rejects(lookup(link,'GB'),/Missing variant information/);
+  }
 });

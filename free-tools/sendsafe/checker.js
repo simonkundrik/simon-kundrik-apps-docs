@@ -1,4 +1,4 @@
-import {extract, lookup, splitSizes, analyse, sharedSizes, csv} from './shopify.js?v=1.1';
+import {extract, lookup, splitSizes, analyse, sharedSizes, csv} from './shopify.js?v=1.1.1';
 
 const get = id => document.getElementById(id);
 function el(tag, text, style) {

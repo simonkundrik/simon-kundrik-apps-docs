@@ -19,9 +19,14 @@ export function productLink(raw) {
 function* candidates(text) {
   const tags = /<!--[\s\S]*?-->|<(\/?)([a-z][\w:-]*)(?=[\s/>])((?:[^<>"']|"[^"]*"|'[^']*')*)>/gi;
   let end = 0, inAnchor = false, raw = '';
-  function* plain(chunk) {
-    for (const token of chunk.split(/[\s,]+/)) {
-      if (/^https?:\/\//i.test(token)) yield token;
+  function* plain(chunk, mixed = true) {
+    for (const token of chunk.split(/,?\s+/)) {
+      if (!token || (mixed && !/^https?:\/\//i.test(token))) continue;
+      // Keep commas in tracking values. A second URL inside a query could
+      // be part of that value or another link, so count it as unsupported.
+      const query = token.search(/[?#]/);
+      if (query !== -1 && /,https?:\/\//i.test(token.slice(query))) yield null;
+      else yield* token.split(/,(?=https?:\/\/)/i);
     }
   }
   for (const tag of text.matchAll(tags)) {
@@ -44,7 +49,7 @@ function* candidates(text) {
       }
     }
   }
-  if (!end) yield* text.split(/[\s,]+/).filter(Boolean);
+  if (!end) yield* plain(text, false);
   else if (!raw && !inAnchor) yield* plain(text.slice(end));
 }
 
@@ -52,7 +57,7 @@ export function extract(text) {
   const links = new Map();
   let skipped = 0;
   for (const value of candidates(text)) {
-    if (!/^https:\/\//i.test(value)) { skipped++; continue; }
+    if (!value || !/^https:\/\//i.test(value)) { skipped++; continue; }
     try {
       const link = productLink(value);
       links.set(link.href, link);
@@ -87,11 +92,11 @@ export async function lookup(link, country, signal) {
     const product = json.data.product;
     if (product === null) throw Error('Product not found in this storefront or market. Check the link manually.');
     const {nodes, pageInfo} = product.variants;
-    if (!nodes.length || !pageInfo) throw Error('Missing variant information.');
+    if (!Array.isArray(nodes) || !nodes.length || typeof pageInfo?.hasNextPage !== 'boolean') throw Error('Missing variant information.');
     variants.push(...nodes);
     if (!pageInfo.hasNextPage) return {title:product.title, handle:product.handle, onlineStoreUrl:product.onlineStoreUrl,
       market:json.extensions?.context?.country, variants};
-    if (!pageInfo.endCursor || after === pageInfo.endCursor) break;
+    if (typeof pageInfo.endCursor !== 'string' || !pageInfo.endCursor || after === pageInfo.endCursor) break;
     after = pageInfo.endCursor;
   }
   throw Error('Incomplete variant list. Check the product manually.');
