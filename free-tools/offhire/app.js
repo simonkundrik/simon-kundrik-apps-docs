@@ -46,7 +46,10 @@ function update(showErrors=false) {
   reportText = '';
   const all = rows();
   const valid = [];
-  let firstError;
+  const tooLong = supplier().length > 120;
+  get('supplier-error').hidden = !tooLong;
+  get('supplier').setAttribute('aria-invalid',String(tooLong));
+  let firstError = tooLong && showErrors ? get('supplier') : null;
   all.forEach((row,index)=>{
     row.querySelector('.tag').textContent = String(index+1).padStart(2,'0');
     const remove = row.querySelector('.remove');
@@ -78,7 +81,7 @@ function update(showErrors=false) {
     fields(all[0]).some(f=>f.value!==(f.defaultValue ?? 'daily'));
   get('add').hidden = all.length>=maxLines;
   get('badge').textContent = sample ? 'Sample' : 'GBP';
-  const report = valid.length===all.length ? summarise(valid) : null;
+  const report = !tooLong && valid.length===all.length ? summarise(valid) : null;
   for (const key of ['above','actual','expected','below']) get(key).textContent = report ? money(report[key]) : '—';
   let status = showErrors ? 'Check the highlighted fields.' : 'Complete each line to see your totals. All amounts exclude VAT.';
   if (report) {
@@ -107,9 +110,12 @@ function render(report) {
     const heading = element('div','','bar');
     heading.append(element('h3',line.name),element('strong',resultLabel(line),line.review?'flag':'match'));
     article.append(heading);
-    const reference = [line.reference && 'Off-hire reference '+line.reference,line.collected && 'Collected '+dateLabel(line.collected)].filter(Boolean).join(' · ');
+    // An explicit empty collection field distinguishes a date-like reference from older combined lines.
     const details = [
-      period(line),reference,plans[line.plan]+' · Quantity '+line.quantity,
+      period(line),
+      line.reference && 'Off-hire reference '+line.reference,
+      line.collected ? 'Collected: '+dateLabel(line.collected) : line.reference && 'Collected: not recorded',
+      plans[line.plan]+' · Quantity '+line.quantity,
       'Expected hire · '+line.agreed.formula,
       'Invoiced hire · '+money(line.actual),finding(line)
     ].filter(Boolean);

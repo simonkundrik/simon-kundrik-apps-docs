@@ -19,7 +19,7 @@
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
-  <script type="module" src="app.js?v=11"></script>
+  <script type="module" src="app.js?v=12"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -52,9 +52,10 @@
           </div>
           <p class="hint">Use hire charges only. Leave out VAT, delivery, fuel, damage cover and other extras.</p>
           <div class="pair">
-            <label>Supplier <small>Optional</small><input id="supplier" maxlength="90" placeholder="Company name"></label>
+            <label>Supplier <small>Optional, up to 120 characters</small><input id="supplier" aria-describedby="supplier-error" placeholder="Company name"></label>
             <label>Invoice number <small>Optional</small><input id="invoice" maxlength="60" placeholder="INV-1042"></label>
           </div>
+          <p class="error" id="supplier-error" role="alert" hidden>Shorten the supplier name to 120 characters or fewer. Keep any branch ID.</p>
           <div id="lines"></div>
           <button type="button" id="add" class="link">+ Add equipment</button>
         </div>
