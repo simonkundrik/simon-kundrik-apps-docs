@@ -101,6 +101,9 @@ dd { margin: 0; font: 700 15px var(--font-mono); text-align: right; }
 #breakdown p:last-child { font-weight: 600; }
 textarea { height: auto; resize: vertical; line-height: 1.55; padding: 14px; }
 #feedback:empty { margin: 0; }
+#query-lines { border: 0; margin-top: 12px; padding: 0; }
+#choices label { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
+#choices input { flex: none; width: 20px; height: 20px; padding: 0; margin: 0; cursor: pointer; }
 .help { border-bottom: 1px solid var(--quiet); padding: 5px 0; }
 .help summary { font-size: 17px; }
 .help p { max-width: 80ch; }

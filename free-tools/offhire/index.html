@@ -13,13 +13,13 @@
   <link rel="icon" href="../../assets/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=25">
-  <link rel="stylesheet" href="offhire.css">
+  <link rel="stylesheet" href="offhire.css?v=11">
   <link rel="stylesheet" href="pack.css">
   <link rel="stylesheet" href="../early-access.css">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=11"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -90,7 +90,12 @@
             <h3><label for="draft">Supplier email draft</label></h3>
             <button type="button" class="link" id="copy">Copy draft</button>
           </div>
-          <p class="hint">Review the draft and attach any relevant confirmation yourself. It includes only flagged lines.</p>
+          <fieldset id="query-lines">
+            <legend>Lines to query</legend>
+            <p class="hint">Choose which flagged lines to include in the email. The downloaded report keeps the full invoice breakdown.</p>
+            <div id="choices"></div>
+          </fieldset>
+          <p class="hint">Review the draft and attach any relevant confirmation yourself.</p>
           <textarea id="draft" readonly rows="10"></textarea>
           <p id="feedback" role="status"></p>
         </div>
