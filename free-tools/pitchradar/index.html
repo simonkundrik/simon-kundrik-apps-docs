@@ -13,7 +13,7 @@
   <link rel="icon" href="../../assets/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=22">
-  <link rel="stylesheet" href="pitch.css">
+  <link rel="stylesheet" href="pitch.css?v=2">
   <link rel="stylesheet" href="../early-access.css">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
@@ -30,7 +30,10 @@
           <a href="../../index.html#free-tools">← Free Tools</a>
           <h1>PitchRadar</h1>
           <p>Find a UK market for your stall. Compare trading days and pitch fees, then see how many sales you need to break even.</p>
-          <a class="ea-jump" href="#early-access">Pricing &amp; early access ↓</a>
+          <div class="pitch-offers">
+            <a class="ea-jump" href="#market-trader-pack">Market Trader Pack · £9.99 ↓</a>
+            <a class="ea-jump" href="#early-access">PitchRadar Pro early access ↓</a>
+          </div>
         </div>
         <img src="market.svg" alt="" width="320" height="200">
       </div>
@@ -91,6 +94,25 @@
           <div id="summary" aria-live="polite"></div>
         </div>
         <p class="hint">Estimates cover one trading day before tax. Include packaging and payment fees in the cost per sale, and any staffing, equipment or power charges in fixed costs. Check the pitch quote with the organiser.</p>
+      </section>
+      <section id="market-trader-pack" aria-labelledby="pack-title">
+        <img src="market-trader-pack.png" alt="" width="1400" height="1400" loading="lazy">
+        <div>
+          <p class="pack-label">Offline download · £9.99 one-off</p>
+          <h2 id="pack-title">Market Trader Pack</h2>
+          <p>Which pitch is worth booking again? Take your shortlist from the first enquiry to the final count of what you sold.</p>
+          <ul>
+            <li><strong>Plan your diary.</strong> Import a PitchRadar shortlist CSV or add your own markets. Track application deadlines, replies and trading dates.</li>
+            <li><strong>Decide what to pack.</strong> Compare profit on quiet, typical and busy days. Record stock packed and sold, then check actual profit against your forecast.</li>
+            <li><strong>Take a paper copy.</strong> Print a comparison or individual pitch sheet and use the six-page PDF guide on market day.</li>
+          </ul>
+          <div class="actions">
+            <a id="pack-buy" class="btn btn-primary" href="https://payhip.com/buy?link=YnPb1" target="_blank" rel="noopener noreferrer">Buy for £9.99 ↗</a>
+            <a href="sample.pdf" target="_blank" rel="noopener noreferrer">Preview a guide page (PDF) ↗</a>
+          </div>
+          <p class="hint">Payhip opens in a new tab. After payment, extract the ZIP on your computer and open the HTML planner in a desktop browser. Save and reopen plans as JSON files or export results as CSV.</p>
+          <p class="hint">The directory and calculator stay free. The pack has no subscription, live updates or alerts. <a href="../../legal/site-privacy.html#billing-refunds">Payment and download help</a></p>
+        </div>
       </section>
       <section id="early-access" data-plan="pitchradar">
         <p>Interested in PitchRadar Pro? <a href="mailto:support@kundrikapps.co.uk?subject=%5BEarly%20access%5D%20PitchRadar%20Pro">Request early access by email</a>. Joining is free.</p>
