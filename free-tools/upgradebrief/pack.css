@@ -1,0 +1,26 @@
+.brief-offers { display: flex; flex-wrap: wrap; column-gap: 22px; }
+#client-report-pack {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  gap: clamp(18px,3vw,36px);
+  align-items: center;
+  margin: 28px 5px 28px 0;
+  padding: clamp(16px,3vw,28px);
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  box-shadow: 5px 5px var(--lift);
+  scroll-margin-top: 100px;
+  overflow-wrap: anywhere;
+}
+#client-report-pack img { width: 100%; height: auto; border: 2px solid var(--edge); }
+#client-report-pack h2 { font: 800 clamp(20px,2.4vw,26px)/1.25 var(--font-display); margin: 0; letter-spacing: -.025em; }
+#client-report-pack .pack-label { display: inline-block; background: #a8d8ff; color: #141518; padding: 6px 10px; font: 700 14px/1.4 var(--font-mono); margin: 0 0 14px; }
+#client-report-pack ul { padding-left: 20px; }
+#client-report-pack li { margin-bottom: 8px; }
+#client-report-pack .actions { gap: 16px 20px; margin: 22px 0 18px; }
+#client-report-pack .hint { margin: 10px 0 0; }
+#client-report-pack a:not(.btn):not(:hover) { color: var(--accent); text-decoration-color: currentColor; }
+@media(max-width: 800px) {
+  #client-report-pack { grid-template-columns: minmax(0,1fr); }
+  #client-report-pack img { width: min(100%, 290px); justify-self: center; }
+}
