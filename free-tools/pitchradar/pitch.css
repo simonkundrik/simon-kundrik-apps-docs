@@ -31,6 +31,7 @@ main {
 .intro a { font: bold 13px var(--font-mono); color: #141518; text-transform: uppercase; }
 .intro h1 { margin: 12px 0; font: 800 clamp(30px, 5.5vw, 66px)/1.04 var(--font-display); letter-spacing: -.045em; }
 .intro p { margin: 0; max-width: 56ch; font-size: clamp(16px, 1.65vw, 19px); line-height: 1.42; font-weight: 500; }
+.pitch-offers { display: flex; flex-wrap: wrap; column-gap: 22px; }
 .bench { padding-block: 26px 60px; }
 .bench button { cursor: pointer; }
 .bench button:disabled { opacity: .55; cursor: default; }
@@ -46,7 +47,7 @@ main {
 }
 #switcher button[aria-pressed="true"] { background: #7024dc; color: white; box-shadow: 3px 3px var(--lift); }
 #switcher button:hover, .save:hover { text-decoration: underline; text-underline-offset: 3px; }
-#filters, #calculator, .market, .empty {
+#filters, #calculator, .market, .empty, #market-trader-pack {
   background: var(--paper);
   margin-right: 5px;
   padding: 22px;
@@ -111,6 +112,29 @@ input::placeholder { color: var(--quiet); }
 .big { display: block; font: 700 clamp(24px,3vw,36px) var(--font-mono); margin: 12px 0; }
 .metric { border-top: 1px solid; padding: 7px 0; }
 .metric strong { font-family: var(--font-mono); }
+#market-trader-pack {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+  margin-top: 28px;
+  scroll-margin-top: 100px;
+  overflow-wrap: anywhere;
+}
+#market-trader-pack img { width: 100%; height: auto; border: 2px solid var(--edge); }
+.pack-label {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 10px;
+  font: 700 14px/1.4 var(--font-mono);
+  background: var(--teal);
+  color: #141518;
+}
+#market-trader-pack ul { padding-left: 20px; }
+#market-trader-pack li { margin-bottom: 8px; }
+#market-trader-pack .actions { gap: 16px 20px; margin: 22px 0 18px; }
+#market-trader-pack .hint { margin: 10px 0 0; }
+#market-trader-pack a:not(.btn):not(:hover) { color: var(--accent); text-decoration-color: currentColor; }
 details { margin-top: 28px; padding: 12px 0; border-block: 1px solid var(--quiet); }
 summary { font-size: 17px; font-weight: 700; cursor: pointer; }
 details p { max-width: 80ch; }
@@ -121,7 +145,8 @@ details p { max-width: 80ch; }
   .intro img { width: 25%; }
 }
 @media(max-width: 780px) {
-  #list, .calc-grid { grid-template-columns: minmax(0,1fr); }
+  #list, .calc-grid, #market-trader-pack { grid-template-columns: minmax(0,1fr); }
+  #market-trader-pack img { width: min(100%, 290px); justify-self: center; }
   .market .link { margin-left: auto; }
   .intro h1 { font-size: clamp(27px,5.4vw,41px); }
 }
@@ -133,7 +158,7 @@ details p { max-width: 80ch; }
   #switcher { display: grid; grid-template-columns: 1fr 1fr; }
   #switcher button { font-size: 14px; padding: 10px 5px; }
   #calc { grid-column: span 2; }
-  #filters, .market, #calculator, #summary { padding: 15px; }
+  #filters, .market, #calculator, #summary, #market-trader-pack { padding: 15px; }
   .filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .bar, .actions { gap: 9px; }
   #results-bar .actions { width: 100%; }
