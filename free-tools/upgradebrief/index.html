@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+  <title>UpgradeBrief | Free changelog comparison &amp; upgrade checklist | Kundrik Apps</title>
+  <meta name="description" content="Compare two Markdown or text changelogs, or select a release range. Review breaking changes, fixes and deprecations and export a Markdown upgrade checklist.">
+  <link rel="canonical" href="https://kundrikapps.co.uk/free-tools/upgradebrief/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=24">
+  <link rel="stylesheet" href="brief.css">
+  <script defer src="../../nav.js?v=15"></script>
+  <script defer src="../../theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header data-root="../../"></header>
+  <main id="main-content">
+    <div class="intro">
+      <div class="wrap">
+        <div>
+          <a href="../../index.html#free-tools">← Free Tools</a>
+          <h1>UpgradeBrief</h1>
+          <p>See what changed since your last upgrade. Review new features, fixes and breaking changes, then take a checklist with you.</p>
+        </div>
+        <img src="upgrade.svg" alt="" width="320" height="200">
+      </div>
+    </div>
+    <div class="wrap bench">
+      <noscript>Enable JavaScript to compare changelogs locally.</noscript>
+      <form id="checker" autocomplete="off">
+        <div class="bar">
+          <h2>Compare releases</h2>
+          <div class="actions">
+            <button type="button" id="sample" class="link">Try sample data</button>
+            <button type="button" id="clear" class="link">Reset</button>
+          </div>
+        </div>
+        <div class="modes" role="group" aria-label="Comparison mode">
+          <button type="button" id="two" aria-pressed="true">Two changelogs</button>
+          <button type="button" id="single" aria-pressed="false">One release history</button>
+        </div>
+        <div class="pair" id="inputs">
+          <div class="source" id="current-box">
+            <label for="current"><b>01</b> Current release</label>
+            <p class="hint">The version you have now</p>
+            <textarea id="current" maxlength="1000000" spellcheck="false" placeholder="## [1.0.0]&#10;### Added&#10;- Export reports as CSV"></textarea>
+            <div class="filebar">
+              <button type="button" class="file" id="choose-current">Choose file</button>
+              <input type="file" hidden id="file-current" accept=".md,.markdown,.txt,text/plain,text/markdown">
+              <span class="hint" id="label-current">or drop it here</span>
+            </div>
+          </div>
+          <div class="source" id="target-box">
+            <label for="target" id="target-label"><b>02</b> Target release</label>
+            <p class="hint" id="target-note">Include any releases you skipped</p>
+            <textarea id="target" maxlength="1000000" spellcheck="false" placeholder="## [2.0.0]&#10;### Breaking changes&#10;- Replace the old export format"></textarea>
+            <div class="filebar">
+              <button type="button" class="file" id="choose-target">Choose file</button>
+              <input type="file" hidden id="file-target" accept=".md,.markdown,.txt,text/plain,text/markdown">
+              <span class="hint" id="label-target">or drop it here</span>
+            </div>
+          </div>
+        </div>
+        <div class="pair" id="range" hidden>
+          <label>Installed version<select id="start"></select></label>
+          <label>Target version<select id="end"></select></label>
+        </div>
+        <p class="hint" id="format">Paste text or choose UTF-8 Markdown or TXT files up to 1 MB each. Your notes stay in this tab.</p>
+        <div class="bar submit">
+          <label class="tick"><input type="checkbox" id="hide" checked> Hide leading Jira issue keys</label>
+          <button class="btn btn-primary" type="submit" id="compare">Build brief →</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </form>
+      <section id="results" aria-labelledby="title" hidden>
+        <div class="bar">
+          <h2 id="title" tabindex="-1">Upgrade brief</h2>
+          <div class="actions">
+            <button id="copy" class="link">Copy Markdown</button>
+            <button id="download" class="btn btn-secondary">Download .md ↓</button>
+          </div>
+        </div>
+        <p id="feedback" role="status" hidden></p>
+        <div id="stats"></div>
+        <p id="warning" hidden></p>
+        <div id="checklist"></div>
+        <div id="groups"></div>
+        <button id="more" class="link" hidden>Show more changes</button>
+        <p class="hint">Headings and wording determine the categories. Check the original notes for additional steps, links and commands. Review names and internal details before sharing your report.</p>
+      </section>
+      <details>
+        <summary>Which formats work?</summary>
+        <p>Use Markdown from the <a href="../../jira-release-notes-generator/support.html">Jira Release Notes Generator</a>, a Keep a Changelog file or plain text with one change per line. You can paste notes directly. Use a heading such as <code>## [1.4.0] - 2026-10-12</code> or <code># Release v2.1</code> for each version.</p>
+        <p>Sections such as Added, Fixed, Deprecated, Removed, Breaking changes and Required actions help organise the brief. Nested descriptions stay with their parent item. The checker skips fenced code and Unreleased sections.</p>
+      </details>
+      <details>
+        <summary>How are releases compared?</summary>
+        <p>For two files with different version headings, the newest version in each file sets the endpoints. UpgradeBrief reads the target file after the installed version, up to and including the target. Supply the full history to include intermediate releases. With one history, choose both versions yourself.</p>
+        <p>Without distinct version headings, the checker compares text entries after cleaning up spacing and basic Markdown. It includes new and revised entries. A missing entry alone does not mean a feature was removed.</p>
+        <p>Breaking changes, removed features and required actions become checklist items. Checkboxes record your review in the exported Markdown. Nothing is uploaded or saved between visits.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>© 2026 KUNDRIK APPS</span><div class="footer-links"><a href="../../index.html#free-tools">Free Tools</a><a href="../../legal/site-privacy.html">Site privacy</a><a href="mailto:support@kundrikapps.co.uk">Support</a></div></div></footer>
+</body>
+</html>
