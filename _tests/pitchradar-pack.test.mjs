@@ -9,11 +9,9 @@ const page = read(base + 'index.html').toString();
 
 test('PitchRadar keeps free tools and proposed Pro separate from the one-off pack', () => {
   const home = read('index.html').toString();
-  for (const anchor of ['early-access']) {
-    assert.ok(home.includes('href="' + base + '#' + anchor + '"'));
-    assert.ok(page.includes('href="#' + anchor + '"'));
-    assert.ok(page.includes('id="' + anchor + '"'));
-  }
+  assert.ok(home.includes('href="' + base + '#market-trader-pack"'));
+  assert.ok(page.includes('href="#early-access"'));
+  assert.ok(page.includes('id="early-access"'));
   for (const id of ['directory', 'saved', 'export', 'calculator']) {
     assert.ok(page.includes('id="' + id + '"'));
   }
@@ -23,7 +21,7 @@ test('PitchRadar keeps free tools and proposed Pro separate from the one-off pac
   assert.match(read('legal/site-privacy.html').toString(), /PitchRadar Market Trader Pack/);
 });
 
-test('PitchRadar keeps the old bookmark for order help without offering a checkout', () => {
+test('PitchRadar keeps the preview and order help without offering a checkout', () => {
   assert.match(page, /id="market-trader-pack"/);
   assert.doesNotMatch(page, /payhip[.]com|pack-buy|[.]zip/i);
 });

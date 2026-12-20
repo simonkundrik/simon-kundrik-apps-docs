@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=23">
   <link rel="stylesheet" href="venue.css?v=3">
-  <link rel="stylesheet" href="../early-access.css?v=2">
+  <link rel="stylesheet" href="../early-access.css?v=3">
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
   <script type="module" src="app.js?v=3"></script>
@@ -65,11 +65,18 @@
           <table><thead></thead><tbody></tbody><tfoot></tfoot></table>
         </div>
       </section>
-      <aside id="decision-pack" class="pack-paused">
-        <strong>Wedding Decision Pack</strong>
-        <p>Sales are paused while we develop this pack. You can still use the free tool above.</p>
-        <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
-      </aside>
+      <section id="decision-pack" class="pack-preview" aria-labelledby="pack-title">
+        <div class="pack-heading">
+          <h2 id="pack-title">Wedding Decision Pack</h2>
+          <span class="pack-status">In development</span>
+        </div>
+        <p>We’re building a planner to compare more than three venues, save quotes and track deposits and upcoming payments.</p>
+        <p class="pack-note">This pack is unavailable for purchase. You can compare three venues and see how guest numbers affect the cost for free today.</p>
+        <div class="pack-links">
+          <a href="#main-content">Try the free calculator &uarr;</a>
+          <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
+        </div>
+      </section>
       <details>
         <summary>How does VenueMath calculate the total?</summary>
         <p>Use a single guest list and one average food and drinks rate per venue. For a package, enter the full package as the base price, the guests it includes and the rates for additional guests. A minimum billed headcount can increase the number you pay for.</p>

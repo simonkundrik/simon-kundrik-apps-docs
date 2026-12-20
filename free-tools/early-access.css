@@ -117,14 +117,43 @@
 }
 @media print { #early-access, .intro .ea-jump { display: none !important; } }
 
-/* Keep old pack bookmarks useful without promoting the paused downloads. */
-#main-content .pack-paused { display: none; }
-#main-content .pack-paused:target {
+/* Pack status and free-tool links follow the ShiftProof preview. */
+#main-content .pack-preview {
   display: block;
-  margin: 24px 0;
-  padding: 20px;
-  border: 1px solid currentColor;
   scroll-margin-top: 100px;
-  line-height: 1.5;
+  margin: 26px 5px 30px 0;
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--paper, white);
+  color: var(--edge, #141518);
+  border: 2px solid currentColor;
+  box-shadow: 5px 5px var(--lift, #141518);
+  font: 16px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
 }
-#main-content .pack-paused a { color: inherit; text-decoration: underline; }
+#main-content .pack-heading, #main-content .pack-preview .pack-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.pack-heading { justify-content: space-between; }
+#main-content .pack-preview h2 {
+  margin: 0;
+  font: 800 clamp(18px, 1.7vw, 23px)/1.25 var(--font-display);
+}
+.pack-status {
+  padding: 3px 9px;
+  color: #141518;
+  background: var(--teal);
+  text-transform: uppercase;
+  font: 700 13px/1.45 var(--font-mono);
+}
+#main-content .pack-preview p { max-width: 78ch; margin: 12px 0; }
+#main-content .pack-preview .pack-note { font-size: 14px; color: var(--quiet, inherit); }
+#main-content .pack-preview .pack-links a {
+  color: var(--accent, currentColor);
+  font: 700 15px/1.45 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media print { #main-content .pack-preview { display: none !important; } }

@@ -10,7 +10,7 @@ test('SendSafe keeps its free workflow and Pro preview while pack sales are paus
   for(const fragment of ['id="form"','id="download"','id="check"','id="early-access"','href="#early-access"','id="campaign-check-pack"']){
     assert.ok(page.includes(fragment),fragment);
   }
-  assert.ok(read('index.html').includes('href="'+base+'#early-access"'));
+  assert.ok(read('index.html').includes('href="'+base+'#campaign-check-pack"'));
   assert.doesNotMatch(page,/href="[^"]*\.zip/i);
   const cover = readFileSync(new URL('../'+base+'cover.png',import.meta.url));
   assert.equal(cover.subarray(1,4).toString(),'PNG');

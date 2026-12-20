@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../styles.css?v=21">
   <link rel="stylesheet" href="sendsafe.css">
   <link rel="stylesheet" href="pack.css">
-  <link rel="stylesheet" href="../early-access.css?v=2">
+  <link rel="stylesheet" href="../early-access.css?v=3">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
@@ -94,11 +94,18 @@
         <div id="rows"></div>
         <p class="hint">These results reflect the Shopify catalogue at the time shown. Open each link to verify the landing page, redirects and checkout offers before sending.</p>
       </section>
-      <aside id="campaign-check-pack" class="pack-paused">
-        <strong>Campaign Check Pack</strong>
-        <p>Sales are paused while we develop this pack. You can still use the free tool above.</p>
-        <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
-      </aside>
+      <section id="campaign-check-pack" class="pack-preview" aria-labelledby="pack-title">
+        <div class="pack-heading">
+          <h2 id="pack-title">Campaign Check Pack</h2>
+          <span class="pack-status">In development</span>
+        </div>
+        <p>We’re developing a way to save a Shopify campaign and check it again before sending, so you can spot changes in prices and available sizes.</p>
+        <p class="pack-note">This pack is unavailable for purchase. You can check up to five products for free today.</p>
+        <div class="pack-links">
+          <a href="#main-content">Try the free checker &uarr;</a>
+          <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
+        </div>
+      </section>
       <section id="early-access" data-plan="sendsafe">
         <p>Interested in SendSafe Pro? <a href="mailto:support@kundrikapps.co.uk?subject=%5BEarly%20access%5D%20SendSafe%20Pro">Request early access by email</a>. Joining is free.</p>
       </section>

@@ -8,7 +8,7 @@ test('Invoice Drift keeps its free workflow and Pro preview while pack sales are
   const home=read('index.html');
   const page=read(path+'index.html');
   for(const token of ['id="checker"','id="billed"','id="current"','id="download"','id="billing-review-pack"','data-plan="invoice-drift"','href="#early-access"']) assert.ok(page.includes(token),token);
-  for(const suffix of ['','#early-access'])assert.ok(home.includes('href="'+path+suffix+'"'));
+  for(const suffix of ['','#billing-review-pack'])assert.ok(home.includes('href="'+path+suffix+'"'));
   assert.doesNotMatch(page,/href="[^"]*\.zip/i);
   const sample=read(path+'sample.html');
   assert.match(sample,/GBP 85\.00/);
