@@ -9,26 +9,24 @@ const prices = {
   pitchradar:'£4.99', venuemath:'£9.99', upgradebrief:'£15'
 };
 
-test('each tool keeps a direct free link plus a separate offer link',()=>{
+test('each free tool remains available and proposed subscriptions stay separate',()=>{
   const index = read('index.html');
   assert.deepEqual(Object.keys(plans).sort(),Object.keys(prices).sort());
   for (const slug of Object.keys(prices)) {
     const base = 'free-tools/'+slug+'/';
     assert.ok(index.includes('href="'+base+'"'));
-    const anchor = slug==='venuemath' ? 'decision-pack' : 'early-access';
-    assert.ok(index.includes('href="'+base+'#'+anchor+'"'));
     const doc = read(base+'index.html');
     if (slug==='venuemath') {
-      assert.ok(doc.includes('href="#decision-pack"'));
-      assert.ok(doc.includes('id="pack-buy"'));
+      assert.doesNotMatch(doc,/pack-buy|payhip[.]com/i);
       assert.ok(!doc.includes('data-plan="venuemath"'));
       continue;
     }
+    assert.ok(index.includes('href="'+base+'#early-access"'));
     assert.equal(doc.split('id="early-access"').length,2);
     assert.ok(doc.includes('data-plan="'+slug+'"'));
     assert.ok(doc.includes('href="#early-access"'));
     assert.ok(doc.includes('src="../early-access.js"'));
-    assert.ok(doc.includes('href="../early-access.css"'));
+    assert.ok(doc.includes('href="../early-access.css?v=2"'));
     assert.ok(doc.includes('mailto:'+inbox+'?subject='+encodeURIComponent(registration(slug).subject)));
   }
   assert.ok(read('legal/site-privacy.html').includes('id="early-access"'));
@@ -74,4 +72,17 @@ test('unrecognised preferences and free tool contents cannot enter the request',
   for (const slug of Object.keys(plans)) {
     assert.deepEqual(registration(slug,'INV-001 customer@example.org\r\n&cc=someone@example.org'),registration(slug));
   }
+});
+
+test('all six digital packs stay off sale, including former direct purchase links',()=>{
+  const index = read('index.html');
+  assert.doesNotMatch(index,/href="[^"]*#[\w-]+-pack"|payhip[.]com|pack-buy/i);
+  for (const slug of Object.keys(prices)) {
+    const page = read('free-tools/'+slug+'/index.html');
+    assert.match(page,/class="pack-paused"/);
+    assert.match(page,/Sales are paused/);
+    assert.match(page,/site-privacy[.]html#billing-refunds/);
+    assert.doesNotMatch(page,/payhip[.]com|pack-buy|buy for|href="#[\w-]+-pack"|one-off<|href="[^"]*[.]zip/i);
+  }
+  assert.match(read('legal/site-privacy.html'),/Sales of all six digital packs are paused/);
 });

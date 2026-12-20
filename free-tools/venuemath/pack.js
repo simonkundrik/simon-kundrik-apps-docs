@@ -1,5 +1,5 @@
-// Public Payhip product identifier. The paid ZIP stays in Payhip.
-export const productKey = 'IubNX';
+// No checkout for the paused pack, including older pages that still load this module.
+export const productKey = null;
 
 export function payhipCheckout(key) {
   if (typeof key !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(key)) return null;

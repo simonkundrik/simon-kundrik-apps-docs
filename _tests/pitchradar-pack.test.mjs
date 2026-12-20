@@ -9,7 +9,7 @@ const page = read(base + 'index.html').toString();
 
 test('PitchRadar keeps free tools and proposed Pro separate from the one-off pack', () => {
   const home = read('index.html').toString();
-  for (const anchor of ['market-trader-pack', 'early-access']) {
+  for (const anchor of ['early-access']) {
     assert.ok(home.includes('href="' + base + '#' + anchor + '"'));
     assert.ok(page.includes('href="#' + anchor + '"'));
     assert.ok(page.includes('id="' + anchor + '"'));
@@ -17,26 +17,18 @@ test('PitchRadar keeps free tools and proposed Pro separate from the one-off pac
   for (const id of ['directory', 'saved', 'export', 'calculator']) {
     assert.ok(page.includes('id="' + id + '"'));
   }
-  assert.match(home, /Market Trader Pack · £9\.99/);
-  assert.match(page, /£9\.99 one-off/);
   assert.equal(plans.pitchradar.price, '£4.99');
   assert.equal(plans.pitchradar.period, 'per month');
   assert.match(page, /href="\.\.\/\.\.\/legal\/site-privacy\.html#billing-refunds"/);
   assert.match(read('legal/site-privacy.html').toString(), /PitchRadar Market Trader Pack/);
 });
 
-test('PitchRadar checkout opens Payhip without passing the shortlist or exposing the ZIP', () => {
-  const buy = page.match(/<a id="pack-buy"[^>]+>/)?.[0];
-  assert.ok(buy);
-  assert.match(buy, /href="https:\/\/payhip\.com\/buy\?link=[A-Za-z0-9_-]+"/);
-  assert.doesNotMatch(buy, /link=(?:PITCHKEY|IubNX)"/);
-  assert.match(buy, /target="_blank" rel="noopener noreferrer"/);
-  assert.doesNotMatch(page, /(?:href|src)="[^"]*\.zip/i);
+test('PitchRadar keeps the old bookmark for order help without offering a checkout', () => {
+  assert.match(page, /id="market-trader-pack"/);
+  assert.doesNotMatch(page, /payhip[.]com|pack-buy|[.]zip/i);
 });
 
-test('the PitchRadar cover and sample are available without a purchase', () => {
-  assert.match(page, /href="sample\.pdf"/);
-  assert.match(page, /src="market-trader-pack\.png"/);
+test('the PitchRadar cover and sample files are preserved', () => {
   assert.equal(read(base + 'sample.pdf').subarray(0, 5).toString(), '%PDF-');
   const cover = read(base + 'market-trader-pack.png');
   assert.equal(cover.subarray(1, 4).toString(), 'PNG');

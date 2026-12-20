@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../styles.css?v=24">
   <link rel="stylesheet" href="brief.css">
   <link rel="stylesheet" href="pack.css">
-  <link rel="stylesheet" href="../early-access.css">
+  <link rel="stylesheet" href="../early-access.css?v=2">
   <script type="module" src="../early-access.js"></script>
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
@@ -32,7 +32,6 @@
           <h1>UpgradeBrief</h1>
           <p>See what changed since your last upgrade. Review new features, fixes and breaking changes, then take a checklist with you.</p>
           <div class="brief-offers">
-            <a class="ea-jump" href="#client-report-pack">Client Report Pack · £15 ↓</a>
             <a class="ea-jump" href="#early-access">UpgradeBrief Pro early access ↓</a>
           </div>
         </div>
@@ -102,25 +101,11 @@
         <button id="more" class="link" hidden>Show more changes</button>
         <p class="hint">Headings and wording determine the categories. Check the original notes for additional steps, links and commands. Review names and internal details before sharing your report.</p>
       </section>
-      <section id="client-report-pack" aria-labelledby="pack-title">
-        <img src="cover.png" alt="" width="1400" height="1400" loading="lazy">
-        <div>
-          <p class="pack-label">Offline download · £15 one-off</p>
-          <h2 id="pack-title">Client Report Pack</h2>
-          <p>Give each client an upgrade report that covers the features they use and the work their team needs to do.</p>
-          <ul>
-            <li><strong>Track versions.</strong> Import one Markdown or text release history and compare installed and target versions for up to 100 clients per workspace.</li>
-            <li><strong>Tailor the brief.</strong> Select modules, exclude internal items, edit wording and assign actions with owners, due dates and status.</li>
-            <li><strong>Share a branded report.</strong> Add your company name, colour and contact details. Download a standalone HTML report or print to PDF.</li>
-          </ul>
-          <div class="actions">
-            <a id="pack-buy" class="btn btn-primary" href="https://payhip.com/buy?link=26wHZ" target="_blank" rel="noopener noreferrer">Buy for £15 ↗</a>
-            <a href="sample.html" target="_blank" rel="noopener noreferrer">Preview a client report ↗</a>
-          </div>
-          <p class="hint">Payhip opens in a new tab. After payment, extract the ZIP and open the HTML app in a desktop browser. Includes a practice changelog and quick-start instructions. Save and reopen your private workspace as JSON.</p>
-          <p class="hint">The free checker stays available. The pack has no subscription, Jira connection or live sync. Review reports before sharing. <a href="../../legal/site-privacy.html#billing-refunds">Payment and download help</a></p>
-        </div>
-      </section>
+      <aside id="client-report-pack" class="pack-paused">
+        <strong>Client Report Pack</strong>
+        <p>Sales are paused while we develop this pack. You can still use the free tool above.</p>
+        <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
+      </aside>
       <section id="early-access" data-plan="upgradebrief">
         <p>Interested in UpgradeBrief Pro? <a href="mailto:support@kundrikapps.co.uk?subject=%5BEarly%20access%5D%20UpgradeBrief%20Pro">Request early access by email</a>. Joining is free.</p>
       </section>

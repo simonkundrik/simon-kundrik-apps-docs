@@ -6,11 +6,9 @@ const read = path=>readFileSync(new URL('../'+path,import.meta.url));
 const base='free-tools/upgradebrief/';
 const page=read(base+'index.html').toString();
 
-test('UpgradeBrief offers the £15 download separately from free checks and monthly Pro',()=>{
-  assert.ok(read('index.html').toString().includes('href="'+base+'#client-report-pack"'));
-  for (const token of ['id="checker"','id="download"','id="early-access"','id="client-report-pack"','£15 one-off','href="sample.html"','href="pack.css"','src="cover.png"']) assert.ok(page.includes(token));
+test('UpgradeBrief keeps its free workflow and Pro preview while pack sales are paused',()=>{
+  for (const token of ['id="checker"','id="download"','id="early-access"','id="client-report-pack"']) assert.ok(page.includes(token));
   assert.equal(plans.upgradebrief.period,'per month');
-  assert.ok(page.includes('href="https://payhip.com/buy?link=26wHZ" target="_blank" rel="noopener noreferrer"'));
   assert.doesNotMatch(page,/href="[^"]*\.zip/i);
 });
 test('UpgradeBrief preview is static and separated from the paid app',()=>{

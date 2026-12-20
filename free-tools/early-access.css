@@ -116,3 +116,15 @@
   #ea-manual #ea-subject { height: 6.2em; }
 }
 @media print { #early-access, .intro .ea-jump { display: none !important; } }
+
+/* Keep old pack bookmarks useful without promoting the paused downloads. */
+#main-content .pack-paused { display: none; }
+#main-content .pack-paused:target {
+  display: block;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid currentColor;
+  scroll-margin-top: 100px;
+  line-height: 1.5;
+}
+#main-content .pack-paused a { color: inherit; text-decoration: underline; }

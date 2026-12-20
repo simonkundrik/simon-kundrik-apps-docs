@@ -14,8 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=23">
   <link rel="stylesheet" href="venue.css?v=3">
-  <link rel="stylesheet" href="../early-access.css">
-  <script type="module" src="pack.js?v=2"></script>
+  <link rel="stylesheet" href="../early-access.css?v=2">
   <script defer src="../../nav.js?v=15"></script>
   <script defer src="../../theme.js"></script>
   <script type="module" src="app.js?v=3"></script>
@@ -30,7 +29,6 @@
           <a href="../../index.html#free-tools">← Free Tools</a>
           <h1>VenueMath</h1>
           <p>Compare up to three wedding venues. Move the guest slider to see how packages, minimum spends and extras change the total.</p>
-          <a class="ea-jump" href="#decision-pack">Wedding Decision Pack · £9.99 ↓</a>
         </div>
         <img src="venue.svg" alt="" width="320" height="200">
       </div>
@@ -67,26 +65,11 @@
           <table><thead></thead><tbody></tbody><tfoot></tfoot></table>
         </div>
       </section>
-      <section class="pack" id="decision-pack" aria-labelledby="pack-title">
-        <img src="decision-pack.png" alt="VenueMath viewing guide with a guest comparison, cost checklist and scorecard" width="1400" height="1400" loading="lazy">
-        <div>
-          <p class="pack-label">Digital download · £9.99 one-off</p>
-          <h2 id="pack-title">Wedding Decision Pack</h2>
-          <p>How much would ten more guests cost? Compare a longer shortlist, take the right questions to each viewing and see what’s left to pay.</p>
-          <ul>
-            <li><strong>Offline planner</strong> with saved quotes, guest scenarios and printable comparisons for more than three venues.</li>
-            <li><strong>Personalised questions</strong> based on your quotes, plus a wedding budget, deposit and payment tracker.</li>
-            <li><strong>Seven-page PDF guide</strong> with a cost checklist, viewing scorecard, payment sheet, three email templates and a final decision worksheet.</li>
-          </ul>
-          <div class="pack-links">
-            <a id="pack-buy" class="btn btn-primary" hidden target="_blank" rel="noopener noreferrer">Buy for £9.99 ↗</a>
-            <a href="sample.pdf" target="_blank" rel="noopener noreferrer">Preview a guide page (PDF) ↗</a>
-          </div>
-          <p class="hint" id="pack-status">Visit <a href="https://payhip.com/b/IubNX" target="_blank" rel="noopener noreferrer">VenueMath on Payhip</a> for checkout and download.</p>
-          <p class="hint"><a href="../../legal/site-privacy.html#billing-refunds" target="_blank" rel="noopener noreferrer">Payment and download help</a></p>
-          <p class="hint">One ZIP for a desktop browser. Extract it, open the HTML planner and save your plan locally. No subscription. The three-venue calculator stays free.</p>
-        </div>
-      </section>
+      <aside id="decision-pack" class="pack-paused">
+        <strong>Wedding Decision Pack</strong>
+        <p>Sales are paused while we develop this pack. You can still use the free tool above.</p>
+        <a href="../../legal/site-privacy.html#billing-refunds">Help with a previous order</a>
+      </aside>
       <details>
         <summary>How does VenueMath calculate the total?</summary>
         <p>Use a single guest list and one average food and drinks rate per venue. For a package, enter the full package as the base price, the guests it includes and the rates for additional guests. A minimum billed headcount can increase the number you pay for.</p>
